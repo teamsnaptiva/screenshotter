@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Screenshotter</title>
+    <link>https://github.com/teamsnaptiva/screenshotter</link>
+    <item>
+      <title>Version 1.0.0</title>
+      <pubDate>Wed, 16 Dec 2026 16:28:09 +0000</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.0.0</sparkle:releaseNotesLink>
+      <description><![CDATA[<pre>### Added
+- Area capture on a frozen screen with pixel loupe, HEX color picker, size readout, handles, keyboard nudging and window snapping.
+- Window (with optional shadow), fullscreen, timed, repeat-last-region and scrolling capture with automatic stitching.
+- On-device text recognition (OCR) and QR/barcode detection.
+- In-place annotation toolbar and a full editor: arrows (curved, double, open), lines, rectangles, ellipses, pen,
+  highlighter, text styles, step counters, blur, pixelate, spotlight, magnifier, emoji stamps, pixel ruler and image layers.
+- Selection, transform handles, snapping guides, layers with lock/hide, undo/redo, copy/paste of annotations.
+- Beautifier with gradient and solid backgrounds, padding, rounded corners, shadow and aspect ratios.
+- Crop, zoom, re-editable `.screenshotter` projects, autosave and crash recovery.
+- Copy, save (PNG/JPEG/HEIC/TIFF/PDF), Save As, pin to screen, share, quick-access thumbnail with drag and drop.
+- Searchable local capture history.
+- `screenshotter://` URL scheme for automation, including scripted scrolling capture.
+- Fully configurable shortcuts, toolbar, palette, after-capture actions, appearance and filename templates.
+- English and Turkish localization, VoiceOver labels and keyboard control.
+- Sparkle updates, notarized DMG and Homebrew cask.</pre>]]></description>
+      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.0.0/Screenshotter-1.0.0.dmg" length="4865943" type="application/octet-stream" sparkle:edSignature="OoRoWkcg/EbYh6DaRrinvvgfxFSyStvcSmv9gM3NIOrcwYiSRvRwundFA9Wh8Oj37ZaTS9PJzyS/Us8ztCEkDA=="/>
+    </item>
+  </channel>
+</rss>
