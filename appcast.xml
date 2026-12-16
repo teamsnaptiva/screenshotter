@@ -4,26 +4,20 @@
     <title>Screenshotter</title>
     <link>https://github.com/teamsnaptiva/screenshotter</link>
     <item>
-      <title>Version 1.0.1</title>
-      <pubDate>Wed, 16 Dec 2026 17:17:37 +0000</pubDate>
-      <sparkle:version>11</sparkle:version>
-      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <title>Version 1.0.2</title>
+      <pubDate>Wed, 16 Dec 2026 18:50:08 +0000</pubDate>
+      <sparkle:version>19</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.0.1</sparkle:releaseNotesLink>
-      <description><![CDATA[<pre>### Added
-- WebP (lossy, or lossless at 100 % quality) and AVIF output formats.
-- Project website at https://teamsnaptiva.github.io/screenshotter/.
+      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.0.2</sparkle:releaseNotesLink>
+      <description><![CDATA[<pre>### Changed
+- Area and window capture are now clearly separate: area mode shows only the crosshair, window mode highlights windows, and Space switches between them. Highlighting windows in area mode is an option in Settings › Capture.
 
 ### Fixed
-- The editor inspector no longer grows wider than its panel and covers the zoom controls.
-- Copy Text no longer fails with `CRImageReaderError` on macOS releases whose accurate text recognizer stops working after its first use; recognition falls back to the fast recognizer automatically.
-- A "Recognizing text…" notice is shown while text recognition runs.
-
-### Changed
-- The accurate text recognizer runs in a short-lived helper process with a four-second budget; if macOS is slow or fails, the fast recognizer answers immediately and the app never stalls.
-- History search indexing uses the fast recognizer, keeping the Neural Engine free for interactive recognition.
-- The editor shows the compact style bar only when the inspector is hidden, so style controls are not duplicated.</pre>]]></description>
-      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.0.1/Screenshotter-1.0.1.dmg" length="5171021" type="application/octet-stream" sparkle:edSignature="YUNpRcrATSFuexG59Eovq7jA8j4UANhdnJBKpBYMWuC4K0g3JsEgz1LfEcJUYGLAv013oAeoHJKEdg/LmMwIAw=="/>
+- The app no longer quits when a click finishes the overlay (window capture, text capture and scrolling-capture area selection).
+- Window capture and window snapping no longer pick the Dock's invisible full-screen window instead of the window under the pointer.
+- Removed layout constraint warnings from the overlay labels.</pre>]]></description>
+      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.0.2/Screenshotter-1.0.2.dmg" length="5187215" type="application/octet-stream" sparkle:edSignature="dsi1ZmYdK3KcG6CKl83yPdjyHB0/yafhsK0oUImCuB4wn/IgqZhRJ39COWh1brTuy6ifKMmKg9r4xNHzbummDQ=="/>
     </item>
   </channel>
 </rss>
