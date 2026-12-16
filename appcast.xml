@@ -4,20 +4,15 @@
     <title>Screenshotter</title>
     <link>https://github.com/teamsnaptiva/screenshotter</link>
     <item>
-      <title>Version 1.0.2</title>
-      <pubDate>Wed, 16 Dec 2026 18:50:08 +0000</pubDate>
-      <sparkle:version>19</sparkle:version>
-      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+      <title>Version 1.0.3</title>
+      <pubDate>Wed, 16 Dec 2026 19:34:20 +0000</pubDate>
+      <sparkle:version>21</sparkle:version>
+      <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.0.2</sparkle:releaseNotesLink>
-      <description><![CDATA[<pre>### Changed
-- Area and window capture are now clearly separate: area mode shows only the crosshair, window mode highlights windows, and Space switches between them. Highlighting windows in area mode is an option in Settings › Capture.
-
-### Fixed
-- The app no longer quits when a click finishes the overlay (window capture, text capture and scrolling-capture area selection).
-- Window capture and window snapping no longer pick the Dock's invisible full-screen window instead of the window under the pointer.
-- Removed layout constraint warnings from the overlay labels.</pre>]]></description>
-      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.0.2/Screenshotter-1.0.2.dmg" length="5187215" type="application/octet-stream" sparkle:edSignature="dsi1ZmYdK3KcG6CKl83yPdjyHB0/yafhsK0oUImCuB4wn/IgqZhRJ39COWh1brTuy6ifKMmKg9r4xNHzbummDQ=="/>
+      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.0.3</sparkle:releaseNotesLink>
+      <description><![CDATA[<pre>### Fixed
+- Only formats this Mac can write are offered. AVIF is hidden on Macs whose ImageIO cannot encode it, and a previously chosen unsupported format falls back to PNG instead of failing to save.</pre>]]></description>
+      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.0.3/Screenshotter-1.0.3.dmg" length="5189172" type="application/octet-stream" sparkle:edSignature="FVU/637+/kAHT6TbgTJgQ5au89WctAm1uKTU9oZUAsKxXNWZisUJhwkqpruu66Z/3lujTxYNZ5cPqKnvJlaUCA=="/>
     </item>
   </channel>
 </rss>
