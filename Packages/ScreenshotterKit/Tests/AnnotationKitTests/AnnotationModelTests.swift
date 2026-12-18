@@ -123,10 +123,32 @@ struct AnnotationGeometryTests {
                 shape: .arrow(start: .zero, end: CGPoint(x: 10, y: 5), control: CGPoint(x: 3, y: 9)), style: AnnotationStyle(color: .blue, arrowHead: .double)),
             Annotation(shape: .text(origin: CGPoint(x: 1, y: 2), string: "Merhaba 👋"), style: AnnotationStyle(textBackground: .pill)),
             Annotation(shape: .spotlight(CGRect(x: 1, y: 2, width: 3, height: 4), elliptical: true), isLocked: true),
+            Annotation(shape: .counter(center: CGPoint(x: 4, y: 4), number: 3), style: AnnotationStyle(counterShape: .roundedSquare, counterFill: .outlined)),
         ]
         let data = try JSONEncoder().encode(annotations)
         let decoded = try JSONDecoder().decode([Annotation].self, from: data)
         #expect(decoded == annotations)
+    }
+
+    @Test func stylesSavedBeforeBadgeOptionsDecodeWithDefaults() throws {
+        var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(AnnotationStyle(color: .blue, fontSize: 30))) as? [String: Any])
+        json.removeValue(forKey: "counterShape")
+        json.removeValue(forKey: "counterFill")
+        let decoded = try JSONDecoder().decode(AnnotationStyle.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(decoded == AnnotationStyle(color: .blue, fontSize: 30))
+        #expect(decoded.counterShape == .circle)
+        #expect(decoded.counterFill == .filled)
+    }
+
+    @Test func squareBadgesAreHitInTheirCorners() {
+        let center = CGPoint(x: 50, y: 50)
+        let radius = TextLayout.counterRadius(for: AnnotationStyle(fontSize: 24))
+        let corner = CGPoint(x: center.x + radius * 0.9, y: center.y + radius * 0.9)
+        let circle = Annotation(shape: .counter(center: center, number: 1), style: AnnotationStyle(fontSize: 24))
+        let square = Annotation(shape: .counter(center: center, number: 1), style: AnnotationStyle(fontSize: 24, counterShape: .square))
+        #expect(!circle.contains(corner, tolerance: 0))
+        #expect(square.contains(corner, tolerance: 0))
+        #expect(!square.contains(CGPoint(x: center.x + radius * 1.5, y: center.y), tolerance: 0))
     }
 }
 

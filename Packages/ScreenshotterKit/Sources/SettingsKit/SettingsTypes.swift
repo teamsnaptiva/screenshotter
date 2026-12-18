@@ -89,7 +89,7 @@ public enum AnnotationTool: String, Codable, CodingKeyRepresentable, CaseIterabl
         case .ellipse: [.color, .lineWidth, .opacity, .shadow, .fill]
         case .highlighter: [.color, .lineWidth]
         case .text: [.color, .fontSize, .opacity, .shadow, .textBackground]
-        case .counter: [.color, .fontSize, .shadow]
+        case .counter: [.color, .fontSize, .shadow, .counterStyle]
         case .blur, .pixelate: [.intensity]
         case .spotlight: [.cornerRadius, .opacity]
         case .magnifier: [.color, .lineWidth, .intensity]
@@ -141,6 +141,7 @@ public struct StyleCapabilities: OptionSet, Sendable {
     public static let textBackground = StyleCapabilities(rawValue: 1 << 8)
     public static let intensity = StyleCapabilities(rawValue: 1 << 9)
     public static let stampSymbol = StyleCapabilities(rawValue: 1 << 10)
+    public static let counterStyle = StyleCapabilities(rawValue: 1 << 11)
 }
 
 /// A toolbar slot: a tool and whether it is shown.

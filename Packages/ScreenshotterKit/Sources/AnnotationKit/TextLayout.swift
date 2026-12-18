@@ -64,6 +64,20 @@ public enum TextLayout {
         max(10, style.fontSize * 0.72)
     }
 
+    /// Outline of a step badge centered at `center`, matching its shape setting, shrunk by `inset` on every side.
+    public static func counterPath(center: CGPoint, style: AnnotationStyle, inset: CGFloat = 0) -> CGPath {
+        let radius = max(0, counterRadius(for: style) - inset)
+        let rect = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
+        switch style.counterShape {
+        case .circle:
+            return CGPath(ellipseIn: rect, transform: nil)
+        case .roundedSquare:
+            return CGPath(roundedRect: rect, cornerWidth: radius * 0.42, cornerHeight: radius * 0.42, transform: nil)
+        case .square:
+            return CGPath(rect: rect, transform: nil)
+        }
+    }
+
     /// Side length of emoji stamps.
     public static func stampSide(for style: AnnotationStyle) -> CGFloat {
         max(16, style.fontSize * 1.8)

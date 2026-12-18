@@ -341,6 +341,26 @@
         }
       }
     },
+    "Badge shape": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozet şekli"
+          }
+        }
+      }
+    },
+    "Badge style": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozet stili"
+          }
+        }
+      }
+    },
     "Beautify": {
       "localizations": {
         "tr": {
@@ -577,6 +597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seç…"
+          }
+        }
+      }
+    },
+    "Circle": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daire"
           }
         }
       }
@@ -1581,6 +1611,16 @@
         }
       }
     },
+    "Number Only": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Numara"
+          }
+        }
+      }
+    },
     "Opacity": {
       "localizations": {
         "tr": {
@@ -2041,6 +2081,16 @@
         }
       }
     },
+    "Rounded Square": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuvarlak Kare"
+          }
+        }
+      }
+    },
     "Ruler": {
       "localizations": {
         "tr": {
@@ -2467,6 +2517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spot ışığı şekli"
+          }
+        }
+      }
+    },
+    "Square": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kare"
           }
         }
       }

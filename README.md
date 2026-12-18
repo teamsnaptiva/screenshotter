@@ -43,7 +43,7 @@ screenshot app — then relaunch.
 **Annotate**
 - Directly on the frozen screen, or in a full editor window
 - Arrow (straight, curved, double, open), line, rectangle, ellipse, pen, highlighter, text (plain / outline / pill),
-  numbered step counters, blur, pixelate, spotlight, magnifier, emoji stamps, pixel ruler, image layers
+  numbered step counters (round or square, filled or outlined), blur, pixelate, spotlight, magnifier, emoji stamps, pixel ruler, image layers
 - Everything stays editable: select, move, resize, restyle, reorder, lock, hide; snapping guides; full undo/redo
 - Beautifier: gradient/solid backgrounds, padding, rounded corners, shadow and social aspect ratios
 - Crop, zoom, re-editable `.screenshotter` project files, autosave and crash recovery

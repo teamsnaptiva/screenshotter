@@ -342,28 +342,59 @@ public final class AnnotationRenderer {
 
     private func drawCounter(_ number: Int, center: CGPoint, style: AnnotationStyle, in ctx: CGContext, deviceScale: CGFloat) {
         let radius = TextLayout.counterRadius(for: style)
-        let circle = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
-        ctx.saveGState()
-        applyShadow(style, ctx: ctx, deviceScale: deviceScale)
-        ctx.setFillColor(style.color.cgColor)
-        ctx.fillEllipse(in: circle)
-        ctx.restoreGState()
-        ctx.setStrokeColor(style.color.contrastingForeground.withAlpha(0.9).cgColor)
-        ctx.setLineWidth(max(1.5, radius * 0.1))
-        ctx.strokeEllipse(in: circle.insetBy(dx: radius * 0.05, dy: radius * 0.05))
+        let path = TextLayout.counterPath(center: center, style: style)
+        let contrast = style.color.contrastingForeground
+        let numberColor: RGBAColor
+
+        switch style.counterFill {
+        case .filled:
+            ctx.saveGState()
+            applyShadow(style, ctx: ctx, deviceScale: deviceScale)
+            ctx.addPath(path)
+            ctx.setFillColor(style.color.cgColor)
+            ctx.fillPath()
+            ctx.restoreGState()
+            ctx.addPath(TextLayout.counterPath(center: center, style: style, inset: radius * 0.05))
+            ctx.setStrokeColor(contrast.withAlpha(0.9).cgColor)
+            ctx.setLineWidth(max(1.5, radius * 0.1))
+            ctx.strokePath()
+            numberColor = contrast
+        case .outlined:
+            let lineWidth = max(2, radius * 0.14)
+            ctx.saveGState()
+            applyShadow(style, ctx: ctx, deviceScale: deviceScale)
+            ctx.addPath(path)
+            ctx.setFillColor(contrast.cgColor)
+            ctx.fillPath()
+            ctx.restoreGState()
+            ctx.addPath(TextLayout.counterPath(center: center, style: style, inset: lineWidth / 2))
+            ctx.setStrokeColor(style.color.cgColor)
+            ctx.setLineWidth(lineWidth)
+            ctx.strokePath()
+            numberColor = style.color
+        case .numberOnly:
+            numberColor = style.color
+        }
 
         let label = "\(number)"
-        let fontSize = radius * (label.count > 2 ? 0.8 : 1.05)
+        let fontSize = radius * (label.count > 2 ? 0.8 : 1.05) * (style.counterFill == .numberOnly ? 1.35 : 1)
         let font = NSFont.monospacedDigitSystemFont(ofSize: fontSize, weight: .bold)
-        let attributed = NSAttributedString(
-            string: label,
-            attributes: [
-                .font: font,
-                .foregroundColor: style.color.contrastingForeground.nsColor,
-            ])
+        let attributed = NSAttributedString(string: label, attributes: [.font: font, .foregroundColor: numberColor.nsColor])
         let size = attributed.size()
+        let origin = CGPoint(x: center.x - size.width / 2, y: center.y - size.height / 2)
+
+        if style.counterFill == .numberOnly {
+            // A contrasting edge keeps the bare number readable on busy backgrounds.
+            ctx.saveGState()
+            applyShadow(style, ctx: ctx, deviceScale: deviceScale)
+            let edge = NSAttributedString(
+                string: label,
+                attributes: [.font: font, .strokeColor: contrast.nsColor, .strokeWidth: 12.0])
+            withAppKitContext(ctx) { edge.draw(at: origin) }
+            ctx.restoreGState()
+        }
         withAppKitContext(ctx) {
-            attributed.draw(at: CGPoint(x: center.x - size.width / 2, y: center.y - size.height / 2))
+            attributed.draw(at: origin)
         }
     }
 

@@ -67,6 +67,24 @@ struct RendererSnapshotTests {
                     style: AnnotationStyle(color: .yellow, fontSize: 28, textBackground: .outline))
             ),
             ("counter", Annotation(shape: .counter(center: CGPoint(x: 100, y: 60), number: 7), style: AnnotationStyle(color: .red, fontSize: 24))),
+            (
+                "counter-rounded-outlined",
+                Annotation(
+                    shape: .counter(center: CGPoint(x: 100, y: 60), number: 2),
+                    style: AnnotationStyle(color: .blue, fontSize: 24, counterShape: .roundedSquare, counterFill: .outlined))
+            ),
+            (
+                "counter-square-filled",
+                Annotation(
+                    shape: .counter(center: CGPoint(x: 100, y: 60), number: 12),
+                    style: AnnotationStyle(color: .green, fontSize: 24, counterShape: .square, counterFill: .filled))
+            ),
+            (
+                "counter-number-only",
+                Annotation(
+                    shape: .counter(center: CGPoint(x: 100, y: 60), number: 3),
+                    style: AnnotationStyle(color: .orange, fontSize: 24, counterFill: .numberOnly))
+            ),
             ("blur", Annotation(shape: .blur(CGRect(x: 40, y: 20, width: 120, height: 80)), style: AnnotationStyle(intensity: 8))),
             ("pixelate", Annotation(shape: .pixelate(CGRect(x: 40, y: 20, width: 120, height: 80)), style: AnnotationStyle(intensity: 7))),
             ("spotlight", Annotation(shape: .spotlight(CGRect(x: 50, y: 30, width: 90, height: 60), elliptical: true), style: AnnotationStyle(shadow: false))),
