@@ -126,6 +126,22 @@ private struct StyleInspector: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            if capabilities.contains(.counterStyle) {
+                section(L("Badge shape")) {
+                    Picker("", selection: Binding(get: { style.counterShape }, set: { value in model.updateStyle { $0.counterShape = value } })) {
+                        ForEach(CounterShape.allCases, id: \.self) { Label($0.title, systemImage: $0.symbolName).tag($0) }
+                    }
+                    .labelsHidden()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                section(L("Badge style")) {
+                    Picker("", selection: Binding(get: { style.counterFill }, set: { value in model.updateStyle { $0.counterFill = value } })) {
+                        ForEach(CounterFill.allCases, id: \.self) { Label($0.title, systemImage: $0.symbolName(for: style.counterShape)).tag($0) }
+                    }
+                    .labelsHidden()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
             if capabilities.contains(.stampSymbol) {
                 section(L("Emoji")) {
                     LazyVGrid(columns: Array(repeating: GridItem(.fixed(30), spacing: 4), count: 6), spacing: 4) {

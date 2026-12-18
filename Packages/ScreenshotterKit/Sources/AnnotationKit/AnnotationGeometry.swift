@@ -153,7 +153,10 @@ public extension Annotation {
         case .text, .stamp:
             return bounds.insetBy(dx: -tolerance, dy: -tolerance).contains(point)
         case .counter(let center, _):
-            return point.distance(to: center) <= TextLayout.counterRadius(for: style) + tolerance
+            if style.counterShape == .circle {
+                return point.distance(to: center) <= TextLayout.counterRadius(for: style) + tolerance
+            }
+            return bounds.insetBy(dx: -tolerance, dy: -tolerance).contains(point)
         }
     }
 

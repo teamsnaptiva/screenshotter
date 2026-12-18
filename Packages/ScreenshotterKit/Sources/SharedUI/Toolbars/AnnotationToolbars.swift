@@ -105,6 +105,26 @@ struct StyleBarView: View {
                     }
                 }
             }
+            if capabilities.contains(.counterStyle) {
+                menuButton(symbol: style.counterShape.symbolName, help: L("Badge shape")) {
+                    ForEach(CounterShape.allCases, id: \.self) { shape in
+                        Button {
+                            model.updateStyle { $0.counterShape = shape }
+                        } label: {
+                            Label(shape.title, systemImage: shape.symbolName)
+                        }
+                    }
+                }
+                menuButton(symbol: style.counterFill.symbolName(for: style.counterShape), help: L("Badge style")) {
+                    ForEach(CounterFill.allCases, id: \.self) { fill in
+                        Button {
+                            model.updateStyle { $0.counterFill = fill }
+                        } label: {
+                            Label(fill.title, systemImage: fill.symbolName(for: style.counterShape))
+                        }
+                    }
+                }
+            }
             if capabilities.contains(.cornerRadius) {
                 ToolbarIconButton(
                     symbol: style.cornerRadius > 0 ? "app" : "square",

@@ -23,6 +23,23 @@ public enum TextBackgroundStyle: String, Codable, CaseIterable, Sendable {
     case pill
 }
 
+/// Outline of a numbered step badge.
+public enum CounterShape: String, Codable, CaseIterable, Sendable {
+    case circle
+    case roundedSquare
+    case square
+}
+
+/// How a numbered step badge is painted.
+public enum CounterFill: String, Codable, CaseIterable, Sendable {
+    /// Solid badge in the annotation color with a contrasting number.
+    case filled
+    /// Contrasting badge with a border and number in the annotation color.
+    case outlined
+    /// The number alone, in the annotation color with a contrasting edge.
+    case numberOnly
+}
+
 /// Visual attributes shared by all annotation kinds. Each kind reads only the fields relevant to it.
 public struct AnnotationStyle: Codable, Equatable, Sendable {
     public var color: RGBAColor
@@ -36,6 +53,8 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
     public var shadow: Bool
     /// Blur radius / pixel block size / magnification, depending on the kind.
     public var intensity: CGFloat
+    public var counterShape: CounterShape
+    public var counterFill: CounterFill
 
     public init(
         color: RGBAColor = .red,
@@ -47,7 +66,9 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
         fontSize: CGFloat = 22,
         textBackground: TextBackgroundStyle = .plain,
         shadow: Bool = true,
-        intensity: CGFloat = 12
+        intensity: CGFloat = 12,
+        counterShape: CounterShape = .circle,
+        counterFill: CounterFill = .filled
     ) {
         self.color = color
         self.lineWidth = lineWidth
@@ -59,6 +80,25 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
         self.textBackground = textBackground
         self.shadow = shadow
         self.intensity = intensity
+        self.counterShape = counterShape
+        self.counterFill = counterFill
+    }
+
+    /// Decodes styles saved before newer fields existed, filling those fields with their defaults.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        color = try container.decode(RGBAColor.self, forKey: .color)
+        lineWidth = try container.decode(CGFloat.self, forKey: .lineWidth)
+        opacity = try container.decode(Double.self, forKey: .opacity)
+        fill = try container.decode(ShapeFillStyle.self, forKey: .fill)
+        cornerRadius = try container.decode(CGFloat.self, forKey: .cornerRadius)
+        arrowHead = try container.decode(ArrowHeadStyle.self, forKey: .arrowHead)
+        fontSize = try container.decode(CGFloat.self, forKey: .fontSize)
+        textBackground = try container.decode(TextBackgroundStyle.self, forKey: .textBackground)
+        shadow = try container.decode(Bool.self, forKey: .shadow)
+        intensity = try container.decode(CGFloat.self, forKey: .intensity)
+        counterShape = try container.decodeIfPresent(CounterShape.self, forKey: .counterShape) ?? .circle
+        counterFill = try container.decodeIfPresent(CounterFill.self, forKey: .counterFill) ?? .filled
     }
 
     public static let `default` = AnnotationStyle()

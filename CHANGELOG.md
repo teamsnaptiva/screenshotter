@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 - Four directional arrows, a magnifying glass and a bullseye in the stamp menu and editor inspector.
+- Step counter badges can be a circle, rounded square or square, and filled, outlined or just the number. Pick them in the style bar or the editor inspector; older projects keep their round filled badges.
 
 ## [1.0.3] - 2026-12-16
 

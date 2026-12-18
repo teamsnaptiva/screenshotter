@@ -110,6 +110,44 @@ extension TextBackgroundStyle {
     }
 }
 
+extension CounterShape {
+    var title: String {
+        switch self {
+        case .circle: L("Circle")
+        case .roundedSquare: L("Rounded Square")
+        case .square: L("Square")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .circle: "circle"
+        case .roundedSquare: "app"
+        case .square: "square"
+        }
+    }
+}
+
+extension CounterFill {
+    var title: String {
+        switch self {
+        case .filled: L("Filled")
+        case .outlined: L("Outlined")
+        case .numberOnly: L("Number Only")
+        }
+    }
+
+    /// A numbered SF Symbol that previews this fill in the given badge shape.
+    func symbolName(for shape: CounterShape) -> String {
+        let base = shape == .circle ? "1.circle" : "1.square"
+        switch self {
+        case .filled: return base + ".fill"
+        case .outlined: return base
+        case .numberOnly: return "textformat.123"
+        }
+    }
+}
+
 extension ImageFormat {
     var localizedDescription: String {
         switch self {
