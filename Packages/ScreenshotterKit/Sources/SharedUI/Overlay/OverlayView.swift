@@ -124,7 +124,7 @@ final class OverlayView: NSView {
         case .pickRegion(.scrolling): text = L("Select the area that scrolls · Esc: cancel")
         case .pickWindow: text = L("Click a window to capture it · Space: select an area · Esc: cancel")
         }
-        hintLabel.text = text
+        hintLabel.text = controller.settings.showMagnifier ? LF("%@ · Copy color with C (HEX) or ⇧C (RGB)", text) : text
         hintLabel.font = .systemFont(ofSize: 13, weight: .semibold)
         let size = hintLabel.fittingSize
         hintLabel.frame = CGRect(x: (bounds.width - size.width) / 2, y: bounds.height - size.height - 60, width: size.width, height: size.height)
@@ -415,7 +415,7 @@ final class OverlayView: NSView {
         loupe.isHidden = false
     }
 
-    var hoverHexColor: String? { loupe.isHidden ? nil : loupe.hexColor }
+    var hoverColor: SampledColor? { loupe.isHidden ? nil : loupe.color }
 
     private func updateGuides() {
         guard let controller = controllerRef else { return }

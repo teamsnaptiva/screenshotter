@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ · Copy color with C (HEX) or ⇧C (RGB)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Rengi C (HEX) veya ⇧C (RGB) ile kopyalayın"
+          }
+        }
+      }
+    },
     "%lld annotations": {
       "localizations": {
         "tr": {
@@ -377,6 +387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öne Getir"
+          }
+        }
+      }
+    },
+    "C/⇧C": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C/⇧C"
           }
         }
       }

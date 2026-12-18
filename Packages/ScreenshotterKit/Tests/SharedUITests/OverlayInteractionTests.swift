@@ -193,6 +193,50 @@ struct OverlayInteractionTests {
         #expect(rect == CGRect(x: 10, y: 10, width: 200, height: 100))
     }
 
+    @Test func loupeCopiesHexOrRGB() throws {
+        let snapshot = makeSnapshot()
+        let controller = OverlayController(snapshots: [snapshot], windows: [], mode: .annotate, settings: makeSettings()) { _ in }
+        let pasteboard = NSPasteboard.withUniqueName()
+        controller.colorPasteboard = pasteboard
+        defer {
+            controller.cancel()
+            pasteboard.releaseGlobally()
+        }
+        controller.prepareWindows()
+        let view = try #require(controller.view(for: 1))
+        let point = CGPoint(x: 100, y: 100)
+        let color = try #require(PixelSampler.color(in: snapshot.image, atPixel: CGPoint(x: point.x * scale, y: point.y * scale)))
+        func pressC(_ flags: NSEvent.ModifierFlags) {
+            let key = flags.contains(.shift) ? "C" : "c"
+            let event = NSEvent.keyEvent(
+                with: .keyDown, location: .zero, modifierFlags: flags, timestamp: 0, windowNumber: view.window!.windowNumber, context: nil,
+                characters: key, charactersIgnoringModifiers: key, isARepeat: false, keyCode: 8)!
+            controller.keyDown(event, in: view)
+        }
+
+        view.updateHover(at: point)
+        pressC(.command)
+        #expect(pasteboard.string(forType: .string) == nil)
+        pressC([])
+        #expect(pasteboard.string(forType: .string) == color.hexString)
+        pressC(.shift)
+        #expect(pasteboard.string(forType: .string) == color.rgbString)
+        #expect(controller.phase == .hovering)
+
+        controller.mouseDown(event(.leftMouseDown, at: point, in: view), at: point, in: view)
+        pressC([])
+        #expect(pasteboard.string(forType: .string) == color.hexString)
+        pressC(.shift)
+        #expect(pasteboard.string(forType: .string) == color.rgbString)
+        #expect(controller.phase == .selecting(start: point))
+
+        view.clearHover()
+        let count = pasteboard.changeCount
+        pressC([])
+        pressC(.shift)
+        #expect(pasteboard.changeCount == count)
+    }
+
     @Test func keyboardShortcutsInOverlay() async throws {
         var result: OverlayResult?
         let controller = OverlayController(snapshots: [makeSnapshot()], windows: [], mode: .annotate, settings: makeSettings()) { result = $0 }

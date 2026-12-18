@@ -1,6 +1,7 @@
 import AnnotationKit
 import AppKit
 import CaptureKit
+import ExportKit
 import Observation
 import SettingsKit
 import SwiftUI
@@ -54,6 +55,7 @@ public final class OverlayController {
     public private(set) var mode: OverlayMode
     let settings: AppSettings
     let renderer = AnnotationRenderer()
+    lazy var colorPasteboard: NSPasteboard = .general
     let snapshots: [DisplaySnapshot]
     let windows: [WindowInfo]
     private let completion: (OverlayResult) -> Void
@@ -525,11 +527,12 @@ public final class OverlayController {
             break
         }
         if characters == "c", phase == .hovering || { if case .selecting = phase { return true } else { return false } }(), let view,
-            let hex = view.hoverHexColor
+            let color = view.hoverColor
         {
-            NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(hex, forType: .string)
-            view.flashMessage(LF("Copied %@", hex))
+            let value = flags.contains(.shift) ? color.rgbString : color.hexString
+            if PasteboardWriter.write(text: value, pasteboard: colorPasteboard) {
+                view.flashMessage(LF("Copied %@", value))
+            }
             return true
         }
         if characters == "f", phase == .hovering, let view, mode == .annotate {

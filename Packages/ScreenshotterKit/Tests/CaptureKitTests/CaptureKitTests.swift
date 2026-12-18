@@ -115,6 +115,14 @@ struct PixelSamplerTests {
         #expect(PixelSampler.color(in: image, atPixel: CGPoint(x: 9, y: 0)) == nil)
     }
 
+    @Test func formatsTheSRGBPixelUnderFractionalCoordinates() throws {
+        let image = makeImage(width: 2, height: 1) { x, _ in x == 0 ? (58, 123, 255) : (0, 0, 0) }
+        let color = try #require(PixelSampler.color(in: image, atPixel: CGPoint(x: 0.99, y: 0)))
+        #expect(color.hexString == "#3A7BFF")
+        #expect(color.rgbString == "rgb(58, 123, 255)")
+        #expect(PixelSampler.color(in: image, atPixel: CGPoint(x: 1, y: 0))?.rgbString == "rgb(0, 0, 0)")
+    }
+
     @Test func neighborhoodPadsAtEdges() throws {
         let image = makeImage(width: 10, height: 10) { _, _ in (255, 0, 0) }
         let crop = try #require(PixelSampler.neighborhood(of: image, aroundPixel: .zero, radius: 3))

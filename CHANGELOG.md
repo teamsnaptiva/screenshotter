@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Press ⇧C while the loupe is visible to copy the color as CSS RGB. C still copies HEX.
 - Four directional arrows, a magnifying glass and a bullseye in the stamp menu and editor inspector.
 
 ## [1.0.3] - 2026-12-16

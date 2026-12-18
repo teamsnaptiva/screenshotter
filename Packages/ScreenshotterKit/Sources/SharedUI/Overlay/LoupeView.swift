@@ -10,7 +10,7 @@ final class LoupeView: NSView {
     static var size: CGSize { CGSize(width: gridSide, height: gridSide + 38) }
 
     private var neighborhood: CGImage?
-    private var color: SampledColor?
+    private(set) var color: SampledColor?
     private var pointLabel = ""
 
     override init(frame frameRect: NSRect) {
@@ -35,8 +35,6 @@ final class LoupeView: NSView {
         pointLabel = "\(Int(pointLocation.x.rounded(.down))), \(Int(pointLocation.y.rounded(.down)))"
         needsDisplay = true
     }
-
-    var hexColor: String? { color?.hexString }
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
@@ -117,12 +115,13 @@ final class LoupeView: NSView {
             ])
         coordinates.draw(at: CGPoint(x: 8, y: infoTop + 17))
         let hint = NSAttributedString(
-            string: "C",
+            string: L("C/⇧C"),
             attributes: [
                 .font: NSFont.systemFont(ofSize: 9, weight: .bold),
                 .foregroundColor: NSColor.white.withAlphaComponent(0.5),
             ])
-        let hintRect = CGRect(x: side - 20, y: infoTop + 4, width: 13, height: 13)
+        let hintWidth = ceil(hint.size().width) + 7
+        let hintRect = CGRect(x: side - hintWidth - 7, y: infoTop + 4, width: hintWidth, height: 13)
         ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.35).cgColor)
         ctx.setLineWidth(0.75)
         ctx.addPath(CGPath(roundedRect: hintRect, cornerWidth: 3, cornerHeight: 3, transform: nil))

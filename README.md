@@ -33,7 +33,7 @@ screenshot app — then relaunch.
 ## Features
 
 **Capture**
-- Area capture with a frozen screen, pixel loupe (with HEX color picking — press `C`), size readout and 8 resize handles
+- Area capture with a frozen screen, pixel loupe with HEX and RGB color picking, size readout and 8 resize handles
 - Separate area and window capture modes — press Space to switch between them
 - Window capture with or without the window shadow
 - Fullscreen, timed (3/5/10 s), repeat-last-region and **scrolling capture** (stitched automatically, sticky headers handled)
@@ -65,6 +65,8 @@ screenshot app — then relaunch.
 | Capture area | ⌘⇧2 |
 | Capture fullscreen | ⌘⇧1 |
 | Window, scrolling, text, repeat, all-in-one, history | assign in Settings ▸ Capture |
+
+While the loupe is visible, press `C` to copy the color as HEX (`#3A7BFF`) or `⇧C` to copy it as CSS RGB (`rgb(58, 123, 255)`).
 
 In the capture overlay: `⌘C` copy · `⌘S` save · `⇧⌘S` save as · `⌘E` editor · `⌘P` pin · `⌘T` copy text ·
 `⏎` default action · `Esc` cancel · `Space` switch between area and window capture · arrows move the selection (`⌥` resizes, `⇧` × 10) ·
