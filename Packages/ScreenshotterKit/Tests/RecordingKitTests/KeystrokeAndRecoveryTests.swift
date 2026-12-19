@@ -43,7 +43,10 @@ struct RecoveryTests {
         #expect(RecordingRecovery.leftovers(in: base).map(\.lastPathComponent) == ["A"])
     }
 
-    @Test func recoversAnInterruptedStudioRecording() async throws {
+    @Test(
+        .disabled(
+            if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
+    func recoversAnInterruptedStudioRecording() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("Interrupted-\(UUID().uuidString).screenshotterrec")
         defer { try? FileManager.default.removeItem(at: directory) }
         let project = try await StudioFixture.make(in: directory, duration: 1, withCamera: true)

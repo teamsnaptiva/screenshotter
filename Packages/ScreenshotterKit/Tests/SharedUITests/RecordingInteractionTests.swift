@@ -113,7 +113,10 @@ struct RecordingInteractionTests {
         return (model, directory, undo)
     }
 
-    @Test func editorTrimsCutsAndRestores() async throws {
+    @Test(
+        .disabled(
+            if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
+    func editorTrimsCutsAndRestores() async throws {
         let (model, directory, _) = try await makeEditor()
         defer {
             model.tearDown()
@@ -144,7 +147,10 @@ struct RecordingInteractionTests {
         #expect(model.edit.cuts.isEmpty)
     }
 
-    @Test func editorZoomsAreClampedAndDeletable() async throws {
+    @Test(
+        .disabled(
+            if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
+    func editorZoomsAreClampedAndDeletable() async throws {
         let (model, directory, _) = try await makeEditor()
         defer {
             model.tearDown()
@@ -168,7 +174,10 @@ struct RecordingInteractionTests {
         #expect(!model.edit.zoomSegments.isEmpty, "the fixture's click suggests a zoom")
     }
 
-    @Test func editorChangesSettleIntoOneUndoStep() async throws {
+    @Test(
+        .disabled(
+            if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
+    func editorChangesSettleIntoOneUndoStep() async throws {
         let (model, directory, undo) = try await makeEditor()
         defer {
             model.tearDown()

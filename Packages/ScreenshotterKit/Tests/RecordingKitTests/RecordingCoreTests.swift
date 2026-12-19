@@ -141,7 +141,9 @@ enum SyntheticMedia {
     }
 }
 
-@Suite("Movie writing", .serialized)
+@Suite(
+    "Movie writing", .serialized,
+    .disabled(if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
 struct MovieWriterTests {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent("RecordingKitTests-\(UUID().uuidString)")
 

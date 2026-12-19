@@ -75,7 +75,10 @@ struct RecordingUITests {
         try writeSnapshot(host, named: "settings-recording")
     }
 
-    @Test func editorOpensAProjectAndBuildsItsPreview() async throws {
+    @Test(
+        .disabled(
+            if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
+    func editorOpensAProjectAndBuildsItsPreview() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("EditorUI-\(UUID().uuidString).screenshotterrec")
         defer { try? FileManager.default.removeItem(at: directory) }
         try await RecordingFixture.make(in: directory)

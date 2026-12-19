@@ -8,7 +8,7 @@ CONFIG       ?= Debug
 APP          := $(DERIVED_DATA)/Build/Products/$(CONFIG)/Screenshotter.app
 XCODEBUILD   := xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration $(CONFIG) -derivedDataPath $(DERIVED_DATA) -destination 'platform=macOS'
 
-.PHONY: help bootstrap project build test lint format run clean release
+.PHONY: help bootstrap project build test lint format run clean release ci
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -28,6 +28,16 @@ test: ## Run all unit and snapshot tests
 
 lint: ## Check formatting with swift-format
 	@swift format lint --strict --recursive --parallel App/Sources $(PACKAGE_DIR)/Sources $(PACKAGE_DIR)/Tests $(PACKAGE_DIR)/Package.swift
+
+ci: ## Run every CI check locally: lint, localizations, tests and an unsigned Release build
+	@$(MAKE) lint
+	@python3 Scripts/l10n.py --check
+	@$(MAKE) test
+	@$(MAKE) project
+	@xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration Release -derivedDataPath $(DERIVED_DATA) \
+		-destination 'platform=macOS' CODE_SIGN_IDENTITY=- build -quiet
+	@git checkout -- $(PACKAGE_DIR)/Package.resolved 2>/dev/null || true
+	@echo "All CI checks passed."
 
 format: ## Format sources in place
 	@swift format format --in-place --recursive --parallel App/Sources $(PACKAGE_DIR)/Sources $(PACKAGE_DIR)/Tests $(PACKAGE_DIR)/Package.swift

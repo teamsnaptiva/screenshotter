@@ -2,7 +2,7 @@
 # Prepares a development checkout:
 #   * installs XcodeGen if it is missing (via Homebrew)
 #   * writes Config/Local.xcconfig with your Apple Development signing identity (if you have one)
-#   * installs the git pre-commit hook
+#   * installs the git pre-commit (formatting) and pre-push (all CI checks) hooks
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -37,5 +37,6 @@ fi
 
 if [[ -d .git ]]; then
   ln -sf ../../Scripts/pre-commit .git/hooks/pre-commit
+  ln -sf ../../Scripts/pre-push .git/hooks/pre-push
 fi
 echo "Bootstrap complete."

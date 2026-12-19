@@ -52,7 +52,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
    add new keys to the string catalogs and provide translations you know (see [docs/LOCALIZATION.md](docs/LOCALIZATION.md)).
 5. Add VoiceOver labels to new controls and make sure everything works with the keyboard.
 6. Add an entry to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md).
-7. `make lint test` must pass. CI runs the same checks.
+7. `make ci` must pass: it runs lint, the localization check, all tests and a Release build — the same checks as CI. `make bootstrap` installs a pre-push hook that runs it for you.
 
 ## Coding style
 

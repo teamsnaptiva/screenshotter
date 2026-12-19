@@ -145,14 +145,11 @@ enum StudioFixture {
     }
 }
 
-@Suite("Studio export", .serialized)
+@Suite(
+    "Studio export", .serialized,
+    .disabled(if: TestEnvironment.isHostedCI, "Video encoding and GPU rendering run locally (make ci, pre-push hook); hosted CI machines are virtual and slow"))
 struct StudioExportTests {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent("Studio-\(UUID().uuidString).screenshotterrec")
-
-    @Test func reportsWhetherTheGPUIsUsed() {
-        // Visible in CI logs: virtual machines without a usable GPU render studio frames on the CPU.
-        print("Studio rendering uses the GPU: \(StudioRenderer.hasUsableGPU)")
-    }
 
     @Test func layoutCentresTheScreenAndPlacesTheCamera() async throws {
         defer { try? FileManager.default.removeItem(at: directory) }
