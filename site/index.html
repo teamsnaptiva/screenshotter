@@ -43,10 +43,10 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="container hero__copy">
         <a class="eyebrow" href="https://github.com/teamsnaptiva/screenshotter/releases/latest">
-          <span class="eyebrow__dot"></span> Version 1.0 is here — free &amp; open source <span aria-hidden="true">→</span>
+          <span class="eyebrow__dot"></span> New in 1.1: screen recording <span aria-hidden="true">→</span>
         </a>
         <h1>Screenshots that<br>explain themselves.</h1>
-        <p class="lead">Capture any part of your screen, mark it up right where it is, and share it in a second. A native Mac app that is fast, private and completely free.</p>
+        <p class="lead">Capture or record any part of your screen, mark it up right where it is, and share it in a second. A native Mac app that is fast, private and completely free.</p>
         <div class="hero__actions">
           <a class="button" href="https://github.com/teamsnaptiva/screenshotter/releases/latest">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16" /></svg>
@@ -126,10 +126,29 @@
       </div>
     </section>
 
+    <section class="feature" id="recording">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">04 — Record</p>
+          <h2>Screen recordings that look produced.</h2>
+          <p>Record an area, a window or the whole screen with your voice, system audio and your camera. In Instant mode the MP4 is ready the moment you stop. In Studio mode an editor zooms in where you click, smooths the pointer and frames everything on a background — adjust it, then export.</p>
+          <ul class="checks">
+            <li>Camera bubble as a circle, rounded square or square — move and resize it</li>
+            <li>Click ripples, pointer highlight and keystroke badges</li>
+            <li>MP4 (H.264 or HEVC, up to 4K), GIF, or ProRes with transparency</li>
+            <li>Hardware encoding: about 12&nbsp;% CPU for a full Retina screen at 60&nbsp;fps</li>
+          </ul>
+        </div>
+        <figure class="showcase reveal">
+          <img src="images/recording.jpg" width="2400" height="1350" loading="lazy" alt="A frame from a studio recording: an analytics dashboard zoomed in on a gradient background, with a smoothed pointer, a click ripple and a ⌘⇧R keystroke badge.">
+        </figure>
+      </div>
+    </section>
+
     <section class="bento" id="features">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">04 — Everything else</p>
+          <p class="kicker">05 — Everything else</p>
           <h2>Thoughtful down to the details.</h2>
         </div>
         <div class="bento__grid">
@@ -160,12 +179,12 @@
           </article>
           <article class="card reveal">
             <h3>Every format</h3>
-            <p>PNG, JPEG, HEIC, WebP, AVIF, TIFF and PDF, with filename templates and optional 1× export.</p>
-            <div class="formats" aria-hidden="true"><span>PNG</span><span>JPEG</span><span>HEIC</span><span>WebP</span><span>AVIF</span><span>TIFF</span><span>PDF</span></div>
+            <p>PNG, JPEG, HEIC, WebP, AVIF, TIFF and PDF for screenshots; MP4, GIF and ProRes for recordings. Filename templates and optional 1× export.</p>
+            <div class="formats" aria-hidden="true"><span>PNG</span><span>JPEG</span><span>HEIC</span><span>WebP</span><span>AVIF</span><span>TIFF</span><span>PDF</span><span>MP4</span><span>GIF</span></div>
           </article>
           <article class="card reveal">
             <h3>Automate it</h3>
-            <p>Trigger any capture from Raycast, Alfred, Shortcuts or a script.</p>
+            <p>Trigger any capture or recording from Raycast, Alfred, Shortcuts or a script.</p>
             <pre class="code"><code>open "screenshotter://capture?mode=window&amp;action=copy,save"</code></pre>
           </article>
           <article class="card card--wide card--settings reveal">
@@ -204,7 +223,7 @@
         <article class="reveal">
           <p class="kicker">Private by design</p>
           <h3>Nothing leaves your Mac.</h3>
-          <p class="muted">No accounts, no analytics, no uploads. Captures, history and settings stay on your computer. The only network request is the optional, signed update check.</p>
+          <p class="muted">No accounts, no analytics, no uploads. Captures, recordings, history and settings stay on your computer. The only network request is the optional, signed update check.</p>
           <a class="text-link" href="https://github.com/teamsnaptiva/screenshotter/blob/main/PRIVACY.md">Read the privacy policy →</a>
         </article>
         <article class="reveal">
@@ -234,6 +253,10 @@
           <details>
             <summary>Can it replace the built-in ⌘⇧4?</summary>
             <p>Yes. Turn off the system screenshot shortcuts in System Settings › Keyboard › Keyboard Shortcuts › Screenshots and assign ⌘⇧4 to “Capture area” in Screenshotter.</p>
+          </details>
+          <details>
+            <summary>Can it record audio and my camera?</summary>
+            <p>Yes. Turn on the microphone, system audio or the camera in the bar that appears before recording. macOS asks for each permission the first time, and nothing is ever uploaded.</p>
           </details>
           <details>
             <summary>How do updates work?</summary>

@@ -122,9 +122,15 @@ final class OverlayView: NSView {
         case .annotate: text = L("Drag to select an area · Space: capture a window · Esc: cancel")
         case .pickRegion(.recognizeText): text = L("Select the text to recognize · Esc: cancel")
         case .pickRegion(.scrolling): text = L("Select the area that scrolls · Esc: cancel")
+        case .pickRegion(.recording):
+            text =
+                controller.windowSnappingActive
+                ? L("Drag to record an area · Click a window to record it · Space: whole screen · Esc: cancel")
+                : L("Drag to record an area · Click to record the whole screen · Space: windows · Esc: cancel")
         case .pickWindow: text = L("Click a window to capture it · Space: select an area · Esc: cancel")
         }
-        hintLabel.text = controller.settings.showMagnifier ? LF("%@ · Copy color with C (HEX) or ⇧C (RGB)", text) : text
+        let showsColorHint = controller.settings.showMagnifier && controller.mode != .pickRegion(purpose: .recording)
+        hintLabel.text = showsColorHint ? LF("%@ · Copy color with C (HEX) or ⇧C (RGB)", text) : text
         hintLabel.font = .systemFont(ofSize: 13, weight: .semibold)
         let size = hintLabel.fittingSize
         hintLabel.frame = CGRect(x: (bounds.width - size.width) / 2, y: bounds.height - size.height - 60, width: size.width, height: size.height)

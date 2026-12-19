@@ -1,5 +1,6 @@
 import AppKit
 import KeyboardShortcuts
+import RecordingKit
 import SettingsKit
 import SharedUI
 
@@ -9,6 +10,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     private unowned let coordinator: AppCoordinator
     private var statusItem: NSStatusItem?
     private let menu = NSMenu()
+    private var recordingStatus: RecordingController.Status?
 
     init(coordinator: AppCoordinator) {
         self.coordinator = coordinator
@@ -27,12 +29,56 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     }
 
     func refresh() {
-        guard let button = statusItem?.button else { return }
+        guard let item = statusItem, let button = item.button else { return }
+        if let recordingStatus {
+            let symbol: String
+            var title = ""
+            switch recordingStatus {
+            case .setup: symbol = "record.circle"
+            case .countdown(let seconds):
+                symbol = "record.circle"
+                title = " \(seconds)"
+            case .recording(let elapsed):
+                symbol = "stop.circle.fill"
+                title = " " + Self.format(elapsed)
+            case .paused(let elapsed):
+                symbol = "pause.circle.fill"
+                title = " " + Self.format(elapsed)
+            case .finishing: symbol = "hourglass"
+            }
+            let image = NSImage(systemSymbolName: symbol, accessibilityDescription: String(localized: "Recording"))
+            image?.isTemplate = true
+            item.length = NSStatusItem.variableLength
+            button.image = image
+            button.imagePosition = .imageLeading
+            button.contentTintColor = .systemRed
+            button.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .medium)
+            button.title = title
+            button.toolTip = String(localized: "Recording — click to stop")
+            button.setAccessibilityLabel(String(localized: "Recording") + title)
+            return
+        }
         let image = NSImage(systemSymbolName: coordinator.settings.menuBarIcon.symbolName, accessibilityDescription: "Screenshotter")
         image?.isTemplate = true
+        item.length = NSStatusItem.squareLength
+        button.title = ""
+        button.contentTintColor = nil
         button.image = image
         button.toolTip = "Screenshotter"
         button.setAccessibilityLabel("Screenshotter")
+    }
+
+    /// Shows a recording's state in the menu bar (nil when no recording runs).
+    func setRecordingStatus(_ status: RecordingController.Status?) {
+        guard status != recordingStatus else { return }
+        recordingStatus = status
+        refresh()
+    }
+
+    private static func format(_ seconds: TimeInterval) -> String {
+        let total = max(0, Int(seconds))
+        return total >= 3600
+            ? String(format: "%d:%02d:%02d", total / 3600, (total % 3600) / 60, total % 60) : String(format: "%d:%02d", total / 60, total % 60)
     }
 
     // MARK: - NSMenuDelegate
@@ -40,11 +86,30 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
+        if let recording = coordinator.recording, recording.isRecording {
+            add(String(localized: "Stop Recording"), symbol: "stop.circle.fill", shortcut: .recordScreen) { $0.recording?.stop() }
+            if case .paused = recordingStatus {
+                add(String(localized: "Resume Recording"), symbol: "play.circle") { $0.recording?.togglePause() }
+            } else {
+                add(String(localized: "Pause Recording"), symbol: "pause.circle") { $0.recording?.togglePause() }
+            }
+            add(String(localized: "Discard Recording"), symbol: "trash") { $0.recording?.cancel() }
+            menu.addItem(.separator())
+        }
+
         add(String(localized: "Capture Area"), symbol: "rectangle.dashed", shortcut: .captureArea) { $0.startCapture(.area) }
         add(String(localized: "Capture Window"), symbol: "macwindow", shortcut: .captureWindow) { $0.startCapture(.window) }
         add(String(localized: "Capture Fullscreen"), symbol: "display", shortcut: .captureFullscreen) { $0.startCapture(.fullscreen) }
         add(String(localized: "Scrolling Capture"), symbol: "arrow.up.and.down.text.horizontal", shortcut: .captureScrolling) { $0.startCapture(.scrolling) }
         add(String(localized: "Capture Text"), symbol: "text.viewfinder", shortcut: .captureText) { $0.startCapture(.text) }
+        menu.addItem(.separator())
+        let recordingInProgress = coordinator.recording != nil
+        add(String(localized: "Record Screen…"), symbol: "record.circle", shortcut: .recordScreen) { $0.toggleRecording(.area) }.isEnabled =
+            !recordingInProgress
+        add(String(localized: "Record Fullscreen"), symbol: "menubar.dock.rectangle.badge.record", shortcut: .recordFullscreen) {
+            $0.toggleRecording(.fullscreen)
+        }.isEnabled = !recordingInProgress
+        menu.addItem(.separator())
 
         let timer = NSMenuItem(title: String(localized: "Capture with Timer"), action: nil, keyEquivalent: "")
         timer.image = NSImage(systemSymbolName: "timer", accessibilityDescription: nil)

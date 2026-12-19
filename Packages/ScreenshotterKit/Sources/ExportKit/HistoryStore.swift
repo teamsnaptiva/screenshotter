@@ -3,6 +3,16 @@ import CoreGraphics
 import Foundation
 import Observation
 
+/// What a history entry holds.
+public enum HistoryMediaKind: String, Codable, Sendable {
+    /// A screenshot, kept in the history folder with its editable project.
+    case image
+    /// A screen recording; the movie stays where it was saved and the history keeps its poster frame.
+    case video
+    /// A studio recording project package, opened in the recording editor.
+    case studioProject
+}
+
 /// One entry of the local capture history.
 public struct HistoryItem: Codable, Identifiable, Hashable, Sendable {
     public var id: UUID
@@ -12,6 +22,9 @@ public struct HistoryItem: Codable, Identifiable, Hashable, Sendable {
     public var sourceApplication: String?
     public var savedFilePath: String?
     public var recognizedText: String?
+    public var mediaKind: HistoryMediaKind
+    /// Length of a recording in seconds.
+    public var duration: Double?
 
     public init(
         id: UUID = UUID(),
@@ -20,7 +33,9 @@ public struct HistoryItem: Codable, Identifiable, Hashable, Sendable {
         pixelHeight: Int,
         sourceApplication: String? = nil,
         savedFilePath: String? = nil,
-        recognizedText: String? = nil
+        recognizedText: String? = nil,
+        mediaKind: HistoryMediaKind = .image,
+        duration: Double? = nil
     ) {
         self.id = id
         self.createdAt = createdAt
@@ -29,6 +44,34 @@ public struct HistoryItem: Codable, Identifiable, Hashable, Sendable {
         self.sourceApplication = sourceApplication
         self.savedFilePath = savedFilePath
         self.recognizedText = recognizedText
+        self.mediaKind = mediaKind
+        self.duration = duration
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, createdAt, pixelWidth, pixelHeight, sourceApplication, savedFilePath, recognizedText, mediaKind, duration
+    }
+
+    /// Decodes entries written before recordings existed as screenshots.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        createdAt = try c.decode(Date.self, forKey: .createdAt)
+        pixelWidth = try c.decode(Int.self, forKey: .pixelWidth)
+        pixelHeight = try c.decode(Int.self, forKey: .pixelHeight)
+        sourceApplication = try c.decodeIfPresent(String.self, forKey: .sourceApplication)
+        savedFilePath = try c.decodeIfPresent(String.self, forKey: .savedFilePath)
+        recognizedText = try c.decodeIfPresent(String.self, forKey: .recognizedText)
+        mediaKind = (try? c.decodeIfPresent(HistoryMediaKind.self, forKey: .mediaKind)) ?? .image
+        duration = try c.decodeIfPresent(Double.self, forKey: .duration)
+    }
+
+    public var isRecording: Bool { mediaKind != .image }
+
+    /// Whether a recording's file is still where it was saved.
+    public var fileExists: Bool {
+        guard let path = savedFilePath else { return false }
+        return FileManager.default.fileExists(atPath: path)
     }
 
     public var savedFileURL: URL? { savedFilePath.map { URL(fileURLWithPath: $0) } }
@@ -106,6 +149,34 @@ public final class HistoryStore {
                     try ImageEncoder.write(thumbnail, to: thumbnailURL, format: .jpeg, pointScale: 1, quality: 0.8)
                 }
                 try ProjectFile.write(document, to: projectURL)
+            } catch {
+                Log.general.error("Failed to write history item: \(error.localizedDescription, privacy: .public)")
+            }
+        }
+        enforceRetention()
+        scheduleSave()
+        return item
+    }
+
+    /// Adds a screen recording. The movie (or studio project) stays at `fileURL`; the history keeps its poster frame.
+    @discardableResult
+    public func addRecording(
+        fileURL: URL, kind: HistoryMediaKind, poster: CGImage?, pixelWidth: Int, pixelHeight: Int, duration: Double, createdAt: Date,
+        sourceApplication: String?
+    ) -> HistoryItem {
+        let item = HistoryItem(
+            createdAt: createdAt, pixelWidth: pixelWidth, pixelHeight: pixelHeight, sourceApplication: sourceApplication,
+            savedFilePath: fileURL.path, mediaKind: kind, duration: duration)
+        items.insert(item, at: 0)
+        let folder = folder(for: item.id)
+        let thumbnailURL = thumbnailURL(for: item.id)
+        let posterBox = poster.map(ImageBox.init)
+        Task.detached(priority: .utility) {
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                if let posterBox, let thumbnail = ImageEncoder.thumbnail(of: posterBox.image, maxPixelSize: 480) {
+                    try ImageEncoder.write(thumbnail, to: thumbnailURL, format: .jpeg, pointScale: 1, quality: 0.8)
+                }
             } catch {
                 Log.general.error("Failed to write history item: \(error.localizedDescription, privacy: .public)")
             }

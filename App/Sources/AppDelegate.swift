@@ -54,6 +54,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let coordinator else { return .terminateNow }
+        let waits = coordinator.finishRecordingBeforeQuitting {
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return waits ? .terminateLater : .terminateNow
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
         coordinator?.prepareForTermination()
     }

@@ -3,21 +3,52 @@ import ExportKit
 import SettingsKit
 import SwiftUI
 
+/// One button on a quick-access thumbnail.
+public struct QuickAccessButton {
+    public var title: String
+    public var symbol: String
+    public var action: () -> Void
+
+    public init(title: String, symbol: String, action: @escaping () -> Void) {
+        self.title = title
+        self.symbol = symbol
+        self.action = action
+    }
+}
+
 /// Actions offered by a quick-access thumbnail.
 public struct QuickAccessActions {
-    public var copy: () -> Void
-    public var save: () -> Void
-    public var edit: () -> Void
-    public var pin: () -> Void
+    /// Up to four buttons shown on hover, two per row.
+    public var buttons: [QuickAccessButton]
+    /// Clicking the thumbnail.
+    public var open: () -> Void
     /// Returns a file URL for dragging (writing a temporary file if the capture was not saved).
     public var fileURL: () -> URL?
+    /// Text in a corner badge, such as a recording's duration; nil shows no badge.
+    public var badge: String?
+    /// VoiceOver label of the thumbnail.
+    public var accessibilityLabel: String
 
-    public init(copy: @escaping () -> Void, save: @escaping () -> Void, edit: @escaping () -> Void, pin: @escaping () -> Void, fileURL: @escaping () -> URL?) {
-        self.copy = copy
-        self.save = save
-        self.edit = edit
-        self.pin = pin
+    public init(
+        buttons: [QuickAccessButton], open: @escaping () -> Void, fileURL: @escaping () -> URL?, badge: String? = nil,
+        accessibilityLabel: String? = nil
+    ) {
+        self.buttons = buttons
+        self.open = open
         self.fileURL = fileURL
+        self.badge = badge
+        self.accessibilityLabel = accessibilityLabel ?? L("Capture preview")
+    }
+
+    /// The screenshot thumbnail: Copy, Save, Edit and Pin; clicking opens the editor.
+    public init(copy: @escaping () -> Void, save: @escaping () -> Void, edit: @escaping () -> Void, pin: @escaping () -> Void, fileURL: @escaping () -> URL?) {
+        self.init(
+            buttons: [
+                QuickAccessButton(title: L("Copy"), symbol: "doc.on.doc", action: copy),
+                QuickAccessButton(title: L("Save"), symbol: "square.and.arrow.down", action: save),
+                QuickAccessButton(title: L("Edit"), symbol: "pencil.tip.crop.circle", action: edit),
+                QuickAccessButton(title: L("Pin"), symbol: "pin", action: pin),
+            ], open: edit, fileURL: fileURL)
     }
 }
 
@@ -112,13 +143,16 @@ final class QuickAccessPanel: FloatingPanel {
         hasShadow = true
         let model = QuickAccessViewModel()
         let thumbnail = ImageEncoder.thumbnail(of: image, maxPixelSize: 600) ?? image
+        let buttons = actions.buttons.map { button in
+            QuickAccessButton(title: button.title, symbol: button.symbol) { [weak self] in self?.perform(button.action) }
+        }
         let view = QuickAccessView(
             image: NSImage(cgImage: thumbnail, size: thumbSize),
             model: model,
-            onCopy: { [weak self] in self?.perform(actions.copy) },
-            onSave: { [weak self] in self?.perform(actions.save) },
-            onEdit: { [weak self] in self?.perform(actions.edit) },
-            onPin: { [weak self] in self?.perform(actions.pin) },
+            buttons: buttons,
+            badge: actions.badge,
+            accessibilityText: actions.accessibilityLabel,
+            onOpen: { [weak self] in self?.perform(actions.open) },
             onClose: { [weak self] in self?.dismiss(animated: true) },
             onHover: { [weak self] hovering in self?.setHovering(hovering) }
         )
@@ -127,7 +161,7 @@ final class QuickAccessPanel: FloatingPanel {
         host.dragImage = NSImage(cgImage: thumbnail, size: thumbSize)
         host.onDragEnded = { [weak self] in self?.dismiss(animated: true) }
         contentView = host
-        setAccessibilityLabel(L("Capture preview"))
+        setAccessibilityLabel(actions.accessibilityLabel)
     }
 
     private func perform(_ action: () -> Void) {
@@ -184,10 +218,10 @@ final class QuickAccessViewModel {
 private struct QuickAccessView: View {
     var image: NSImage
     var model: QuickAccessViewModel
-    var onCopy: () -> Void
-    var onSave: () -> Void
-    var onEdit: () -> Void
-    var onPin: () -> Void
+    var buttons: [QuickAccessButton]
+    var badge: String?
+    var accessibilityText: String
+    var onOpen: () -> Void
     var onClose: () -> Void
     var onHover: (Bool) -> Void
 
@@ -196,16 +230,30 @@ private struct QuickAccessView: View {
             Image(nsImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fill)
+            if let badge, !model.isHovering {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Label(badge, systemImage: "play.fill")
+                            .font(.system(size: 10, weight: .semibold).monospacedDigit())
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(.black.opacity(0.6)))
+                        Spacer()
+                    }
+                }
+                .padding(6)
+            }
             if model.isHovering {
                 Color.black.opacity(0.45)
                 VStack(spacing: 6) {
-                    HStack(spacing: 6) {
-                        pill(L("Copy"), symbol: "doc.on.doc", action: onCopy)
-                        pill(L("Save"), symbol: "square.and.arrow.down", action: onSave)
-                    }
-                    HStack(spacing: 6) {
-                        pill(L("Edit"), symbol: "pencil.tip.crop.circle", action: onEdit)
-                        pill(L("Pin"), symbol: "pin", action: onPin)
+                    ForEach(Array(stride(from: 0, to: buttons.count, by: 2)), id: \.self) { start in
+                        HStack(spacing: 6) {
+                            ForEach(start..<min(start + 2, buttons.count), id: \.self) { index in
+                                pill(buttons[index].title, symbol: buttons[index].symbol, action: buttons[index].action)
+                            }
+                        }
                     }
                 }
                 VStack {
@@ -232,9 +280,9 @@ private struct QuickAccessView: View {
             withAnimation(.easeOut(duration: 0.12)) { model.isHovering = hovering }
             onHover(hovering)
         }
-        .onTapGesture(perform: onEdit)
+        .onTapGesture(perform: onOpen)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(L("Capture preview"))
+        .accessibilityLabel(accessibilityText)
     }
 
     private func pill(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {

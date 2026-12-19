@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ – %@ (%@)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@ (%3$@)"
+          }
+        }
+      }
+    },
     "%lld annotations": {
       "localizations": {
         "tr": {
@@ -37,6 +47,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld gün"
+          }
+        }
+      }
+    },
+    "%lld fps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fps"
+          }
+        }
+      }
+    },
+    "%lld px": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld px"
           }
         }
       }
@@ -77,6 +107,96 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld seçili"
+          }
+        }
+      }
+    },
+    "(trimmed)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(kırpılmış)"
+          }
+        }
+      }
+    },
+    "1080p": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1080p"
+          }
+        }
+      }
+    },
+    "1440p": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1440p"
+          }
+        }
+      }
+    },
+    "30 fps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 fps"
+          }
+        }
+      }
+    },
+    "4K (2160p)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K (2160p)"
+          }
+        }
+      }
+    },
+    "60 fps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 fps"
+          }
+        }
+      }
+    },
+    "720p": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "720p"
+          }
+        }
+      }
+    },
+    "About %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık %@"
+          }
+        }
+      }
+    },
+    "Add Zoom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırma Ekle"
           }
         }
       }
@@ -131,6 +251,16 @@
         }
       }
     },
+    "All keys": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm tuşlar"
+          }
+        }
+      }
+    },
     "All settings were reset.": {
       "localizations": {
         "tr": {
@@ -147,6 +277,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hepsi bir arada yakalama menüsü"
+          }
+        }
+      }
+    },
+    "Allow Input Monitoring to show keystrokes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuş vuruşlarını göstermek için Girdi İzleme'ye izin verin"
+          }
+        }
+      }
+    },
+    "Allow it in System Settings ▸ Privacy & Security ▸ Camera.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları ▸ Gizlilik ve Güvenlik ▸ Kamera'dan izin verin."
           }
         }
       }
@@ -271,6 +421,16 @@
         }
       }
     },
+    "Asked only when a recording needs them. Recordings never leave this Mac.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bir kayıt gerektirdiğinde sorulur. Kayıtlar bu Mac'ten asla çıkmaz."
+          }
+        }
+      }
+    },
     "Aspect ratio": {
       "localizations": {
         "tr": {
@@ -287,6 +447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oran:"
+          }
+        }
+      }
+    },
+    "Audio": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
           }
         }
       }
@@ -331,6 +501,16 @@
         }
       }
     },
+    "Back to %lld fps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden %lld fps"
+          }
+        }
+      }
+    },
     "Background": {
       "localizations": {
         "tr": {
@@ -371,12 +551,32 @@
         }
       }
     },
+    "Before & After": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce ve Sonra"
+          }
+        }
+      }
+    },
     "Blur": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bulanıklaştır"
+          }
+        }
+      }
+    },
+    "Border": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenarlık"
           }
         }
       }
@@ -431,12 +631,42 @@
         }
       }
     },
+    "Camera access is off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera erişimi kapalı"
+          }
+        }
+      }
+    },
+    "Camera bubble style": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera balonu stili"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Cancel (Esc)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç (Esc)"
           }
         }
       }
@@ -531,6 +761,16 @@
         }
       }
     },
+    "Center Stage, Portrait and Studio Light": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkezde Tut, Portre ve Stüdyo Işığı"
+          }
+        }
+      }
+    },
     "Check for updates automatically": {
       "localizations": {
         "tr": {
@@ -561,6 +801,16 @@
         }
       }
     },
+    "Choose %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ seç"
+          }
+        }
+      }
+    },
     "Choose a tool or select an annotation to change its style.": {
       "localizations": {
         "tr": {
@@ -577,6 +827,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Emoji seç"
+          }
+        }
+      }
+    },
+    "Choose the part to keep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saklanacak bölümü seçin"
+          }
+        }
+      }
+    },
+    "Choose the transparent background in the inspector to export with transparency.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saydamlıkla dışa aktarmak için denetçide saydam arka planı seçin."
           }
         }
       }
@@ -677,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapat (Esc)"
+          }
+        }
+      }
+    },
+    "Closing the editor cancels the export in progress.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenleyiciyi kapatmak süren dışa aktarmayı iptal eder."
           }
         }
       }
@@ -811,6 +1091,16 @@
         }
       }
     },
+    "Copy the movie to the clipboard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filmi panoya kopyala"
+          }
+        }
+      }
+    },
     "Copy to clipboard": {
       "localizations": {
         "tr": {
@@ -837,6 +1127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayarlar içe aktarılamadı: %@"
+          }
+        }
+      }
+    },
+    "Countdown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri sayım"
           }
         }
       }
@@ -891,6 +1191,16 @@
         }
       }
     },
+    "Cut Selection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçimi Kes"
+          }
+        }
+      }
+    },
     "Dark": {
       "localizations": {
         "tr": {
@@ -931,12 +1241,32 @@
         }
       }
     },
+    "Delete Zoom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırmayı Sil"
+          }
+        }
+      }
+    },
     "Dim outside the selection": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Seçimin dışını karart"
+          }
+        }
+      }
+    },
+    "Discard recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı at"
           }
         }
       }
@@ -991,6 +1321,36 @@
         }
       }
     },
+    "Drag to move; drag the edges to change the length": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taşımak için sürükleyin; uzunluğu değiştirmek için kenarları sürükleyin"
+          }
+        }
+      }
+    },
+    "Drag to record an area · Click a window to record it · Space: whole screen · Esc: cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir alanı kaydetmek için sürükleyin · Kaydetmek için bir pencereye tıklayın · Boşluk: tüm ekran · Esc: vazgeç"
+          }
+        }
+      }
+    },
+    "Drag to record an area · Click to record the whole screen · Space: windows · Esc: cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir alanı kaydetmek için sürükleyin · Tüm ekranı kaydetmek için tıklayın · Boşluk: pencereler · Esc: vazgeç"
+          }
+        }
+      }
+    },
     "Drag to reorder. Hidden tools stay available from their keyboard shortcut.": {
       "localizations": {
         "tr": {
@@ -1007,6 +1367,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alan seçmek için sürükleyin · Boşluk: pencere yakala · Esc: vazgeç"
+          }
+        }
+      }
+    },
+    "Drag to trim the end": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonu kırpmak için sürükleyin"
+          }
+        }
+      }
+    },
+    "Drag to trim the start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başı kırpmak için sürükleyin"
           }
         }
       }
@@ -1051,6 +1431,16 @@
         }
       }
     },
+    "Edit Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı Düzenle"
+          }
+        }
+      }
+    },
     "Ellipse": {
       "localizations": {
         "tr": {
@@ -1081,6 +1471,46 @@
         }
       }
     },
+    "Everything is cut. Restore part of the recording to preview it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey kesildi. Önizlemek için kaydın bir bölümünü geri getirin."
+          }
+        }
+      }
+    },
+    "Example: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek: %@"
+          }
+        }
+      }
+    },
+    "Export as an animated GIF (click the arrow for options)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareketli GIF olarak dışa aktar (seçenekler için oka tıklayın)"
+          }
+        }
+      }
+    },
+    "Export GIF": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF Dışa Aktar"
+          }
+        }
+      }
+    },
     "Export Settings…": {
       "localizations": {
         "tr": {
@@ -1091,12 +1521,42 @@
         }
       }
     },
+    "Export the edited recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenlenen kaydı dışa aktar"
+          }
+        }
+      }
+    },
     "Exported to %@": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ dosyasına aktarıldı"
+          }
+        }
+      }
+    },
+    "Exporting… %lld%%": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktarılıyor… %%%lld"
+          }
+        }
+      }
+    },
+    "Export…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa Aktar…"
           }
         }
       }
@@ -1171,6 +1631,26 @@
         }
       }
     },
+    "Focus": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odak"
+          }
+        }
+      }
+    },
+    "Follow the pointer": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleci takip et"
+          }
+        }
+      }
+    },
     "Format": {
       "localizations": {
         "tr": {
@@ -1187,6 +1667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biçim:"
+          }
+        }
+      }
+    },
+    "Frame rate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kare hızı"
           }
         }
       }
@@ -1231,12 +1721,42 @@
         }
       }
     },
+    "GIF — for docs and chats": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF — belgeler ve sohbetler için"
+          }
+        }
+      }
+    },
+    "H.264 — plays everywhere": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "H.264 — her yerde oynar"
+          }
+        }
+      }
+    },
     "HEIC — smallest files": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "HEIC — en küçük dosyalar"
+          }
+        }
+      }
+    },
+    "HEVC — smaller files": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HEVC — daha küçük dosyalar"
           }
         }
       }
@@ -1261,12 +1781,72 @@
         }
       }
     },
+    "Hide camera": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı gizle"
+          }
+        }
+      }
+    },
+    "Hide desktop icons": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masaüstü simgelerini gizle"
+          }
+        }
+      }
+    },
+    "Hide desktop icons while recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt sırasında masaüstü simgelerini gizle"
+          }
+        }
+      }
+    },
     "Hide Inspector": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Denetçiyi Gizle"
+          }
+        }
+      }
+    },
+    "Hide when not moving": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket etmediğinde gizle"
+          }
+        }
+      }
+    },
+    "High": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek"
+          }
+        }
+      }
+    },
+    "Highlight the pointer": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleci vurgula"
           }
         }
       }
@@ -1351,12 +1931,42 @@
         }
       }
     },
+    "Input Monitoring (keystrokes)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girdi İzleme (tuş vuruşları)"
+          }
+        }
+      }
+    },
     "Inspector": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Denetçi"
+          }
+        }
+      }
+    },
+    "Instant": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anında"
+          }
+        }
+      }
+    },
+    "Instant: the movie is ready when you stop. Studio: edit zoom, camera and pointer afterwards.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anında: durdurduğunuzda film hazırdır. Stüdyo: yakınlaştırma, kamera ve imleci sonradan düzenleyin."
           }
         }
       }
@@ -1391,6 +2001,16 @@
         }
       }
     },
+    "Keep Exporting": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa Aktarmaya Devam Et"
+          }
+        }
+      }
+    },
     "Keep Screenshotter ready in the menu bar.": {
       "localizations": {
         "tr": {
@@ -1421,12 +2041,42 @@
         }
       }
     },
+    "Keystrokes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuş vuruşları"
+          }
+        }
+      }
+    },
+    "Keystrokes are never shown while you type in a password field.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parola alanına yazarken tuş vuruşları asla gösterilmez."
+          }
+        }
+      }
+    },
     "Language": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dil"
+          }
+        }
+      }
+    },
+    "Large": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük"
           }
         }
       }
@@ -1511,6 +2161,16 @@
         }
       }
     },
+    "Magnification": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyütme"
+          }
+        }
+      }
+    },
     "Magnifier": {
       "localizations": {
         "tr": {
@@ -1531,6 +2191,26 @@
         }
       }
     },
+    "Maximum — largest files": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek — en büyük dosyalar"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta"
+          }
+        }
+      }
+    },
     "Menu bar icon": {
       "localizations": {
         "tr": {
@@ -1541,12 +2221,92 @@
         }
       }
     },
+    "Microphone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon"
+          }
+        }
+      }
+    },
+    "Microphone Modes…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon Modları…"
+          }
+        }
+      }
+    },
+    "Mirror": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynala"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod"
+          }
+        }
+      }
+    },
     "More": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Diğer"
+          }
+        }
+      }
+    },
+    "MP4 (H.264) — plays everywhere": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP4 (H.264) — her yerde oynar"
+          }
+        }
+      }
+    },
+    "MP4 (HEVC) — smaller files": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP4 (HEVC) — daha küçük dosyalar"
+          }
+        }
+      }
+    },
+    "Mute microphone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonu sustur"
+          }
+        }
+      }
+    },
+    "Native (Retina)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinal (Retina)"
           }
         }
       }
@@ -1591,6 +2351,16 @@
         }
       }
     },
+    "No Preview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme Yok"
+          }
+        }
+      }
+    },
     "No Timer": {
       "localizations": {
         "tr": {
@@ -1611,12 +2381,42 @@
         }
       }
     },
+    "No zooms — click Add Zoom or Suggest Zooms in the inspector": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırma yok — Yakınlaştırma Ekle'ye ya da denetçideki Yakınlaştırma Öner'e tıklayın"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yok"
+          }
+        }
+      }
+    },
     "Number Only": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca Numara"
+          }
+        }
+      }
+    },
+    "of %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ %@"
           }
         }
       }
@@ -1691,12 +2491,42 @@
         }
       }
     },
+    "Open in Recording Editor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt Düzenleyicide Aç"
+          }
+        }
+      }
+    },
     "Open Settings": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ayarları Aç"
+          }
+        }
+      }
+    },
+    "Open System Settings…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları'nı Aç…"
+          }
+        }
+      }
+    },
+    "Opens the recording editor when you stop: zooms that follow your clicks, a smooth pointer, a background and the camera — all adjustable before you export.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurduğunuzda kayıt düzenleyici açılır: tıklamalarınızı izleyen yakınlaştırmalar, yumuşak imleç, arka plan ve kamera — hepsi dışa aktarmadan önce ayarlanabilir."
           }
         }
       }
@@ -1751,6 +2581,26 @@
         }
       }
     },
+    "Pause": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklat"
+          }
+        }
+      }
+    },
+    "Pause (Space)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklat (Boşluk)"
+          }
+        }
+      }
+    },
     "PDF — document": {
       "localizations": {
         "tr": {
@@ -1767,6 +2617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kalem"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzinler"
           }
         }
       }
@@ -1851,6 +2711,26 @@
         }
       }
     },
+    "Play": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynat"
+          }
+        }
+      }
+    },
+    "Play (Space)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynat (Boşluk)"
+          }
+        }
+      }
+    },
     "Play capture sound": {
       "localizations": {
         "tr": {
@@ -1867,6 +2747,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "PNG — kayıpsız"
+          }
+        }
+      }
+    },
+    "Pointer": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleç"
+          }
+        }
+      }
+    },
+    "Pointer & Keystrokes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleç ve Tuş Vuruşları"
+          }
+        }
+      }
+    },
+    "Pointer and keystroke effects": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleç ve tuş vuruşu efektleri"
           }
         }
       }
@@ -1911,6 +2821,16 @@
         }
       }
     },
+    "ProRes 4444 — for video editors, keeps transparency": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ProRes 4444 — video düzenleyiciler için, saydamlığı korur"
+          }
+        }
+      }
+    },
     "Quality": {
       "localizations": {
         "tr": {
@@ -1927,6 +2847,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hızlı Erişim Küçük Resmi"
+          }
+        }
+      }
+    },
+    "Record": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Record fullscreen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam ekranı kaydet"
+          }
+        }
+      }
+    },
+    "Record microphone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonu kaydet"
+          }
+        }
+      }
+    },
+    "Record screen (area or window)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekranı kaydet (alan veya pencere)"
+          }
+        }
+      }
+    },
+    "Record system audio": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem sesini kaydet"
+          }
+        }
+      }
+    },
+    "Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
+        }
+      }
+    },
+    "Recording (file missing)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt (dosya yok)"
+          }
+        }
+      }
+    },
+    "Recording at a lower frame rate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha düşük kare hızıyla kaydediliyor"
+          }
+        }
+      }
+    },
+    "Recording controls": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt denetimleri"
+          }
+        }
+      }
+    },
+    "Recording in %lld…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld saniye içinde kayıt…"
+          }
+        }
+      }
+    },
+    "Recording options": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt seçenekleri"
+          }
+        }
+      }
+    },
+    "Recording preview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt önizlemesi"
+          }
+        }
+      }
+    },
+    "Recording stopped": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt durdu"
+          }
+        }
+      }
+    },
+    "Recording stopped: the disk is almost full": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt durdu: disk neredeyse dolu"
           }
         }
       }
@@ -1981,12 +3041,32 @@
         }
       }
     },
+    "Remove the part selected on the timeline (Delete)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaman çizelgesinde seçilen bölümü kaldır (Sil)"
+          }
+        }
+      }
+    },
     "Repeat last capture": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Son yakalamayı tekrarla"
+          }
+        }
+      }
+    },
+    "Replace the zooms with suggestions from your clicks and typing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırmaları tıklama ve yazmalarınıza göre önerilerle değiştir"
           }
         }
       }
@@ -2051,12 +3131,42 @@
         }
       }
     },
+    "Restart recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı yeniden başlat"
+          }
+        }
+      }
+    },
     "Restore default toolbar": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Varsayılan araç çubuğunu geri yükle"
+          }
+        }
+      }
+    },
+    "Restore this part": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bölümü geri getir"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürdür"
           }
         }
       }
@@ -2087,6 +3197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yuvarlak Kare"
+          }
+        }
+      }
+    },
+    "Rounding": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuvarlama"
           }
         }
       }
@@ -2151,6 +3271,16 @@
         }
       }
     },
+    "Save Trimmed Copy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırpılmış Kopyayı Kaydet"
+          }
+        }
+      }
+    },
     "Saved": {
       "localizations": {
         "tr": {
@@ -2161,12 +3291,32 @@
         }
       }
     },
+    "Saved %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaydedildi"
+          }
+        }
+      }
+    },
     "Save…": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kaydet…"
+          }
+        }
+      }
+    },
+    "Saving recording…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt kaydediliyor…"
           }
         }
       }
@@ -2311,6 +3461,16 @@
         }
       }
     },
+    "Select a zoom on the timeline to change it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştirmek için zaman çizelgesinde bir yakınlaştırma seçin."
+          }
+        }
+      }
+    },
     "Select the area that scrolls · Esc: cancel": {
       "localizations": {
         "tr": {
@@ -2401,12 +3561,32 @@
         }
       }
     },
+    "Shape": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şekil"
+          }
+        }
+      }
+    },
     "Share": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Paylaş"
+          }
+        }
+      }
+    },
+    "Shortcuts only": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca kısayollar"
           }
         }
       }
@@ -2427,6 +3607,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yakaladıktan sonra küçük resim göster"
+          }
+        }
+      }
+    },
+    "Show background": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka planı göster"
+          }
+        }
+      }
+    },
+    "Show camera": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı göster"
+          }
+        }
+      }
+    },
+    "Show clicks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklamaları göster"
           }
         }
       }
@@ -2471,6 +3681,16 @@
         }
       }
     },
+    "Show keystrokes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuş vuruşlarını göster"
+          }
+        }
+      }
+    },
     "Show magnifier": {
       "localizations": {
         "tr": {
@@ -2491,12 +3711,72 @@
         }
       }
     },
+    "Show pointer": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleci göster"
+          }
+        }
+      }
+    },
+    "Show the camera": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı göster"
+          }
+        }
+      }
+    },
+    "Show the pointer": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleci göster"
+          }
+        }
+      }
+    },
     "Size": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Boyut"
+          }
+        }
+      }
+    },
+    "Small": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük"
+          }
+        }
+      }
+    },
+    "Smooth gradients (dithering)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yumuşak geçişler (titreklik)"
+          }
+        }
+      }
+    },
+    "Smoothing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yumuşatma"
           }
         }
       }
@@ -2541,6 +3821,16 @@
         }
       }
     },
+    "Standard — smaller files": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart — daha küçük dosyalar"
+          }
+        }
+      }
+    },
     "Start Capturing": {
       "localizations": {
         "tr": {
@@ -2551,12 +3841,72 @@
         }
       }
     },
+    "Start recording (Return)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı başlat (Return)"
+          }
+        }
+      }
+    },
+    "Stay where it starts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başladığı yerde kal"
+          }
+        }
+      }
+    },
     "Step Counter": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Adım Sayacı"
+          }
+        }
+      }
+    },
+    "Stop Export": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa Aktarmayı Durdur"
+          }
+        }
+      }
+    },
+    "Stop recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı durdur"
+          }
+        }
+      }
+    },
+    "Stop recording, %@ recorded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı durdur, %@ kaydedildi"
+          }
+        }
+      }
+    },
+    "Stop the export?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktarma durdurulsun mu?"
           }
         }
       }
@@ -2581,6 +3931,26 @@
         }
       }
     },
+    "Studio": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stüdyo"
+          }
+        }
+      }
+    },
+    "Studio recordings keep full detail for zooming; choose the export size in the editor.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stüdyo kayıtları yakınlaştırma için tüm ayrıntıyı korur; dışa aktarma boyutunu düzenleyicide seçin."
+          }
+        }
+      }
+    },
     "Style": {
       "localizations": {
         "tr": {
@@ -2591,12 +3961,72 @@
         }
       }
     },
+    "Suggest Zooms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırma Öner"
+          }
+        }
+      }
+    },
     "System": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sistem"
+          }
+        }
+      }
+    },
+    "System audio": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem sesi"
+          }
+        }
+      }
+    },
+    "System audio off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem sesi kapalı"
+          }
+        }
+      }
+    },
+    "System audio on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem sesi açık"
+          }
+        }
+      }
+    },
+    "System Default": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Varsayılanı"
+          }
+        }
+      }
+    },
+    "System Settings ▸ Privacy & Security ▸ Input Monitoring. Recording continues without keystrokes.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları ▸ Gizlilik ve Güvenlik ▸ Girdi İzleme. Kayıt tuş vuruşları olmadan sürer."
           }
         }
       }
@@ -2641,12 +4071,52 @@
         }
       }
     },
+    "The camera is not available": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera kullanılamıyor"
+          }
+        }
+      }
+    },
+    "The movie is ready the moment you stop. Camera, clicks and keystrokes are recorded as they appear on screen.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurduğunuz anda film hazırdır. Kamera, tıklamalar ve tuş vuruşları ekranda göründükleri gibi kaydedilir."
+          }
+        }
+      }
+    },
+    "The recorded window or display is no longer available.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen pencere veya ekran artık kullanılamıyor."
+          }
+        }
+      }
+    },
     "These run automatically when a capture does not show the annotation overlay.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Not ekranı gösterilmeyen yakalamalarda bunlar otomatik çalışır."
+          }
+        }
+      }
+    },
+    "This Mac has no HEVC hardware encoder, so recordings use H.264.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac'te HEVC donanım kodlayıcısı yok, bu yüzden kayıtlar H.264 kullanır."
           }
         }
       }
@@ -2667,6 +4137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "TIFF — sıkıştırılmamış"
+          }
+        }
+      }
+    },
+    "Timeline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaman çizelgesi"
           }
         }
       }
@@ -2697,6 +4177,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Araç çubuğu boyutu"
+          }
+        }
+      }
+    },
+    "Top left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol üst"
+          }
+        }
+      }
+    },
+    "Top right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ üst"
+          }
+        }
+      }
+    },
+    "Trim end": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırpma sonu"
+          }
+        }
+      }
+    },
+    "Trim start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırpma başı"
+          }
+        }
+      }
+    },
+    "Trim…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırp…"
+          }
+        }
+      }
+    },
+    "Turn on Voice Isolation to reduce background noise": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plan gürültüsünü azaltmak için Ses Yalıtımı'nı açın"
           }
         }
       }
@@ -2741,6 +4281,16 @@
         }
       }
     },
+    "Unmute microphone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonun sesini aç"
+          }
+        }
+      }
+    },
     "Update checks are the only network requests the app makes. No personal data is sent.": {
       "localizations": {
         "tr": {
@@ -2757,6 +4307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Güncellemeler"
+          }
+        }
+      }
+    },
+    "Video Effects…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video Efektleri…"
           }
         }
       }
@@ -2787,6 +4347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screenshotter'a Hoş Geldiniz"
+          }
+        }
+      }
+    },
+    "Width": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişlik"
           }
         }
       }
@@ -2831,12 +4401,22 @@
         }
       }
     },
-    "Your screenshots appear here. They are stored only on this Mac.": {
+    "Your Mac is hot, so it now records at %lld fps.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ekran görüntüleriniz burada görünür. Yalnızca bu Mac'te saklanır."
+            "value": "Mac'iniz ısındı, bu yüzden artık %lld fps ile kaydediyor."
+          }
+        }
+      }
+    },
+    "Your screenshots and recordings appear here. They are stored only on this Mac.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüleriniz ve kayıtlarınız burada görünür. Yalnızca bu Mac'te saklanırlar."
           }
         }
       }
@@ -2851,12 +4431,32 @@
         }
       }
     },
+    "Zoom %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırma %@"
+          }
+        }
+      }
+    },
     "Zoom In (⌘+)": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yakınlaştır (⌘+)"
+          }
+        }
+      }
+    },
+    "Zoom in at the playhead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynatma noktasında yakınlaştır"
           }
         }
       }

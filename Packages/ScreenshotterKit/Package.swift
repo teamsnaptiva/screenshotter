@@ -9,6 +9,7 @@ let package = Package(
         .library(name: "AnnotationKit", targets: ["AnnotationKit"]),
         .library(name: "CaptureKit", targets: ["CaptureKit"]),
         .library(name: "ExportKit", targets: ["ExportKit"]),
+        .library(name: "RecordingKit", targets: ["RecordingKit"]),
         .library(name: "SettingsKit", targets: ["SettingsKit"]),
         .library(name: "SharedUI", targets: ["SharedUI"]),
     ],
@@ -24,10 +25,15 @@ let package = Package(
             dependencies: ["AnnotationKit", .product(name: "libwebp", package: "libwebp-Xcode")]
         ),
         .target(
+            name: "RecordingKit",
+            dependencies: ["AnnotationKit", "CaptureKit", "ExportKit"]
+        ),
+        .target(
             name: "SettingsKit",
             dependencies: [
                 "AnnotationKit",
                 "ExportKit",
+                "RecordingKit",
                 .product(name: "KeyboardShortcuts", package: "KeyboardShortcuts"),
             ]
         ),
@@ -37,6 +43,7 @@ let package = Package(
                 "AnnotationKit",
                 "CaptureKit",
                 "ExportKit",
+                "RecordingKit",
                 "SettingsKit",
                 .product(name: "KeyboardShortcuts", package: "KeyboardShortcuts"),
             ],
@@ -45,8 +52,10 @@ let package = Package(
         .testTarget(name: "AnnotationKitTests", dependencies: ["AnnotationKit"], exclude: ["__Snapshots__"]),
         .testTarget(name: "CaptureKitTests", dependencies: ["CaptureKit"]),
         .testTarget(name: "ExportKitTests", dependencies: ["ExportKit", "AnnotationKit"]),
+        .testTarget(name: "RecordingKitTests", dependencies: ["RecordingKit", "AnnotationKit"], exclude: ["__Snapshots__"]),
         .testTarget(name: "SettingsKitTests", dependencies: ["SettingsKit"]),
         .testTarget(
-            name: "SharedUITests", dependencies: ["SharedUI", "AnnotationKit", "CaptureKit", "SettingsKit", "ExportKit"], exclude: ["marketing-wallpaper.png"]),
+            name: "SharedUITests", dependencies: ["SharedUI", "AnnotationKit", "CaptureKit", "SettingsKit", "ExportKit", "RecordingKit"],
+            exclude: ["marketing-wallpaper.png"]),
     ]
 )

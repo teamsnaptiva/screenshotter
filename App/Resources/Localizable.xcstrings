@@ -61,6 +61,36 @@
         }
       }
     },
+    "Allow the camera in System Settings ▸ Privacy & Security ▸ Camera.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları ▸ Gizlilik ve Güvenlik ▸ Kamera'dan kameraya izin verin."
+          }
+        }
+      }
+    },
+    "Allow the microphone in System Settings ▸ Privacy & Security ▸ Microphone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları ▸ Gizlilik ve Güvenlik ▸ Mikrofon'dan mikrofona izin verin."
+          }
+        }
+      }
+    },
+    "Area · %lld × %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alan · %1$lld × %2$lld"
+          }
+        }
+      }
+    },
     "Bring All to Front": {
       "localizations": {
         "tr": {
@@ -281,6 +311,16 @@
         }
       }
     },
+    "Discard Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı At"
+          }
+        }
+      }
+    },
     "Duplicate": {
       "localizations": {
         "tr": {
@@ -311,6 +351,36 @@
         }
       }
     },
+    "Export cancelled": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktarma iptal edildi"
+          }
+        }
+      }
+    },
+    "Exported": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktarıldı"
+          }
+        }
+      }
+    },
+    "Exporting GIF…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF dışa aktarılıyor…"
+          }
+        }
+      }
+    },
     "Fast, private screenshots and annotations.\nOpen source under the MIT License.": {
       "localizations": {
         "tr": {
@@ -327,6 +397,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dosya"
+          }
+        }
+      }
+    },
+    "Fullscreen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam Ekran"
+          }
+        }
+      }
+    },
+    "GIF": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        }
+      }
+    },
+    "GIF saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF kaydedildi"
           }
         }
       }
@@ -357,6 +457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğerlerini Gizle"
+          }
+        }
+      }
+    },
+    "It was saved up to the moment it stopped.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durduğu ana kadar kaydedildi."
           }
         }
       }
@@ -421,6 +531,16 @@
         }
       }
     },
+    "Pause Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı Duraklat"
+          }
+        }
+      }
+    },
     "Pin to Screen": {
       "localizations": {
         "tr": {
@@ -481,6 +601,96 @@
         }
       }
     },
+    "Record Fullscreen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam Ekranı Kaydet"
+          }
+        }
+      }
+    },
+    "Record Screen…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekranı Kaydet…"
+          }
+        }
+      }
+    },
+    "Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
+        }
+      }
+    },
+    "Recording copied": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt kopyalandı"
+          }
+        }
+      }
+    },
+    "Recording needs permission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt izin gerektiriyor"
+          }
+        }
+      }
+    },
+    "Recording preview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt önizlemesi"
+          }
+        }
+      }
+    },
+    "Recording saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt kaydedildi"
+          }
+        }
+      }
+    },
+    "Recording — click to stop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt — durdurmak için tıklayın"
+          }
+        }
+      }
+    },
+    "Recovered an interrupted recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarıda kalan bir kayıt kurtarıldı"
+          }
+        }
+      }
+    },
     "Recovered unsaved screenshots": {
       "localizations": {
         "tr": {
@@ -507,6 +717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son Yakalamayı Tekrarla"
+          }
+        }
+      }
+    },
+    "Resume Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı Sürdür"
           }
         }
       }
@@ -611,6 +831,16 @@
         }
       }
     },
+    "Show": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göster"
+          }
+        }
+      }
+    },
     "Show All": {
       "localizations": {
         "tr": {
@@ -641,6 +871,16 @@
         }
       }
     },
+    "Stop Recording": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı Durdur"
+          }
+        }
+      }
+    },
     "Text copied": {
       "localizations": {
         "tr": {
@@ -657,6 +897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekran artık kullanılamıyor."
+          }
+        }
+      }
+    },
+    "The recording file is missing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt dosyası bulunamadı"
           }
         }
       }
@@ -697,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pencere artık kullanılamıyor."
+          }
+        }
+      }
+    },
+    "Trim": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kırp"
           }
         }
       }

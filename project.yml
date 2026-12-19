@@ -49,6 +49,8 @@ targets:
       - package: ScreenshotterKit
         product: ExportKit
       - package: ScreenshotterKit
+        product: RecordingKit
+      - package: ScreenshotterKit
         product: SettingsKit
       - package: ScreenshotterKit
         product: SharedUI

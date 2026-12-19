@@ -70,6 +70,7 @@ public final class SettingsWindowController: NSWindowController {
         tabs.addTabViewItem(pane(L("General"), "gearshape", GeneralPane(settings: settings, onAppStateChange: dependencies.onAppStateChange)))
         tabs.addTabViewItem(pane(L("Capture"), "camera.viewfinder", CapturePane(settings: settings)))
         tabs.addTabViewItem(pane(L("After Capture"), "square.and.arrow.down.on.square", AfterCapturePane(settings: settings)))
+        tabs.addTabViewItem(pane(L("Recording"), "record.circle", RecordingPane(settings: settings)))
         tabs.addTabViewItem(pane(L("Output"), "doc.badge.gearshape", OutputPane(settings: settings)))
         tabs.addTabViewItem(pane(L("Annotations"), "pencil.and.outline", AnnotationsPane(settings: settings)))
         tabs.addTabViewItem(pane(L("History"), "clock.arrow.circlepath", HistoryPane(settings: settings, controls: dependencies.history)))

@@ -5,6 +5,7 @@ import ExportKit
 import KeyboardShortcuts
 import OSLog
 import Observation
+import RecordingKit
 import SettingsKit
 import SharedUI
 import UniformTypeIdentifiers
@@ -16,15 +17,23 @@ final class AppCoordinator {
     let captureService = ScreenCaptureService()
     let history: HistoryStore
     private let renderer = AnnotationRenderer()
-    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "dev.screenshotter.Screenshotter", category: "App")
-    private lazy var menuBar = MenuBarController(coordinator: self)
+    let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "dev.screenshotter.Screenshotter", category: "App")
+    lazy var menuBar = MenuBarController(coordinator: self)
     let updater = UpdaterController()
 
-    private var overlay: OverlayController?
+    var overlay: OverlayController?
     private var scrolling: ScrollingCaptureController?
     private let countdown = CountdownPresenter()
     private let modeHUD = CaptureModeHUD()
-    private var isBusy = false
+    var isBusy = false
+    /// The recording in progress (or being set up).
+    var recording: RecordingController?
+    /// Open recording editor windows.
+    var recordingEditors: [RecordingEditorWindowController] = []
+    /// Open movie trim windows.
+    var trimEditors: [MovieTrimWindowController] = []
+    /// Recordings being saved and added to the history.
+    var deliveringRecordings = 0
 
     private var editors: [EditorWindowController] = []
     private var historyWindow: HistoryWindowController?
@@ -59,6 +68,7 @@ final class AppCoordinator {
             }
         }
         recoverAutosaves()
+        recoverInterruptedRecordings()
 
         if !settings.hasCompletedOnboarding {
             showOnboarding(permissionOnly: false)
@@ -71,6 +81,26 @@ final class AppCoordinator {
         history.flush()
     }
 
+    /// Whether quitting has to wait: a recording in progress is stopped and saved first.
+    func finishRecordingBeforeQuitting(_ done: @escaping () -> Void) -> Bool {
+        guard let recording else { return false }
+        if recording.isRecording {
+            recording.stop()
+        } else if !recording.isFinishing {
+            recording.cancel()
+            return false
+        }
+        Task {
+            // Wait for the movie to be written, moved and added to the history (at most a minute).
+            for _ in 0..<600 where self.recording != nil || self.deliveringRecordings > 0 {
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+            self.history.flush()
+            done()
+        }
+        return true
+    }
+
     private func registerHotkeys() {
         KeyboardShortcuts.onKeyDown(for: .captureArea) { [weak self] in self?.startCapture(.area) }
         KeyboardShortcuts.onKeyDown(for: .captureWindow) { [weak self] in self?.startCapture(.window) }
@@ -80,6 +110,8 @@ final class AppCoordinator {
         KeyboardShortcuts.onKeyDown(for: .repeatLastCapture) { [weak self] in self?.repeatLastCapture() }
         KeyboardShortcuts.onKeyDown(for: .allInOne) { [weak self] in self?.showAllInOne() }
         KeyboardShortcuts.onKeyDown(for: .openHistory) { [weak self] in self?.openHistory() }
+        KeyboardShortcuts.onKeyDown(for: .recordScreen) { [weak self] in self?.toggleRecording(.area) }
+        KeyboardShortcuts.onKeyDown(for: .recordFullscreen) { [weak self] in self?.toggleRecording(.fullscreen) }
     }
 
     private func observeSettings() {
@@ -121,7 +153,9 @@ final class AppCoordinator {
 
     /// Shows the Dock icon while app windows are open (or always, if the user asked for it).
     func updateActivationPolicy() {
-        let appWindows: [NSWindow?] = editors.map(\.window) + [historyWindow?.window, settingsWindow?.window, onboardingWindow?.window]
+        let appWindows: [NSWindow?] =
+            editors.map(\.window) + recordingEditors.map(\.window) + trimEditors.map(\.window)
+            + [historyWindow?.window, settingsWindow?.window, onboardingWindow?.window]
         let hasVisibleWindow = appWindows.contains { $0?.isVisible == true }
         let policy: NSApplication.ActivationPolicy = (settings.showDockIcon || hasVisibleWindow) ? .regular : .accessory
         if NSApp.activationPolicy() != policy {
@@ -132,7 +166,7 @@ final class AppCoordinator {
 
     // MARK: - Permission
 
-    private func ensurePermission() -> Bool {
+    func ensurePermission() -> Bool {
         if ScreenPermission.isGranted { return true }
         showOnboarding(permissionOnly: settings.hasCompletedOnboarding)
         return false
@@ -163,6 +197,14 @@ final class AppCoordinator {
 
     /// Starts a capture. `actions` overrides the configured after-capture actions (URL scheme).
     func startCapture(_ mode: CaptureMode, delay: Int = 0, actions: [PostCaptureAction]? = nil) {
+        if mode == .recording, delay == 0 {
+            toggleRecording(.area)
+            return
+        }
+        guard recording == nil else {
+            logger.notice("Capture \(mode.rawValue, privacy: .public) ignored while recording")
+            return
+        }
         guard !isBusy else {
             logger.notice("Capture \(mode.rawValue, privacy: .public) requested while busy; cancelling the current overlay")
             overlay?.cancel()
@@ -189,6 +231,7 @@ final class AppCoordinator {
         case .fullscreen: captureFullscreen(actions: actions)
         case .scrolling: beginOverlay(.pickRegion(purpose: .scrolling), actions: actions)
         case .text: beginOverlay(.pickRegion(purpose: .recognizeText), actions: actions)
+        case .recording: toggleRecording(.area)
         }
     }
 
@@ -300,7 +343,7 @@ final class AppCoordinator {
 
     // MARK: - Overlay flows
 
-    private func beginOverlay(_ mode: OverlayMode, actions: [PostCaptureAction]?) {
+    func beginOverlay(_ mode: OverlayMode, actions: [PostCaptureAction]?) {
         isBusy = true
         let started = ContinuousClock.now
         Task { [weak self] in
@@ -340,11 +383,17 @@ final class AppCoordinator {
                 if let cropped = snapshot.image.cropping(to: pixel) { recognizeText(in: cropped) }
             case .pickRegion(.scrolling):
                 startScrolling(snapshot: snapshot, rect: rect, actions: actions)
+            case .pickRegion(.recording):
+                beginRecording(snapshot: snapshot, rect: rect)
             default:
                 break
             }
         case .window(let info):
-            captureWindow(info, actions: actions)
+            if mode == .pickRegion(purpose: .recording) {
+                beginRecording(window: info)
+            } else {
+                captureWindow(info, actions: actions)
+            }
         }
     }
 
@@ -664,11 +713,20 @@ final class AppCoordinator {
                 store: history,
                 actions: HistoryActions(
                     copy: { [weak self] item in
-                        guard let self, let loaded = self.history.loadImage(for: item.id) else { return }
+                        guard let self else { return }
+                        if item.isRecording {
+                            if let url = item.savedFileURL { self.copyRecording(url) }
+                            return
+                        }
+                        guard let loaded = self.history.loadImage(for: item.id) else { return }
                         self.copy(loaded.image, scale: loaded.scale)
                     },
                     edit: { [weak self] item in
                         guard let self else { return }
+                        if item.isRecording {
+                            self.editRecording(item)
+                            return
+                        }
                         do {
                             self.openEditor(try self.history.loadDocument(for: item.id), fileURL: item.savedFileURL)
                         } catch {
@@ -682,7 +740,8 @@ final class AppCoordinator {
                     copyText: { [weak self] item in
                         guard let self, let loaded = self.history.loadImage(for: item.id) else { return }
                         self.recognizeText(in: loaded.image)
-                    }
+                    },
+                    play: { [weak self] item in self?.playRecording(item) }
                 ))
         }
         NSApp.setActivationPolicy(.regular)
@@ -736,6 +795,14 @@ final class AppCoordinator {
 
     func openFile(_ url: URL) {
         do {
+            if url.pathExtension.lowercased() == StudioProject.fileExtension {
+                openRecordingEditor(url)
+                return
+            }
+            if Self.isMovie(url) {
+                openTrimEditor(url)
+                return
+            }
             if url.pathExtension.lowercased() == ProjectFile.fileExtension {
                 openEditor(try ProjectFile.read(from: url), projectURL: url)
             } else if let loaded = ImageEncoder.load(contentsOf: url) {
@@ -799,6 +866,14 @@ final class AppCoordinator {
             openHistory()
         case .settings:
             openSettings()
+        case .record(let command):
+            startRecording(command)
+        case .stopRecording:
+            recording?.stop()
+        case .togglePauseRecording:
+            recording?.togglePause()
+        case .cancelRecording:
+            recording?.cancel()
         }
     }
 
