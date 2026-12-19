@@ -3,6 +3,7 @@ import AppKit
 import CoreImage
 import CoreImage.CIFilterBuiltins
 import CoreText
+import Metal
 import os
 
 /// Draws studio frames: background, zoomed screen, pointer, click ripples, keystrokes and the camera bubble.
@@ -28,12 +29,19 @@ public final class StudioRenderer: @unchecked Sendable {
     private let context: CIContext
     private let badgeCache = OSAllocatedUnfairLock(initialState: [String: CIImage]())
 
+    /// Whether this Mac has a GPU that Core Image can use.
+    public static let hasUsableGPU: Bool = {
+        guard let device = MTLCreateSystemDefaultDevice() else { return false }
+        return !device.architecture.name.isEmpty
+    }()
+
     /// A GPU-backed Core Image context shared by all renderers.
     static let sharedContext: CIContext = {
         // 8-bit intermediates are plenty for screen content and halve the memory traffic of every frame.
         let options: [CIContextOption: Any] = [.cacheIntermediates: false, .name: "Studio", .workingFormat: CIFormat.RGBA8]
-        // Core Image picks the GPU itself (Metal on every supported Mac) and falls back safely where there is none,
-        // such as virtual machines; forcing a Metal device there aborts inside Metal.
+        // Virtual machines expose a Metal device that cannot run Core Image's kernels (Metal aborts with "Target
+        // device architecture is nil"); render on the CPU there instead.
+        guard hasUsableGPU else { return CIContext(options: options.merging([.useSoftwareRenderer: true]) { $1 }) }
         return CIContext(options: options)
     }()
 

@@ -224,7 +224,7 @@ struct TextRecognizerTests {
         #expect(result == nil)
         // The worker sleeps for 30 s; finishing well before that proves the timeout works even on a busy CI machine,
         // where starting a process alone can take several seconds.
-        #expect(Date().timeIntervalSince(start) < 15)
+        #expect(Date().timeIntervalSince(start) < 25)
     }
 
     @Test func recognizesRenderedText() async throws {

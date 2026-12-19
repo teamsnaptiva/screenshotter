@@ -149,6 +149,11 @@ enum StudioFixture {
 struct StudioExportTests {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent("Studio-\(UUID().uuidString).screenshotterrec")
 
+    @Test func reportsWhetherTheGPUIsUsed() {
+        // Visible in CI logs: virtual machines without a usable GPU render studio frames on the CPU.
+        print("Studio rendering uses the GPU: \(StudioRenderer.hasUsableGPU)")
+    }
+
     @Test func layoutCentresTheScreenAndPlacesTheCamera() async throws {
         defer { try? FileManager.default.removeItem(at: directory) }
         let project = try await StudioFixture.make(in: directory, duration: 1)
