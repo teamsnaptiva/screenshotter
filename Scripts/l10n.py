@@ -78,7 +78,27 @@ def main() -> int:
             catalog["strings"] = dict(sorted(strings.items(), key=lambda item: item[0].lower()))
             catalog_path.parent.mkdir(parents=True, exist_ok=True)
             catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    problems += check_info_plist_catalog()
     return 1 if problems else 0
+
+
+def check_info_plist_catalog() -> int:
+    """Info.plist keys are not English text, so every entry needs an explicit English value; without one Xcode shows
+    the key itself (for example "CFBundleDisplayName" as the app's name)."""
+    catalog_path = ROOT / "App/Resources/InfoPlist.xcstrings"
+    if not catalog_path.exists():
+        return 0
+    strings = load(catalog_path).get("strings", {})
+    problems = 0
+    for key, entry in sorted(strings.items()):
+        localizations = entry.get("localizations", {})
+        for language in ["en", *LANGUAGES]:
+            unit = localizations.get(language, {}).get("stringUnit", {})
+            if not unit.get("value"):
+                print(f"  missing [{language}] Info.plist value for {key}")
+                problems += 1
+    print(f"{catalog_path.relative_to(ROOT)}: {len(strings)} keys, {problems} missing values")
+    return problems
 
 
 if __name__ == "__main__":

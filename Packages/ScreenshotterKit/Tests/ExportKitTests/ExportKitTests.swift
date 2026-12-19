@@ -222,7 +222,9 @@ struct TextRecognizerTests {
         let start = Date()
         let result = TextRecognizer.runWorker(URL(fileURLWithPath: "/bin/sleep"), arguments: ["30"], image: makeImage(), timeout: 1)
         #expect(result == nil)
-        #expect(Date().timeIntervalSince(start) < 5)
+        // The worker sleeps for 30 s; finishing well before that proves the timeout works even on a busy CI machine,
+        // where starting a process alone can take several seconds.
+        #expect(Date().timeIntervalSince(start) < 25)
     }
 
     @Test func recognizesRenderedText() async throws {

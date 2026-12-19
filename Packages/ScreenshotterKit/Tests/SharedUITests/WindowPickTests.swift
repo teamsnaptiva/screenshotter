@@ -63,7 +63,7 @@ struct WindowPickTests {
         var controller: OverlayController? = OverlayController(
             snapshots: [snapshot], windows: [], mode: .pickRegion(purpose: .recognizeText), settings: AppSettings(defaults: defaults)
         ) { _ in }
-        weak var released = controller
+        weak let released = controller
         controller?.prepareWindows()
         let view = try #require(controller?.view(for: screen.displayID))
         controller = nil

@@ -5,7 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
+- Screen recording: record an area, a window or the whole screen at 30 or 60 fps with system audio and the microphone. Pause, resume, restart or discard from the floating controls or the menu bar timer. Recordings are hardware encoded and survive a crash.
+- Instant recordings are ready as an MP4 the moment you stop, with an optional camera bubble, click ripples, pointer highlight and keystroke badges. Trim them or turn them into a GIF from the thumbnail.
+- Studio recordings open in a new editor: zooms that follow your clicks, a smoothed and resizable pointer, backgrounds, camera shape and position, trimming and cuts. Export MP4 (H.264 or HEVC, 720p to 4K), GIF or ProRes 4444 with transparency.
+- Recording shortcuts, a Record tile in the all-in-one HUD, Settings ▸ Recording and `screenshotter://record` URL commands.
+- Recordings appear in the capture history.
 - Press ⇧C while the loupe is visible to copy the color as CSS RGB. C still copies HEX.
 - Four directional arrows, a magnifying glass and a bullseye in the stamp menu and editor inspector.
 - Step counter badges can be a circle, rounded square or square, and filled, outlined or just the number. Pick them in the style bar or the editor inspector; older projects keep their round filled badges.
@@ -59,7 +66,8 @@ All notable changes to this project are documented here. The format follows
 - English and Turkish localization, VoiceOver labels and keyboard control.
 - Sparkle updates, notarized DMG and Homebrew cask.
 
-[Unreleased]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/teamsnaptiva/screenshotter/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.0...v1.0.1

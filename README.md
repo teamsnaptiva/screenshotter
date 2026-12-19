@@ -48,6 +48,16 @@ screenshot app — then relaunch.
 - Beautifier: gradient/solid backgrounds, padding, rounded corners, shadow and social aspect ratios
 - Crop, zoom, re-editable `.screenshotter` project files, autosave and crash recovery
 
+**Record**
+- Record an area, a window (followed wherever it moves) or the whole screen at 30 or 60 fps, with system audio and
+  your microphone (with Voice Isolation)
+- **Instant** mode: the MP4 is ready the moment you stop. **Studio** mode: an editor with zooms that follow your clicks,
+  a smoothed pointer, backgrounds, trimming and cuts
+- Camera bubble you can move, resize and shape (circle, rounded square, square), click ripples, pointer highlight
+  and keystroke badges
+- Export MP4 (H.264 or HEVC, from 720p to 4K), GIF, or ProRes 4444 with a transparent background
+- Hardware encoding, pause/resume, restart, automatic recovery after a crash — see [docs/RECORDING.md](docs/RECORDING.md)
+
 **Output**
 - Copy, save (PNG, JPEG, HEIC, WebP, AVIF, TIFF, PDF), Save As, pin to screen, share, drag the floating thumbnail into any app
 - Filename templates (`{date}`, `{time}`, `{app}`, `{counter}`, `{width}`, `{height}`), optional 1× downscaling
@@ -64,7 +74,9 @@ screenshot app — then relaunch.
 |---|---|
 | Capture area | ⌘⇧2 |
 | Capture fullscreen | ⌘⇧1 |
-| Window, scrolling, text, repeat, all-in-one, history | assign in Settings ▸ Capture |
+| Window, scrolling, text, repeat, record, all-in-one, history | assign in Settings ▸ Capture |
+
+Press the recording shortcut again (or click the timer in the menu bar) to stop a recording.
 
 While the loupe is visible, press `C` to copy the color as HEX (`#3A7BFF`) or `⇧C` to copy it as CSS RGB (`rgb(58, 123, 255)`).
 
@@ -90,10 +102,22 @@ open "screenshotter://settings"
 
 `action` accepts `copy`, `save`, `editor` and `pin` (comma separated); without it your After Capture settings apply.
 
+Recordings:
+
+```sh
+open "screenshotter://record"                                   # pick an area or window
+open "screenshotter://record?mode=fullscreen&audio=system,mic"
+open "screenshotter://record?rect=0,0,1280,720&duration=15"     # starts at once, stops after 15 s
+open "screenshotter://record?mode=fullscreen&studio=1&camera=on&fps=60&size=1080"
+open "screenshotter://record/pause"                             # pauses or resumes
+open "screenshotter://record/stop"
+open "screenshotter://record/cancel"
+```
+
 ## Privacy
 
-Screenshotter has no accounts, analytics or telemetry and never uploads images. Captures, history and settings
-stay on your Mac. The only network request is the optional Sparkle update check. See [PRIVACY.md](PRIVACY.md).
+Screenshotter has no accounts, analytics or telemetry and never uploads images or recordings. Captures, recordings,
+history and settings stay on your Mac. The only network request is the optional Sparkle update check. See [PRIVACY.md](PRIVACY.md).
 
 ## Building from source
 

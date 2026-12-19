@@ -117,6 +117,8 @@ extension KeyboardShortcuts.Name {
         case .captureScrolling: L("Scrolling capture")
         case .captureText: L("Capture text (OCR)")
         case .repeatLastCapture: L("Repeat last capture")
+        case .recordScreen: L("Record screen (area or window)")
+        case .recordFullscreen: L("Record fullscreen")
         case .allInOne: L("All-in-one capture menu")
         case .openHistory: L("Open capture history")
         default: rawValue

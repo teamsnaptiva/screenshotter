@@ -18,12 +18,18 @@ ScreenshotterKit
  │                 PixelSampler, ScrollStitcher, ScreenPermission
  ├─ ExportKit      ImageEncoder (ImageIO/PDF), FilenameTemplate, PasteboardWriter (lazy PNG/TIFF),
  │                 ProjectFile (.screenshotter packages), HistoryStore, TextRecognizer (Vision)
+ ├─ RecordingKit   RecordingSession (ScreenCaptureKit stream, microphone and camera capture, MovieWriter on a
+ │                 SharedTimeline), MovieFinalizer, studio projects (StudioProject, EventRecorder, CursorTrack,
+ │                 ZoomPlanner), the Core Image StudioRenderer/StudioCompositor, MovieExporter and recovery
  ├─ SettingsKit    AppSettings (@Observable, UserDefaults-backed SettingsSnapshot), AnnotationTool,
  │                 keyboard shortcut names, CaptureMode, URLCommand
  └─ SharedUI       AnnotationEditorModel + AnnotationCanvasView (shared by overlay and editor),
                    OverlayController/OverlayView, toolbars, EditorWindowController, HUDs (toast, countdown,
-                   all-in-one, quick access, pins, scrolling capture), history, settings and onboarding windows
+                   all-in-one, quick access, pins, scrolling capture), history, settings and onboarding windows,
+                   and Recording/ (RecordingController, live overlays, recording editor, trim window)
 ```
+
+Screen recording has its own guide: [RECORDING.md](RECORDING.md).
 
 ## Capture flow (area)
 
@@ -58,6 +64,7 @@ ScreenshotterKit
 | History | `~/Library/Application Support/Screenshotter/History` (`index.json` + one folder per capture) |
 | Autosave | `~/Library/Application Support/Screenshotter/Autosave` (restored after a crash) |
 | Projects | `.screenshotter` packages: `document.json` (versioned), `image.png`, `assets/` |
+| Recordings | `.screenshotterrec` packages: `manifest.json` (versioned), `edit.json`, `screen.mov`, `camera.mov`, `events.jsonl`, `cursors/` |
 
 ## Testing
 
@@ -66,5 +73,7 @@ ScreenshotterKit
 - `CaptureKitTests`: coordinate conversions, window parsing, pixel sampling, scroll stitching.
 - `ExportKitTests`: filename templates, every image format, project round trips, history store, OCR.
 - `SettingsKitTests`: persistence, forward-compatible decoding, import/export, URL commands.
+- `RecordingKitTests`: timeline and pause math, size presets, movie writing and finalizing from synthetic media,
+  zoom planning, pointer smoothing, studio layout, a rendered-frame snapshot, MP4/ProRes/GIF exports and recovery.
 - `SharedUITests`: drives the overlay and editor with synthetic mouse and keyboard events; writes UI screenshots
   when `UI_SNAPSHOT_DIR` is set.

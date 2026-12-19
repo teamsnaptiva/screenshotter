@@ -170,7 +170,8 @@ struct MarketingScreenshots {
         for _ in 0..<60 where !crops.indices.allSatisfy({ FileManager.default.fileExists(atPath: store.thumbnailURL(for: store.items[$0].id).path) }) {
             try await Task.sleep(for: .milliseconds(100))
         }
-        let controller = HistoryWindowController(store: store, actions: HistoryActions(copy: { _ in }, edit: { _ in }, pin: { _ in }, copyText: { _ in }))
+        let controller = HistoryWindowController(
+            store: store, actions: HistoryActions(copy: { _ in }, edit: { _ in }, pin: { _ in }, copyText: { _ in }, play: { _ in }))
         let window = try #require(controller.window)
         window.appearance = NSAppearance(named: .darkAqua)
         window.setContentSize(CGSize(width: 940, height: 600))

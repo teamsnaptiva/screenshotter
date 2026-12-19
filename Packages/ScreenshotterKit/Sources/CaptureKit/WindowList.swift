@@ -85,6 +85,16 @@ public enum WindowList {
         return overlap.width * overlap.height >= screen.width * screen.height * 0.95
     }
 
+    /// Current AppKit global frame of one window, or nil once it has closed.
+    public static func frame(of windowID: CGWindowID) -> CGRect? {
+        guard let raw = CGWindowListCopyWindowInfo([.optionIncludingWindow], windowID) as? [[String: Any]],
+            let entry = raw.first(where: { ($0[kCGWindowNumber as String] as? NSNumber)?.uint32Value == windowID }),
+            let boundsDictionary = entry[kCGWindowBounds as String] as? NSDictionary,
+            let bounds = CGRect(dictionaryRepresentation: boundsDictionary)
+        else { return nil }
+        return ScreenGeometry.appKitRect(fromCG: bounds, primaryScreenHeight: NSScreen.screens.first?.frame.height ?? 0)
+    }
+
     /// The front-most window containing `point` (AppKit global).
     public static func window(at point: CGPoint, in windows: [WindowInfo]) -> WindowInfo? {
         windows.first { $0.frame.contains(point) }

@@ -19,6 +19,8 @@ public enum OverlayMode: Equatable, Sendable {
 public enum RegionPurpose: Equatable, Sendable {
     case recognizeText
     case scrolling
+    /// Pick what to record: drag an area, click a highlighted window, or click anywhere for the whole display.
+    case recording
 }
 
 /// Actions available from the overlay.
@@ -85,7 +87,7 @@ public final class OverlayController {
         self.mode = mode
         self.settings = settings
         self.completion = completion
-        self.windowSnappingActive = mode == .pickWindow || settings.highlightWindowsInAreaMode
+        self.windowSnappingActive = mode == .pickWindow || mode == .pickRegion(purpose: .recording) || settings.highlightWindowsInAreaMode
     }
 
     // MARK: - Lifecycle
@@ -332,6 +334,11 @@ public final class OverlayController {
             return
         }
         if windowSnappingActive, let hovered = hoveredWindowForClick(at: point, on: snapshot) {
+            if mode == .pickRegion(purpose: .recording) {
+                // Recording a window follows it wherever it moves, so return the window itself rather than its area.
+                finish(.window(hovered.info))
+                return
+            }
             selection = hovered.rect.pixelAligned(scale: snapshot.scale)
         } else {
             selection = bounds

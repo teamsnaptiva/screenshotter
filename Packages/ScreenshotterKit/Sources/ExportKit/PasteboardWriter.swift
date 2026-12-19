@@ -31,6 +31,13 @@ public enum PasteboardWriter {
         pasteboard.clearContents()
         return pasteboard.setString(text, forType: .string)
     }
+
+    /// Copies a file (such as a movie) so it can be pasted into Finder, Mail, Messages or Slack.
+    @discardableResult
+    public static func write(fileURL: URL, pasteboard: NSPasteboard = .general) -> Bool {
+        pasteboard.clearContents()
+        return pasteboard.writeObjects([fileURL as NSURL])
+    }
 }
 
 /// Encodes PNG/TIFF data on demand. Pasteboard callbacks arrive on the main thread.

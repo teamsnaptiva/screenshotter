@@ -184,6 +184,7 @@ public extension CaptureMode {
         case .fullscreen: L("Fullscreen")
         case .scrolling: L("Scrolling")
         case .text: L("Text")
+        case .recording: L("Record")
         }
     }
 }

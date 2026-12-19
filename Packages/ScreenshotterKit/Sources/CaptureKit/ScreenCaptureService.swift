@@ -24,6 +24,39 @@ public struct DisplaySnapshot: @unchecked Sendable {
     public var pointSize: CGSize { frame.size }
 }
 
+/// A resolved stream source: what to capture and how large it is.
+public struct StreamTarget: @unchecked Sendable {
+    public let filter: SCContentFilter
+    /// The display being recorded, or nil for a window recording.
+    public let displayID: CGDirectDisplayID?
+    /// The window being recorded, or nil for a display or area recording.
+    public let windowID: CGWindowID?
+    /// Part of the display to record, in display-local points (top-left origin); nil records all of it.
+    public let sourceRect: CGRect?
+    /// Size of the recorded content in points.
+    public let pointSize: CGSize
+    /// Pixels per point of the content.
+    public let scale: CGFloat
+    /// AppKit frame of the display the content is on.
+    public let screenFrame: CGRect
+
+    public init(
+        filter: SCContentFilter, displayID: CGDirectDisplayID?, windowID: CGWindowID?, sourceRect: CGRect?, pointSize: CGSize, scale: CGFloat,
+        screenFrame: CGRect
+    ) {
+        self.filter = filter
+        self.displayID = displayID
+        self.windowID = windowID
+        self.sourceRect = sourceRect
+        self.pointSize = pointSize
+        self.scale = scale
+        self.screenFrame = screenFrame
+    }
+
+    /// Native size of the content in pixels.
+    public var pixelSize: CGSize { CGSize(width: (pointSize.width * scale).rounded(), height: (pointSize.height * scale).rounded()) }
+}
+
 public enum CaptureError: LocalizedError, Equatable {
     case permissionDenied
     case displayNotFound
@@ -189,6 +222,73 @@ public final class ScreenCaptureService {
         } catch {
             throw CaptureError.captureFailed(error.localizedDescription)
         }
+    }
+
+    // MARK: - Streams
+
+    /// Resolves a display (optionally a part of it) into a stream filter. The app's own windows are excluded except
+    /// those in `includedWindowNumbers` (camera bubble and effect overlays that belong in the recording).
+    public func streamTarget(displayID: CGDirectDisplayID, localRect: CGRect?, includedWindowNumbers: [Int]) async throws -> StreamTarget {
+        guard ScreenPermission.isGranted else { throw CaptureError.permissionDenied }
+        guard let screen = NSScreen.screens.first(where: { $0.displayID == displayID }) else { throw CaptureError.displayNotFound }
+        var content = try await shareableContent(maxAge: 0.5)
+        if !content.displays.contains(where: { $0.displayID == displayID }) || !Self.containsAll(includedWindowNumbers, in: content) {
+            content = try await shareableContent(maxAge: 0)
+        }
+        guard let display = content.displays.first(where: { $0.displayID == displayID }) else { throw CaptureError.displayNotFound }
+        let filter = makeDisplayFilter(display: display, content: content, includedWindowNumbers: includedWindowNumbers)
+        let bounds = CGRect(origin: .zero, size: screen.frame.size)
+        var sourceRect: CGRect?
+        if let localRect {
+            let clipped = localRect.intersection(bounds)
+            guard !clipped.isNull, clipped.width >= 2, clipped.height >= 2 else { throw CaptureError.emptyRegion }
+            sourceRect = clipped
+        }
+        return StreamTarget(
+            filter: filter, displayID: displayID, windowID: nil, sourceRect: sourceRect, pointSize: sourceRect?.size ?? bounds.size,
+            scale: screen.backingScaleFactor, screenFrame: screen.frame)
+    }
+
+    /// Resolves a window into a stream filter that follows it wherever it moves and whatever covers it.
+    public func streamTarget(windowID: CGWindowID) async throws -> StreamTarget {
+        guard ScreenPermission.isGranted else { throw CaptureError.permissionDenied }
+        var content = try await shareableContent(maxAge: 0.5)
+        if !content.windows.contains(where: { $0.windowID == windowID }) {
+            content = try await shareableContent(maxAge: 0)
+        }
+        guard let window = content.windows.first(where: { $0.windowID == windowID }) else { throw CaptureError.windowNotFound }
+        let filter = SCContentFilter(desktopIndependentWindow: window)
+        let scale = CGFloat(filter.pointPixelScale)
+        let screenFrame = NSScreen.screens.first { $0.frame.intersects(Self.appKitFrame(of: window.frame)) }?.frame ?? .zero
+        return StreamTarget(
+            filter: filter, displayID: nil, windowID: windowID, sourceRect: nil, pointSize: filter.contentRect.size, scale: scale,
+            screenFrame: screenFrame)
+    }
+
+    /// A display filter for an updated set of included own windows (e.g. after the camera bubble appears).
+    public func updatedDisplayFilter(displayID: CGDirectDisplayID, includedWindowNumbers: [Int]) async throws -> SCContentFilter {
+        let content = try await shareableContent(maxAge: 0)
+        guard let display = content.displays.first(where: { $0.displayID == displayID }) else { throw CaptureError.displayNotFound }
+        return makeDisplayFilter(display: display, content: content, includedWindowNumbers: includedWindowNumbers)
+    }
+
+    private func makeDisplayFilter(display: SCDisplay, content: SCShareableContent, includedWindowNumbers: [Int]) -> SCContentFilter {
+        let pid = ProcessInfo.processInfo.processIdentifier
+        let ownApps = content.applications.filter { $0.processID == pid }
+        let included = Set(includedWindowNumbers)
+        let excepted = content.windows.filter { included.contains(Int($0.windowID)) }
+        return SCContentFilter(display: display, excludingApplications: ownApps, exceptingWindows: excepted)
+    }
+
+    private static func containsAll(_ windowNumbers: [Int], in content: SCShareableContent) -> Bool {
+        let known = Set(content.windows.map { Int($0.windowID) })
+        return windowNumbers.allSatisfy { known.contains($0) }
+    }
+
+    /// Converts a Core Graphics (top-left origin) global frame into AppKit coordinates.
+    private static func appKitFrame(of cgFrame: CGRect) -> CGRect {
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        return CGRect(x: cgFrame.minX, y: primaryHeight - cgFrame.maxY, width: cgFrame.width, height: cgFrame.height)
     }
 
     // MARK: - Private

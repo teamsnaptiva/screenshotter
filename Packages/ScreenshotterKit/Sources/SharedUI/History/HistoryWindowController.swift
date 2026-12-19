@@ -5,19 +5,24 @@ import SwiftUI
 
 /// Actions the history window can trigger.
 public struct HistoryActions {
+    /// Copies a screenshot's image, or a recording's file.
     public var copy: (HistoryItem) -> Void
+    /// Opens a screenshot in the editor, or a recording in the recording editor.
     public var edit: (HistoryItem) -> Void
     public var pin: (HistoryItem) -> Void
     public var copyText: (HistoryItem) -> Void
+    /// Plays a recording in the default movie player.
+    public var play: (HistoryItem) -> Void
 
     public init(
         copy: @escaping (HistoryItem) -> Void, edit: @escaping (HistoryItem) -> Void, pin: @escaping (HistoryItem) -> Void,
-        copyText: @escaping (HistoryItem) -> Void
+        copyText: @escaping (HistoryItem) -> Void, play: @escaping (HistoryItem) -> Void
     ) {
         self.copy = copy
         self.edit = edit
         self.pin = pin
         self.copyText = copyText
+        self.play = play
     }
 }
 
@@ -71,7 +76,7 @@ private struct HistoryView: View {
             if store.items.isEmpty {
                 ContentUnavailableView(
                     L("No Captures Yet"), systemImage: "photo.on.rectangle.angled",
-                    description: Text(L("Your screenshots appear here. They are stored only on this Mac.")))
+                    description: Text(L("Your screenshots and recordings appear here. They are stored only on this Mac.")))
             } else if items.isEmpty {
                 ContentUnavailableView.search(text: query)
             } else {
@@ -79,7 +84,7 @@ private struct HistoryView: View {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 190, maximum: 260), spacing: 16)], spacing: 16) {
                         ForEach(items) { item in
                             HistoryCell(item: item, store: store, isSelected: selection.contains(item.id))
-                                .onTapGesture(count: 2) { actions.edit(item) }
+                                .onTapGesture(count: 2) { open(item) }
                                 .simultaneousGesture(
                                     TapGesture().onEnded {
                                         if NSEvent.modifierFlags.contains(.command) {
@@ -90,7 +95,7 @@ private struct HistoryView: View {
                                     }
                                 )
                                 .contextMenu { contextMenu(for: item) }
-                                .onDrag { NSItemProvider(contentsOf: item.savedFileURL ?? store.imageURL(for: item.id)) ?? NSItemProvider() }
+                                .onDrag { dragProvider(for: item) }
                         }
                     }
                     .padding(20)
@@ -151,12 +156,39 @@ private struct HistoryView: View {
         selection.removeAll()
     }
 
+    /// Double-click: screenshots open in the editor, movies play, studio projects open in the recording editor.
+    private func open(_ item: HistoryItem) {
+        switch item.mediaKind {
+        case .image: actions.edit(item)
+        case .video: if item.fileExists { actions.play(item) }
+        case .studioProject: if item.fileExists { actions.edit(item) }
+        }
+    }
+
+    private func dragProvider(for item: HistoryItem) -> NSItemProvider {
+        if item.isRecording {
+            guard item.fileExists, let url = item.savedFileURL else { return NSItemProvider() }
+            return NSItemProvider(contentsOf: url) ?? NSItemProvider()
+        }
+        return NSItemProvider(contentsOf: item.savedFileURL ?? store.imageURL(for: item.id)) ?? NSItemProvider()
+    }
+
     @ViewBuilder
     private func contextMenu(for item: HistoryItem) -> some View {
-        Button(L("Copy")) { actions.copy(item) }
-        Button(L("Open in Editor")) { actions.edit(item) }
-        Button(L("Pin to Screen")) { actions.pin(item) }
-        Button(L("Copy Text")) { actions.copyText(item) }
+        if item.isRecording {
+            if item.fileExists {
+                if item.mediaKind == .video {
+                    Button(L("Play")) { actions.play(item) }
+                    Button(L("Copy")) { actions.copy(item) }
+                }
+                Button(L("Open in Recording Editor")) { actions.edit(item) }
+            }
+        } else {
+            Button(L("Copy")) { actions.copy(item) }
+            Button(L("Open in Editor")) { actions.edit(item) }
+            Button(L("Pin to Screen")) { actions.pin(item) }
+            Button(L("Copy Text")) { actions.copyText(item) }
+        }
         if let url = item.savedFileURL, FileManager.default.fileExists(atPath: url.path) {
             Button(L("Show in Finder")) { NSWorkspace.shared.activateFileViewerSelecting([url]) }
         }
@@ -190,12 +222,23 @@ private struct HistoryCell: View {
                 }
             }
             .frame(height: 140)
+            .overlay(alignment: .bottomLeading) {
+                if item.isRecording {
+                    Label(recordingBadge, systemImage: item.mediaKind == .studioProject ? "film.stack" : "play.fill")
+                        .font(.system(size: 10, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(.black.opacity(0.6)))
+                        .padding(10)
+                }
+            }
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .strokeBorder(isSelected ? Color.accentColor : Color.primary.opacity(0.1), lineWidth: isSelected ? 3 : 0.5)
             )
             VStack(alignment: .leading, spacing: 1) {
-                Text(item.sourceApplication ?? L("Screenshot"))
+                Text(title)
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)
                 Text(verbatim: "\(item.createdAt.formatted(date: .abbreviated, time: .shortened)) · \(item.pixelWidth)×\(item.pixelHeight)")
@@ -207,8 +250,18 @@ private struct HistoryCell: View {
         .contentShape(Rectangle())
         .task(id: item.id) { await loadThumbnail() }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(item.sourceApplication ?? L("Screenshot")), \(item.createdAt.formatted(date: .abbreviated, time: .shortened))")
+        .accessibilityLabel("\(title), \(item.createdAt.formatted(date: .abbreviated, time: .shortened))")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var title: String {
+        if item.isRecording, !item.fileExists { return L("Recording (file missing)") }
+        return item.sourceApplication ?? (item.isRecording ? L("Recording") : L("Screenshot"))
+    }
+
+    private var recordingBadge: String {
+        let total = Int((item.duration ?? 0).rounded())
+        return String(format: "%d:%02d", total / 60, total % 60)
     }
 
     private func loadThumbnail() async {

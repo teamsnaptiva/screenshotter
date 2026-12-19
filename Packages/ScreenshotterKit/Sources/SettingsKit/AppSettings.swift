@@ -2,6 +2,7 @@ import AnnotationKit
 import ExportKit
 import Foundation
 import Observation
+import RecordingKit
 
 /// Every user preference, as one Codable value. Missing keys decode to their defaults so that settings written by
 /// older versions keep working when new preferences are added.
@@ -55,6 +56,9 @@ public struct SettingsSnapshot: Codable, Equatable, Sendable {
     public var lastTool: AnnotationTool = .arrow
     public var lastStamp = "👍"
 
+    // Recording
+    public var recording = RecordingPreferences()
+
     // State
     public var lastRegion: SavedRegion?
 
@@ -72,6 +76,7 @@ public struct SettingsSnapshot: Codable, Equatable, Sendable {
         case historyEnabled, historyLimit, historyMaxAgeDays
         case ocrLanguages
         case palette, toolStyles, toolbar, toolbarSize, lastTool, lastStamp
+        case recording
         case lastRegion
     }
 
@@ -113,6 +118,7 @@ public struct SettingsSnapshot: Codable, Equatable, Sendable {
         toolbarSize = value(.toolbarSize, d.toolbarSize)
         lastTool = value(.lastTool, d.lastTool)
         lastStamp = value(.lastStamp, d.lastStamp)
+        recording = value(.recording, d.recording)
         lastRegion = value(.lastRegion, d.lastRegion)
     }
 
