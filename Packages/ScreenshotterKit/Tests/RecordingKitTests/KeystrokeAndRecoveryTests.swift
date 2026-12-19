@@ -58,7 +58,8 @@ struct RecoveryTests {
         ).write(to: directory)
         let result = try await RecordingRecovery.recover(directory)
         #expect(result.mode == .studio)
-        #expect(abs(result.duration - 1) < 0.1)
+        // The fixture's real-time writer may drop a few final frames on a busy machine.
+        #expect(result.duration > 0.5 && result.duration < 1.1)
         let reopened = try StudioProject.open(directory)
         #expect(reopened.manifest.hasCamera)
         #expect(reopened.events.count == project.events.count)

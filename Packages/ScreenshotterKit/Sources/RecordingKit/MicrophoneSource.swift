@@ -21,9 +21,14 @@ public enum CaptureDevices {
     }
 
     public static func cameras() -> [CaptureDeviceInfo] {
-        let session = AVCaptureDevice.DiscoverySession(
-            deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera, .deskViewCamera], mediaType: .video, position: .unspecified)
-        return session.devices.filter { $0.deviceType != .deskViewCamera }.map { CaptureDeviceInfo(id: $0.uniqueID, name: $0.localizedName) }
+        var types: [AVCaptureDevice.DeviceType] = [.builtInWideAngleCamera, .external]
+        // Asking for Continuity Camera without opting in through Info.plist raises an exception, so only apps that
+        // declare it (Screenshotter does) list iPhones used as cameras.
+        if Bundle.main.object(forInfoDictionaryKey: "NSCameraUseContinuityCameraDeviceType") as? Bool == true {
+            types.append(.continuityCamera)
+        }
+        let session = AVCaptureDevice.DiscoverySession(deviceTypes: types, mediaType: .video, position: .unspecified)
+        return session.devices.map { CaptureDeviceInfo(id: $0.uniqueID, name: $0.localizedName) }
     }
 
     static func device(id: String?, mediaType: AVMediaType) -> AVCaptureDevice? {
