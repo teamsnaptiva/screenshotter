@@ -35,7 +35,9 @@ jobs:
       - name: Show crash reports
         if: failure()
         run: |
-          for report in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -n 3); do
+          # ReportCrash writes reports a few seconds after the process dies.
+          sleep 20
+          for report in $(find ~/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports -name '*.ips' -mmin -20 2>/dev/null | head -n 5); do
             echo "::group::$report"
             python3 - "$report" <<'PY'
           import json, sys
