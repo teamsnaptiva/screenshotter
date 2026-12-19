@@ -49,7 +49,7 @@ the window itself.
 - Scaling to the chosen size happens on the GPU inside ScreenCaptureKit.
 - Instant recordings are finished by copying the video as is. Only the audio tracks are mixed into one AAC track,
   so stopping stays quick even for long recordings.
-- Studio exports render on the GPU (Core Image on Metal) with several frames in flight, straight into the encoder's
+- Studio exports render on the GPU (Core Image) with several frames in flight, straight into the encoder's
   YUV format. The background and its shadow are drawn once per export.
 - When the Mac gets hot (thermal state serious or critical) a 60 fps recording drops to 30 fps, and returns to 60 fps
   when it cools down. Recording stops by itself if free disk space falls below 512 MB.
@@ -61,8 +61,8 @@ Measured on an M1 Pro (`RECORDING_BENCHMARKS=1 swift test --filter PerformanceBe
 | Task | Time |
 |---|---|
 | Finish a 5-minute 1080p30 instant recording with two audio tracks | 2.8 s |
-| Export a 30 s studio recording, 1080p30 source → 1080p | 6.8 s (4.4× real time) |
-| Export a 30 s studio recording, 1440p60 Retina source → 1080p | 10.2 s (2.9× real time; a plain transcode of the same file takes 12.9 s) |
+| Export a 30 s studio recording, 1080p30 source → 1080p | 4.6 s (6.5× real time) |
+| Export a 30 s studio recording, 1440p60 Retina source → 1080p | 9.2 s (3.3× real time; a plain transcode of the same file takes 12.9 s) |
 
 Measured live on the same Mac (built-in 3456 × 2234 Retina display):
 
