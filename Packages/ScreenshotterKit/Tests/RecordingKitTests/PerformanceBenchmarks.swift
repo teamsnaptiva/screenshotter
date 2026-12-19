@@ -68,7 +68,10 @@ struct PerformanceBenchmarks {
             createdAt: Date(), duration: 30, screenWidth: width, screenHeight: height, pointsPerPixel: 0.5, frameRate: fps, hasCamera: false,
             cameraWidth: nil, cameraHeight: nil, audioTracks: [], cursors: [], isWindow: false, sourceApplication: nil)
         try StudioProject.writeManifest(manifest, to: project)
-        let events = (0..<30).map { RecordingEvent(t: Double($0), kind: $0 % 5 == 0 ? .click : .pointer, x: Double($0) / 30, y: 0.5) }
+        let events: [RecordingEvent] = (0..<30).map { (second: Int) -> RecordingEvent in
+            let kind: RecordingEvent.Kind = second % 5 == 0 ? .click : .pointer
+            return RecordingEvent(t: Double(second), kind: kind, x: Double(second) / 30, y: 0.5)
+        }
         var edit = StudioEdit()
         edit.zoomSegments = ZoomPlanner.plan(events: events, duration: 30)
         try StudioProject(url: project, manifest: manifest, edit: edit, events: events).saveEdit()

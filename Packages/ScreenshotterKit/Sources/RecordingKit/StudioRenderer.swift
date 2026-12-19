@@ -282,11 +282,15 @@ public final class StudioRenderer: @unchecked Sendable {
         case .solid(let color):
             return CIImage(color: CIColor(red: color.red, green: color.green, blue: color.blue, alpha: color.alpha)).cropped(to: bounds)
         case .gradient(let start, let end, let angle):
-            let radians = angle * .pi / 180
+            let radians = CGFloat(angle) * .pi / 180
+            let cosine: CGFloat = cos(radians)
+            let sine: CGFloat = sin(radians)
             let center = CGPoint(x: size.width / 2, y: size.height / 2)
-            let half = (abs(cos(radians)) * size.width + abs(sin(radians)) * size.height) / 2
+            let horizontal: CGFloat = abs(cosine) * size.width
+            let vertical: CGFloat = abs(sine) * size.height
+            let half: CGFloat = (horizontal + vertical) / 2
             // Angles are measured with y pointing down (90° runs top → bottom); Core Image's y points up.
-            let direction = CGPoint(x: cos(radians), y: -sin(radians))
+            let direction = CGPoint(x: cosine, y: -sine)
             let filter = CIFilter.linearGradient()
             filter.point0 = CGPoint(x: center.x - direction.x * half, y: center.y - direction.y * half)
             filter.point1 = CGPoint(x: center.x + direction.x * half, y: center.y + direction.y * half)
