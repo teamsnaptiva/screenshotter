@@ -32,6 +32,27 @@ jobs:
       - name: Test
         run: make test
 
+      - name: Show crash reports
+        if: failure()
+        run: |
+          for report in $(ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -n 3); do
+            echo "::group::$report"
+            python3 - "$report" <<'PY'
+          import json, sys
+          lines = open(sys.argv[1]).read().split("\n", 1)
+          body = json.loads(lines[1])
+          print(body.get("exception"), body.get("termination", {}).get("indicator"))
+          for reason in body.get("asi", {}).values():
+              print("\n".join(reason))
+          crashed = body["threads"][body.get("faultingThread", 0)]
+          images = body.get("usedImages", [])
+          for frame in crashed.get("frames", [])[:40]:
+              image = images[frame["imageIndex"]].get("name", "?") if frame.get("imageIndex") is not None else "?"
+              print(f'{image:40} {frame.get("symbol", hex(frame.get("imageOffset", 0)))}')
+          PY
+            echo "::endgroup::"
+          done
+
       - name: Build app
         run: |
           xcodegen generate --quiet
