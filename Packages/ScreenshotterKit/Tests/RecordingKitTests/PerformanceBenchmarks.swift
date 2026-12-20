@@ -26,21 +26,43 @@ struct PerformanceBenchmarks {
                 audioInputs.append(input)
             }
         }
-        writer.startWriting()
+        guard writer.startWriting() else { throw writer.error ?? RecordingError.writerFailed("Cannot start synthetic movie") }
+        defer { if writer.status == .writing { writer.cancelWriting() } }
         writer.startSession(atSourceTime: .zero)
-        for frame in 0..<(seconds * fps) {
-            let time = CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps))
-            while !video.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(1)) }
-            video.append(SyntheticMedia.videoSample(width: Int(size.width), height: Int(size.height), hostTime: time, luma: UInt8(20 + frame % 200)))
-            for (index, input) in audioInputs.enumerated() where frame % 2 == 0 {
-                let frames = 48_000 * 2 / fps
-                let audioTime = CMTime(value: CMTimeValue(frame * 48_000 / fps), timescale: 48_000)
-                while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(1)) }
-                input.append(SyntheticMedia.audioSample(frames: frames, channels: index == 0 ? 2 : 1, hostTime: audioTime, amplitude: 0.2))
+
+        // A blocked video input may need more audio before it becomes ready again.
+        // Advance each track independently and finish it as soon as its last sample is written.
+        var videoFrame = 0
+        var audioFrames = Array(repeating: 0, count: audioInputs.count)
+        let frameCount = seconds * fps
+        var lastProgress = ContinuousClock.now
+        while videoFrame < frameCount || audioFrames.contains(where: { $0 < frameCount }) {
+            var advanced = false
+            if videoFrame < frameCount && video.isReadyForMoreMediaData {
+                let time = CMTime(value: CMTimeValue(videoFrame), timescale: CMTimeScale(fps))
+                let sample = SyntheticMedia.videoSample(width: Int(size.width), height: Int(size.height), hostTime: time, luma: UInt8(20 + videoFrame % 200))
+                guard video.append(sample) else { throw writer.error ?? RecordingError.writerFailed("Video sample rejected") }
+                videoFrame += 1
+                if videoFrame == frameCount { video.markAsFinished() }
+                advanced = true
+            }
+            for (index, input) in audioInputs.enumerated() where audioFrames[index] < frameCount && input.isReadyForMoreMediaData {
+                let time = CMTime(value: CMTimeValue(audioFrames[index] * 48_000 / fps), timescale: 48_000)
+                let sample = SyntheticMedia.audioSample(frames: 48_000 * 2 / fps, channels: index == 0 ? 2 : 1, hostTime: time, amplitude: 0.2)
+                guard input.append(sample) else { throw writer.error ?? RecordingError.writerFailed("Audio sample rejected") }
+                audioFrames[index] += 2
+                if audioFrames[index] >= frameCount { input.markAsFinished() }
+                advanced = true
+            }
+            if advanced {
+                lastProgress = .now
+            } else {
+                guard writer.status == .writing, ContinuousClock.now - lastProgress < .seconds(10) else {
+                    throw writer.error ?? RecordingError.writerFailed("No progress writing synthetic media")
+                }
+                try await Task.sleep(for: .milliseconds(1))
             }
         }
-        video.markAsFinished()
-        audioInputs.forEach { $0.markAsFinished() }
         await writer.finishWriting()
         #expect(writer.status == .completed)
     }
@@ -55,6 +77,15 @@ struct PerformanceBenchmarks {
         let elapsed = (ContinuousClock.now - start).seconds
         print("BENCH finalize 5 min 1080p30 + 2 audio tracks: \(String(format: "%.2f", elapsed)) s")
         #expect(elapsed <= 3)
+
+        // Validate the workload after timing it. Missing a track would make the benchmark faster.
+        let asset = AVURLAsset(url: raw)
+        let tracks = try await asset.loadTracks(withMediaType: .audio)
+        #expect(tracks.count == 2)
+        for track in tracks {
+            let duration = try await track.load(.timeRange).duration.seconds
+            #expect(abs(duration - 300) < 0.1)
+        }
     }
 
     @Test(arguments: [(2560, 1440, 60), (1920, 1080, 30)])

@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- The optional recording benchmark can now generate a five-minute movie when the encoder needs more audio before accepting another video frame.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added
