@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - Step counters can use uppercase letters, lowercase letters or Roman numerals. Choose a numbering style in the style bar or editor inspector. Existing projects keep their decimal numbers.
 
+### Fixed
+- The optional recording benchmark can now generate a five-minute movie when the encoder needs more audio before accepting another video frame.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added
