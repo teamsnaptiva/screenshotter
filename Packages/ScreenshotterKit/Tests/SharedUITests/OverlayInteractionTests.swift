@@ -311,6 +311,35 @@ struct OverlayInteractionTests {
         window.close()
     }
 
+    @Test func changingCounterLabelsPreservesStepNumbers() throws {
+        let services = EditorServices(copy: { _, _ in }, save: { _, _ in nil }, pin: { _, _ in }, recognizeText: { _ in })
+        let editor = EditorWindowController(
+            document: AnnotationDocument(baseImage: makeSnapshot().image, scale: 2), services: services, settings: makeSettings())
+        defer { editor.window?.close() }
+        let model = editor.model
+        model.tool = .counter
+        model.updateStyle { $0.counterNumbering = .uppercase }
+        for point in [CGPoint(x: 60, y: 60), CGPoint(x: 160, y: 60)] {
+            model.mouseDown(at: point, modifiers: [], clickCount: 1, tolerance: 4)
+            model.mouseUp(at: point, modifiers: [])
+        }
+        let second = try #require(model.document.annotations.last)
+        #expect(second.shape == .counter(center: CGPoint(x: 160, y: 60), number: 2))
+        #expect(second.style.counterNumbering == .uppercase)
+        model.selection = [second.id]
+        model.updateStyle { $0.counterNumbering = .roman }
+        #expect(model.singleSelection?.shape == second.shape)
+        #expect(model.singleSelection?.style.counterNumbering == .roman)
+        #expect(model.document.annotations.first?.style.counterNumbering == .uppercase)
+        #expect(model.document.nextCounterNumber == 3)
+
+        let inspector = InspectorView(controller: editor, viewModel: editor.viewModel).frame(width: InspectorView.width, height: 650)
+        try writeUISnapshot(of: NSHostingViewSized(inspector), named: "editor-counter")
+        try writeUISnapshot(of: NSHostingViewSized(StyleBarView(model: model)), named: "toolbar-counter")
+        model.undo()
+        #expect(model.singleSelection == second)
+    }
+
     @Test func stampPickerOffersCalloutsInFullRows() throws {
         let stamps = StyleBarView.stamps
         #expect(Set(stamps).count == stamps.count)

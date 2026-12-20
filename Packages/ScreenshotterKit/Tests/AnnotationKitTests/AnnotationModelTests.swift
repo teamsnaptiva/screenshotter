@@ -130,14 +130,33 @@ struct AnnotationGeometryTests {
         #expect(decoded == annotations)
     }
 
+    @Test func counterLabels() {
+        #expect(CounterNumbering.decimal.label(for: 27) == "27")
+        #expect([1, 26, 27, 28, 52, 702, 703].map(CounterNumbering.uppercase.label) == ["A", "Z", "AA", "AB", "AZ", "ZZ", "AAA"])
+        #expect([1, 26, 27, 28].map(CounterNumbering.lowercase.label) == ["a", "z", "aa", "ab"])
+        #expect([1, 4, 9, 40, 90, 400, 900, 1994].map(CounterNumbering.roman.label) == ["I", "IV", "IX", "XL", "XC", "CD", "CM", "MCMXCIV"])
+        #expect(CounterNumbering.uppercase.label(for: 0) == "0")
+        #expect(CounterNumbering.roman.label(for: 4000) == "4000")
+    }
+
+    @Test func counterNumberingSurvivesProjectRoundTrip() throws {
+        var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(AnnotationStyle())) as? [String: Any])
+        json["counterNumbering"] = "roman"
+        let decoded = try JSONDecoder().decode(AnnotationStyle.self, from: JSONSerialization.data(withJSONObject: json))
+        let saved = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(decoded)) as? [String: Any])
+        #expect(saved["counterNumbering"] as? String == "roman")
+    }
+
     @Test func stylesSavedBeforeBadgeOptionsDecodeWithDefaults() throws {
         var json = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(AnnotationStyle(color: .blue, fontSize: 30))) as? [String: Any])
         json.removeValue(forKey: "counterShape")
         json.removeValue(forKey: "counterFill")
+        json.removeValue(forKey: "counterNumbering")
         let decoded = try JSONDecoder().decode(AnnotationStyle.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(decoded == AnnotationStyle(color: .blue, fontSize: 30))
         #expect(decoded.counterShape == .circle)
         #expect(decoded.counterFill == .filled)
+        #expect(decoded.counterNumbering == .decimal)
     }
 
     @Test func squareBadgesAreHitInTheirCorners() {

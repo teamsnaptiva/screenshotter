@@ -128,6 +128,17 @@ extension CounterShape {
     }
 }
 
+extension CounterNumbering {
+    var title: String {
+        switch self {
+        case .decimal: L("Numbers (1, 2, 3)")
+        case .uppercase: L("Uppercase (A, B, C)")
+        case .lowercase: L("Lowercase (a, b, c)")
+        case .roman: L("Roman (I, II, III)")
+        }
+    }
+}
+
 extension CounterFill {
     var title: String {
         switch self {

@@ -68,6 +68,12 @@ struct RendererSnapshotTests {
             ),
             ("counter", Annotation(shape: .counter(center: CGPoint(x: 100, y: 60), number: 7), style: AnnotationStyle(color: .red, fontSize: 24))),
             (
+                "counter-roman",
+                Annotation(
+                    shape: .counter(center: CGPoint(x: 100, y: 60), number: 38),
+                    style: AnnotationStyle(color: .blue, fontSize: 52, counterNumbering: .roman))
+            ),
+            (
                 "counter-rounded-outlined",
                 Annotation(
                     shape: .counter(center: CGPoint(x: 100, y: 60), number: 2),

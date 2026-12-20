@@ -33,6 +33,20 @@ struct ToolPaletteView: View {
     }
 }
 
+struct CounterNumberingPicker: View {
+    var model: AnnotationEditorModel
+
+    var body: some View {
+        let numbering = Binding(
+            get: { model.displayedStyle.counterNumbering },
+            set: { value in model.updateStyle { $0.counterNumbering = value } })
+        Picker(L("Numbering"), selection: numbering) {
+            ForEach(CounterNumbering.allCases, id: \.self) { Text($0.title).tag($0) }
+        }
+        .labelsHidden()
+    }
+}
+
 /// Contextual style controls for the active tool or selection.
 struct StyleBarView: View {
     var model: AnnotationEditorModel
@@ -123,6 +137,9 @@ struct StyleBarView: View {
                             Label(fill.title, systemImage: fill.symbolName(for: style.counterShape))
                         }
                     }
+                }
+                menuButton(symbol: "list.number", help: L("Numbering")) {
+                    CounterNumberingPicker(model: model).pickerStyle(.inline)
                 }
             }
             if capabilities.contains(.cornerRadius) {
