@@ -366,14 +366,21 @@ struct StudioProExportTests {
         let output = directory.deletingLastPathComponent().appendingPathComponent("\(UUID().uuidString).mp4")
         defer { try? FileManager.default.removeItem(at: output) }
         try await MovieExporter.export(project: project, options: ExportOptions(format: .mp4(.h264), sizePreset: .hd720), to: output)
-        // The fixture records in real time and can lose its last frames on a busy machine: expect what was written.
-        let recorded = try await AVURLAsset(url: project.screenMovieURL).loadTracks(withMediaType: .video).first!.load(.timeRange).end.seconds
-        let expected = 1 + 0.5 + 1.0 / 2 + max(0, min(2, recorded) - 1.5)
+        // The fixture records video and audio in real time, and on a busy machine either can end a little early:
+        // expect what each track actually holds. Recording time t plays at: 1 s of intro, then 0…0.5 s at 1×,
+        // 0.5…1.5 s at 2× and the rest at 1×.
+        func movieTime(_ t: Double) -> Double { 1 + min(t, 0.5) + max(0, min(t, 1.5) - 0.5) / 2 + max(0, t - 1.5) }
+        let source = AVURLAsset(url: project.screenMovieURL)
+        let recordedVideo = try await source.loadTracks(withMediaType: .video).first!.load(.timeRange).end.seconds
+        let recordedAudio = try await source.loadTracks(withMediaType: .audio).first!.load(.timeRange).end.seconds
+        let expected = movieTime(min(2, recordedVideo))
         let asset = AVURLAsset(url: output)
         let movieDuration = try await asset.load(.duration).seconds
         #expect(abs(movieDuration - expected) < 0.1, "duration \(movieDuration), expected \(expected)")
         let audio = try #require(try await asset.loadTracks(withMediaType: .audio).first)
-        #expect(abs(try await audio.load(.timeRange).duration.seconds - expected) < 0.15)
+        let audioEnd = try await audio.load(.timeRange).end.seconds
+        let expectedAudioEnd = min(expected, movieTime(min(2, recordedAudio)))
+        #expect(abs(audioEnd - expectedAudioEnd) < 0.15, "audio ends at \(audioEnd), expected \(expectedAudioEnd)")
     }
 
     @Test func lookChangesKeepTheAssembledMovie() async throws {
