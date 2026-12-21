@@ -61,7 +61,7 @@ struct PausesAndCaptionsTests {
         let levels = (0..<100).map { $0 >= 80 ? Float(0.6) : Float(0.01) }
         let pauses = PauseDetector.pauses(events: events, levels: levels, duration: 10)
         #expect(pauses.count == 1)
-        let pause = try? #require(pauses.first)
+        let pause = pauses.first
         #expect(abs((pause?.lowerBound ?? 0) - 1.8) < 0.01)
         #expect(abs((pause?.upperBound ?? 0) - 5.2) < 0.01)
         // Without audio the end of the recording (7.5…10) is also quiet.
@@ -187,7 +187,10 @@ struct LoudnessTests {
             let output = AudioEnhancer.normalize(Self.speechLike(seconds: 4, level: 0.05), channels: 1, sampleRate: Self.rate, target: target)
             let loudness = try #require(LoudnessMeter.integratedLoudness(output, channels: 1, sampleRate: Self.rate))
             #expect(abs(loudness - target) < 1, "target \(target), got \(loudness)")
-            #expect(output.map(abs).max() ?? 1 <= pow(10, -1 / 20) + 1e-4)
+            // The limiter's ceiling is −1 dBFS.
+            let ceiling = Float(pow(10.0, -1.0 / 20.0)) + 1e-4
+            let peak: Float = output.map(abs).max() ?? 1
+            #expect(peak <= ceiling)
         }
     }
 
