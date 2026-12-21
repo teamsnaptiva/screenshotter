@@ -365,6 +365,11 @@ struct BackgroundSwatch: View {
                 ))
         case .transparent:
             return AnyShapeStyle(Color.clear)
+        case .wallpaper(let id):
+            if let image = Wallpaper.named(id)?.image(size: CGSize(width: 160, height: 100)) {
+                return AnyShapeStyle(ImagePaint(image: Image(decorative: image, scale: 2), scale: 0.5))
+            }
+            return AnyShapeStyle(Color.gray)
         }
     }
 }

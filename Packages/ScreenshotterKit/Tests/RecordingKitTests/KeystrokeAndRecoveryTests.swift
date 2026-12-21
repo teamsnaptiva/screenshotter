@@ -55,6 +55,7 @@ struct RecoveryTests {
         try FileManager.default.removeItem(at: StudioProject.editURL(in: directory))
         var request = RecordingRequest(target: .display(id: 1), mode: .studio)
         request.recordsSystemAudio = true
+        request.cameraCorner = .topLeft
         try RecordingSessionInfo(
             request: request, audioTrackKinds: [.system], pixelWidth: 640, pixelHeight: 400, pointsPerPixel: 0.5, frameRate: 30, codec: .h264,
             isWindow: false, createdAt: project.manifest.createdAt, sourceApplication: nil
@@ -65,6 +66,7 @@ struct RecoveryTests {
         #expect(result.duration > 0.5 && result.duration < 1.1)
         let reopened = try StudioProject.open(directory)
         #expect(reopened.manifest.hasCamera)
+        #expect(reopened.edit.camera.corner == .topLeft, "the camera stays where the bubble was put")
         #expect(reopened.events.count == project.events.count)
         #expect(!FileManager.default.fileExists(atPath: directory.appendingPathComponent(RecordingSessionInfo.fileName).path))
     }

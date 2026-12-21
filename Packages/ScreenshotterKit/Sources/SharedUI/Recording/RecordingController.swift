@@ -257,6 +257,7 @@ public final class RecordingController {
             await prepareCamera()
             if camera == nil { request.recordsCamera = false }
         }
+        if let cameraBubble { request.cameraCorner = cameraBubble.corner }
         startLiveEffects(for: request)
         let directory = Self.workingDirectory(studio: request.mode == .studio)
         let session = RecordingSession(
@@ -379,10 +380,18 @@ public final class RecordingController {
             let source = try CameraSource(deviceID: preferences.cameraID)
             source.start()
             camera = source
-            let bubble = CameraBubblePanel(session: source.session, style: preferences.cameraStyle, near: bubbleAnchor)
+            let bubble = CameraBubblePanel(
+                session: source.session, style: preferences.cameraStyle, corner: preferences.cameraCorner, in: bubbleAnchor,
+                snapsToCorners: capturesSeparateTracks)
             bubble.onStyleChange = { [weak self] style in
                 guard let self, self.scripted == nil else { return }
                 self.settings.recording.cameraStyle = style
+            }
+            bubble.onCornerChange = { [weak self] corner in
+                guard let self else { return }
+                // A studio recording places the camera where the bubble was dropped, even mid-recording.
+                self.session?.cameraCorner = corner
+                if self.scripted == nil { self.settings.recording.cameraCorner = corner }
             }
             bubble.orderFrontRegardless()
             cameraBubble = bubble
@@ -497,9 +506,11 @@ public final class RecordingController {
             },
             toggleCameraVisibility: { [weak self] in self?.toggleCameraVisibility() },
             preferencesChanged: { [weak self] in
-                self?.syncCamera()
-                self?.cameraBubble?.apply(self?.preferences.cameraStyle ?? CameraStyle())
-                self?.layoutBar()
+                guard let self else { return }
+                self.syncCamera()
+                self.cameraBubble?.snapsToCorners = self.capturesSeparateTracks
+                self.cameraBubble?.apply(self.preferences.cameraStyle)
+                self.layoutBar()
             },
             showMicrophoneModes: { CaptureDevices.showMicrophoneModes() },
             showVideoEffects: { CaptureDevices.showVideoEffects() }

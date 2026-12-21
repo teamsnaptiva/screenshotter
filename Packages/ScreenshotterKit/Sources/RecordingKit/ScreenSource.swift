@@ -32,7 +32,13 @@ final class ScreenSource: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
     /// Called on the main queue when the stream stops by itself (for example from the system's sharing menu).
     var onStop: (@MainActor (Error?) -> Void)?
 
-    init(target: StreamTarget, outputSize: CGSize, frameRate: Int, showsCursor: Bool, capturesAudio: Bool, queue: DispatchQueue) {
+    /// Captures BGRA with transparency (a window's rounded corners) instead of opaque 4:2:0.
+    private let keepsAlpha: Bool
+
+    init(
+        target: StreamTarget, outputSize: CGSize, frameRate: Int, showsCursor: Bool, capturesAudio: Bool, queue: DispatchQueue, keepsAlpha: Bool = false
+    ) {
+        self.keepsAlpha = keepsAlpha
         self.target = target
         self.outputSize = outputSize
         self.frameRate = frameRate
@@ -46,7 +52,7 @@ final class ScreenSource: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
         configuration.width = Int(outputSize.width)
         configuration.height = Int(outputSize.height)
         configuration.minimumFrameInterval = CMTime(value: 1, timescale: CMTimeScale(frameRate))
-        configuration.pixelFormat = kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
+        configuration.pixelFormat = keepsAlpha ? kCVPixelFormatType_32BGRA : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
         configuration.colorSpaceName = CGColorSpace.sRGB
         configuration.colorMatrix = CGDisplayStream.yCbCrMatrix_ITU_R_709_2
         configuration.showsCursor = showsCursor
@@ -55,8 +61,9 @@ final class ScreenSource: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked
         if #available(macOS 14.0, *) { configuration.preservesAspectRatio = true }
         if let sourceRect = target.sourceRect { configuration.sourceRect = sourceRect }
         if target.windowID != nil {
+            // The window's own shadow would widen the frame and shift pointer positions; studio draws its own shadow.
             configuration.ignoreShadowsSingleWindow = true
-            configuration.shouldBeOpaque = true
+            configuration.shouldBeOpaque = !keepsAlpha
         }
         configuration.capturesAudio = capturesAudio
         if capturesAudio {

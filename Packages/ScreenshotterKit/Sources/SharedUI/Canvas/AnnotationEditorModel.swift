@@ -32,6 +32,10 @@ public final class AnnotationEditorModel {
     public var tool: AnnotationTool {
         didSet {
             guard tool != oldValue else { return }
+            if let allowedTools, !allowedTools.contains(tool) {
+                tool = oldValue
+                return
+            }
             endTextEditing()
             if tool != .select { selection.removeAll() }
             settings.lastTool = tool
@@ -46,6 +50,13 @@ public final class AnnotationEditorModel {
     public private(set) var guides: [GuideLine] = []
     public private(set) var marqueeRect: CGRect?
     public var snappingEnabled = true
+    /// Tools offered by this editor; nil offers every tool. Used by the video overlay editor, where tools that act on
+    /// still pixels (blur, pixelate, magnifier) make no sense.
+    public var allowedTools: Set<AnnotationTool>? {
+        didSet {
+            if let allowedTools, !allowedTools.contains(tool) { tool = .select }
+        }
+    }
     /// Annotations can only be created inside this rect (the overlay selection or the editor crop); nil = image bounds.
     public var drawingBounds: CGRect?
     public private(set) var isInteracting = false

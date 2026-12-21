@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (default)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (varsayılan)"
+          }
+        }
+      }
+    },
     "%@ · Copy color with C (HEX) or ⇧C (RGB)": {
       "localizations": {
         "tr": {
@@ -191,12 +201,122 @@
         }
       }
     },
+    "Add": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Add a subtitle track viewers can turn on": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleyicilerin açabileceği bir altyazı parçası ekle"
+          }
+        }
+      }
+    },
+    "Add at Playhead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynatma Konumuna Ekle"
+          }
+        }
+      }
+    },
+    "Add at the playhead, or over the selected part": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynatma konumuna veya seçili bölüme ekler"
+          }
+        }
+      }
+    },
+    "Add Caption": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazı Ekle"
+          }
+        }
+      }
+    },
+    "Add chapters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümleri ekle"
+          }
+        }
+      }
+    },
+    "Add Logo…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logo Ekle…"
+          }
+        }
+      }
+    },
+    "Add Overlay": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katman Ekle"
+          }
+        }
+      }
+    },
+    "Add Overlay…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katman Ekle…"
+          }
+        }
+      }
+    },
+    "Add Speed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız Ekle"
+          }
+        }
+      }
+    },
     "Add Zoom": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yakınlaştırma Ekle"
+          }
+        }
+      }
+    },
+    "Address": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres"
           }
         }
       }
@@ -331,6 +451,16 @@
         }
       }
     },
+    "Amount": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miktar"
+          }
+        }
+      }
+    },
     "Annotation tools": {
       "localizations": {
         "tr": {
@@ -367,6 +497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygula"
+          }
+        }
+      }
+    },
+    "Apply a saved style or save this look": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı bir stili uygulayın veya bu görünümü kaydedin"
           }
         }
       }
@@ -541,6 +681,16 @@
         }
       }
     },
+    "Bar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şerit"
+          }
+        }
+      }
+    },
     "Beautify": {
       "localizations": {
         "tr": {
@@ -571,12 +721,32 @@
         }
       }
     },
+    "Blurs fast zooms, pans and pointer moves like a camera would": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı yakınlaştırma, kaydırma ve imleç hareketlerini bir kamera gibi bulanıklaştırır"
+          }
+        }
+      }
+    },
     "Border": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kenarlık"
+          }
+        }
+      }
+    },
+    "Bottom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt"
           }
         }
       }
@@ -607,6 +777,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öne Getir"
+          }
+        }
+      }
+    },
+    "Browser": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcı"
+          }
+        }
+      }
+    },
+    "Bubble": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balon"
+          }
+        }
+      }
+    },
+    "Built-in Look": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerleşik Görünüm"
           }
         }
       }
@@ -651,6 +851,36 @@
         }
       }
     },
+    "Camera Layout": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera Düzeni"
+          }
+        }
+      }
+    },
+    "Camera layout": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera düzeni"
+          }
+        }
+      }
+    },
+    "Camera Only": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Kamera"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "tr": {
@@ -667,6 +897,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vazgeç (Esc)"
+          }
+        }
+      }
+    },
+    "Caption": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazı"
+          }
+        }
+      }
+    },
+    "Caption at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ konumundaki altyazı"
+          }
+        }
+      }
+    },
+    "Caption text": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazı metni"
+          }
+        }
+      }
+    },
+    "Captions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazılar"
           }
         }
       }
@@ -771,6 +1041,106 @@
         }
       }
     },
+    "Change Logo…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logoyu Değiştir…"
+          }
+        }
+      }
+    },
+    "Change the layout over time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzeni zaman içinde değiştirin"
+          }
+        }
+      }
+    },
+    "Chapter": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm"
+          }
+        }
+      }
+    },
+    "Chapter %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm %@"
+          }
+        }
+      }
+    },
+    "Chapter %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm %lld"
+          }
+        }
+      }
+    },
+    "Chapter at %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ konumundaki bölüm"
+          }
+        }
+      }
+    },
+    "Chapter title": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm başlığı"
+          }
+        }
+      }
+    },
+    "Chapters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümler"
+          }
+        }
+      }
+    },
+    "Chapters copied": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümler kopyalandı"
+          }
+        }
+      }
+    },
+    "Chapters let viewers jump to parts of the video. MP4 exports include them.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümler izleyicilerin videonun bölümlerine atlamasını sağlar. MP4 dışa aktarımları bunları içerir."
+          }
+        }
+      }
+    },
     "Check for updates automatically": {
       "localizations": {
         "tr": {
@@ -827,6 +1197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Emoji seç"
+          }
+        }
+      }
+    },
+    "Choose Image…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü Seç…"
           }
         }
       }
@@ -921,6 +1301,36 @@
         }
       }
     },
+    "Click color": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklama rengi"
+          }
+        }
+      }
+    },
+    "Click effect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklama efekti"
+          }
+        }
+      }
+    },
+    "Click to move the playhead; drag to select a part to cut, speed up or caption": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynatma konumunu taşımak için tıklayın; kesmek, hızlandırmak veya altyazı eklemek için bir bölümü sürükleyerek seçin"
+          }
+        }
+      }
+    },
     "Clicks pass through the pin. Unlock it from the menu bar icon.": {
       "localizations": {
         "tr": {
@@ -957,6 +1367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düzenleyiciyi kapatmak süren dışa aktarmayı iptal eder."
+          }
+        }
+      }
+    },
+    "Collapsed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daraltıldı"
           }
         }
       }
@@ -1021,6 +1441,16 @@
         }
       }
     },
+    "Copies “0:00 Title” lines for a video description": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video açıklaması için “0:00 Başlık” satırlarını kopyalar"
+          }
+        }
+      }
+    },
     "Copy": {
       "localizations": {
         "tr": {
@@ -1047,6 +1477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopyala ve kaydet"
+          }
+        }
+      }
+    },
+    "Copy Chapter List": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm Listesini Kopyala"
           }
         }
       }
@@ -1241,12 +1681,32 @@
         }
       }
     },
-    "Delete Zoom": {
+    "Delete Style": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yakınlaştırmayı Sil"
+            "value": "Stili Sil"
+          }
+        }
+      }
+    },
+    "Desktop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masaüstü"
+          }
+        }
+      }
+    },
+    "Device": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz"
           }
         }
       }
@@ -1321,6 +1781,16 @@
         }
       }
     },
+    "Drag to move the chapter; double-click to rename it": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölümü taşımak için sürükleyin; yeniden adlandırmak için çift tıklayın"
+          }
+        }
+      }
+    },
     "Drag to move; drag the edges to change the length": {
       "localizations": {
         "tr": {
@@ -1391,6 +1861,16 @@
         }
       }
     },
+    "Draw arrows, boxes, text and steps over the video. They stay on the content when it zooms.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videonun üzerine ok, kutu, metin ve adım çizin. Yakınlaştırıldığında içerikle birlikte kalırlar."
+          }
+        }
+      }
+    },
     "Drop shadow": {
       "localizations": {
         "tr": {
@@ -1407,6 +1887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çoğalt"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre"
           }
         }
       }
@@ -1431,12 +1921,32 @@
         }
       }
     },
+    "Edit Overlay…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katmanı Düzenle…"
+          }
+        }
+      }
+    },
     "Edit Recording": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kaydı Düzenle"
+          }
+        }
+      }
+    },
+    "Edit…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle…"
           }
         }
       }
@@ -1471,6 +1981,26 @@
         }
       }
     },
+    "Enhance voice": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi iyileştir"
+          }
+        }
+      }
+    },
+    "Enhancing audio…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses iyileştiriliyor…"
+          }
+        }
+      }
+    },
     "Everything is cut. Restore part of the recording to preview it.": {
       "localizations": {
         "tr": {
@@ -1487,6 +2017,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnek: %@"
+          }
+        }
+      }
+    },
+    "Expanded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişletildi"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa Aktar"
           }
         }
       }
@@ -1671,6 +2221,16 @@
         }
       }
     },
+    "Frame": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çerçeve"
+          }
+        }
+      }
+    },
     "Frame rate": {
       "localizations": {
         "tr": {
@@ -1721,12 +2281,42 @@
         }
       }
     },
+    "Generate Again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden Oluştur"
+          }
+        }
+      }
+    },
+    "Generate Captions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazı Oluştur"
+          }
+        }
+      }
+    },
     "GIF — for docs and chats": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "GIF — belgeler ve sohbetler için"
+          }
+        }
+      }
+    },
+    "Go to this caption": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu altyazıya git"
           }
         }
       }
@@ -1971,6 +2561,16 @@
         }
       }
     },
+    "Intro": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş"
+          }
+        }
+      }
+    },
     "JPEG — smaller files": {
       "localizations": {
         "tr": {
@@ -2071,6 +2671,16 @@
         }
       }
     },
+    "Laptop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dizüstü"
+          }
+        }
+      }
+    },
     "Large": {
       "localizations": {
         "tr": {
@@ -2111,6 +2721,26 @@
         }
       }
     },
+    "Layout": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzen"
+          }
+        }
+      }
+    },
+    "Level system audio": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem sesini dengele"
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "tr": {
@@ -2147,6 +2777,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilitle ve Tıklamaları Geçir"
+          }
+        }
+      }
+    },
+    "Look": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
+          }
+        }
+      }
+    },
+    "Loudness": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses yüksekliği"
           }
         }
       }
@@ -2281,6 +2931,36 @@
         }
       }
     },
+    "Motion": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket"
+          }
+        }
+      }
+    },
+    "Motion blur": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket bulanıklığı"
+          }
+        }
+      }
+    },
+    "Move Playhead Here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynatma Konumunu Buraya Taşı"
+          }
+        }
+      }
+    },
     "MP4 (H.264) — plays everywhere": {
       "localizations": {
         "tr": {
@@ -2311,6 +2991,16 @@
         }
       }
     },
+    "Name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        }
+      }
+    },
     "Native (Retina)": {
       "localizations": {
         "tr": {
@@ -2331,12 +3021,32 @@
         }
       }
     },
+    "New caption": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni altyazı"
+          }
+        }
+      }
+    },
     "No annotations yet": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Henüz not yok"
+          }
+        }
+      }
+    },
+    "No captions — generate them from your voice in the inspector": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazı yok — denetçiden sesinizden oluşturun"
           }
         }
       }
@@ -2361,12 +3071,52 @@
         }
       }
     },
+    "No long pauses found": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzun duraklama bulunamadı"
+          }
+        }
+      }
+    },
+    "No overlays — draw arrows, boxes and text over the video": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katman yok — videonun üzerine ok, kutu ve metin çizin"
+          }
+        }
+      }
+    },
     "No Preview": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Önizleme Yok"
+          }
+        }
+      }
+    },
+    "No saved styles yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kayıtlı stil yok"
+          }
+        }
+      }
+    },
+    "No speech was found in the microphone recording.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon kaydında konuşma bulunamadı."
           }
         }
       }
@@ -2391,12 +3141,12 @@
         }
       }
     },
-    "No zooms — click Add Zoom or Suggest Zooms in the inspector": {
+    "No zooms — add one at the playhead or let the inspector suggest them": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yakınlaştırma yok — Yakınlaştırma Ekle'ye ya da denetçideki Yakınlaştırma Öner'e tıklayın"
+            "value": "Yakınlaştırma yok — oynatma konumuna ekleyin veya denetçinin önermesine izin verin"
           }
         }
       }
@@ -2407,6 +3157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yok"
+          }
+        }
+      }
+    },
+    "Normal speed — select a part and speed it up, or speed up pauses": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal hız — bir bölüm seçip hızlandırın veya duraklamaları hızlandırın"
           }
         }
       }
@@ -2447,6 +3207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "/ %@"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
           }
         }
       }
@@ -2601,6 +3371,56 @@
         }
       }
     },
+    "Outro": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapanış"
+          }
+        }
+      }
+    },
+    "Overlay": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katman"
+          }
+        }
+      }
+    },
+    "Overlay canvas": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katman tuvali"
+          }
+        }
+      }
+    },
+    "Overlays": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katmanlar"
+          }
+        }
+      }
+    },
+    "Overlay…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katman…"
+          }
+        }
+      }
+    },
     "Padding": {
       "localizations": {
         "tr": {
@@ -2657,6 +3477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzinler"
+          }
+        }
+      }
+    },
+    "Pill": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hap"
           }
         }
       }
@@ -2771,12 +3601,42 @@
         }
       }
     },
+    "Plays in %@ instead of %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ yerine %1$@ sürede oynatılır"
+          }
+        }
+      }
+    },
+    "Plays pauses longer than 2 seconds without pointer, keys or voice at 4×": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleç, tuş veya ses olmadan 2 saniyeden uzun süren duraklamaları 4× hızda oynatır"
+          }
+        }
+      }
+    },
     "PNG — lossless": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "PNG — kayıpsız"
+          }
+        }
+      }
+    },
+    "Podcast (−19 LUFS)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast (−19 LUFS)"
           }
         }
       }
@@ -2821,6 +3681,16 @@
         }
       }
     },
+    "Press animation on clicks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklamalarda basma animasyonu"
+          }
+        }
+      }
+    },
     "Press it anywhere to capture an area.": {
       "localizations": {
         "tr": {
@@ -2857,6 +3727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ProRes 4444 — video düzenleyiciler için, saydamlığı korur"
+          }
+        }
+      }
+    },
+    "Pulse": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız"
           }
         }
       }
@@ -3071,12 +3951,62 @@
         }
       }
     },
+    "Remove All Speed Changes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Hız Değişikliklerini Kaldır"
+          }
+        }
+      }
+    },
+    "Remove Card": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartı Kaldır"
+          }
+        }
+      }
+    },
+    "Remove Logo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logoyu Kaldır"
+          }
+        }
+      }
+    },
     "Remove the part selected on the timeline (Delete)": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Zaman çizelgesinde seçilen bölümü kaldır (Sil)"
+          }
+        }
+      }
+    },
+    "Removes rumble and room noise, evens out the level and adds clarity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uğultuyu ve oda gürültüsünü giderir, seviyeyi dengeler ve netlik katar"
+          }
+        }
+      }
+    },
+    "Rename…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden Adlandır…"
           }
         }
       }
@@ -3211,6 +4141,16 @@
         }
       }
     },
+    "Ring": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halka"
+          }
+        }
+      }
+    },
     "Roman (I, II, III)": {
       "localizations": {
         "tr": {
@@ -3291,6 +4231,36 @@
         }
       }
     },
+    "Save Style": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stili Kaydet"
+          }
+        }
+      }
+    },
+    "Save Style…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stili Kaydet…"
+          }
+        }
+      }
+    },
+    "Save subtitle files (.srt and .vtt)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazı dosyalarını kaydet (.srt ve .vtt)"
+          }
+        }
+      }
+    },
     "Save to": {
       "localizations": {
         "tr": {
@@ -3341,6 +4311,36 @@
         }
       }
     },
+    "Saved style “%@”": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” stili kaydedildi"
+          }
+        }
+      }
+    },
+    "Saves the background, frame, camera, pointer, captions, audio and title cards so you can use them on other recordings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka planı, çerçeveyi, kamerayı, imleci, altyazıları, sesi ve başlık kartlarını diğer kayıtlarda kullanabilmeniz için kaydeder."
+          }
+        }
+      }
+    },
+    "Saves the overlay (⌘Return)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katmanı kaydeder (⌘Return)"
+          }
+        }
+      }
+    },
     "Save…": {
       "localizations": {
         "tr": {
@@ -3367,6 +4367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Makas"
+          }
+        }
+      }
+    },
+    "Screen Only": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Ekran"
           }
         }
       }
@@ -3501,16 +4511,6 @@
         }
       }
     },
-    "Select a zoom on the timeline to change it.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Değiştirmek için zaman çizelgesinde bir yakınlaştırma seçin."
-          }
-        }
-      }
-    },
     "Select the area that scrolls · Esc: cancel": {
       "localizations": {
         "tr": {
@@ -3641,6 +4641,16 @@
         }
       }
     },
+    "Show %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ göster"
+          }
+        }
+      }
+    },
     "Show a thumbnail after capturing": {
       "localizations": {
         "tr": {
@@ -3651,22 +4661,32 @@
         }
       }
     },
-    "Show background": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arka planı göster"
-          }
-        }
-      }
-    },
     "Show camera": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kamerayı göster"
+          }
+        }
+      }
+    },
+    "Show captions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazıları göster"
+          }
+        }
+      }
+    },
+    "Show captions in the video": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altyazıları videoda göster"
           }
         }
       }
@@ -3751,16 +4771,6 @@
         }
       }
     },
-    "Show pointer": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İmleci göster"
-          }
-        }
-      }
-    },
     "Show the camera": {
       "localizations": {
         "tr": {
@@ -3777,6 +4787,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "İmleci göster"
+          }
+        }
+      }
+    },
+    "Shown from %@ to %@ — change the timing on the timeline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ile %@ arasında gösterilir — zamanlamayı zaman çizelgesinde değiştirin"
+          }
+        }
+      }
+    },
+    "Side by Side": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yan Yana"
           }
         }
       }
@@ -3821,6 +4851,76 @@
         }
       }
     },
+    "Social (−14 LUFS)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sosyal medya (−14 LUFS)"
+          }
+        }
+      }
+    },
+    "Something went wrong": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sorun oluştu"
+          }
+        }
+      }
+    },
+    "Source": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak"
+          }
+        }
+      }
+    },
+    "Sped up %lld pauses, %@ shorter": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld duraklama hızlandırıldı, %@ kısaldı"
+          }
+        }
+      }
+    },
+    "Speed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız"
+          }
+        }
+      }
+    },
+    "Speed Up Pauses": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklamaları Hızlandır"
+          }
+        }
+      }
+    },
+    "Speed up quiet stretches where nothing moves, or select a part on the timeline and pick a speed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şeyin hareket etmediği sessiz bölümleri hızlandırın veya zaman çizelgesinde bir bölüm seçip hız belirleyin."
+          }
+        }
+      }
+    },
     "Spotlight": {
       "localizations": {
         "tr": {
@@ -3857,6 +4957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keskin köşeler"
+          }
+        }
+      }
+    },
+    "Standard (−16 LUFS)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart (−16 LUFS)"
           }
         }
       }
@@ -4001,12 +5111,42 @@
         }
       }
     },
+    "SubRip (.srt)…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SubRip (.srt)…"
+          }
+        }
+      }
+    },
+    "Subtitle": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt başlık"
+          }
+        }
+      }
+    },
     "Suggest Zooms": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yakınlaştırma Öner"
+          }
+        }
+      }
+    },
+    "Switches the layout at the playhead, or over the selected part": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzeni oynatma konumunda veya seçili bölümde değiştirir"
           }
         }
       }
@@ -4101,6 +5241,16 @@
         }
       }
     },
+    "Text shown in the browser's address field": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcının adres alanında gösterilen metin"
+          }
+        }
+      }
+    },
     "Text style": {
       "localizations": {
         "tr": {
@@ -4117,6 +5267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kamera kullanılamıyor"
+          }
+        }
+      }
+    },
+    "The camera shows as a bubble — add a layout change at the playhead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera balon olarak görünür — oynatma konumuna bir düzen değişikliği ekleyin"
           }
         }
       }
@@ -4161,6 +5321,16 @@
         }
       }
     },
+    "This Mac has no on-device speech recognition languages. Add one in System Settings → Keyboard → Dictation.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac'te cihaz üzerinde konuşma tanıma dili yok. Sistem Ayarları → Klavye → Dikte bölümünden bir dil ekleyin."
+          }
+        }
+      }
+    },
     "This screenshot has changes that were not copied or saved.": {
       "localizations": {
         "tr": {
@@ -4191,12 +5361,42 @@
         }
       }
     },
+    "Timeline zoom": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaman çizelgesi yakınlaştırması"
+          }
+        }
+      }
+    },
     "Timer": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Zamanlayıcı"
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık"
+          }
+        }
+      }
+    },
+    "Titles & Chapters": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlıklar ve Bölümler"
           }
         }
       }
@@ -4221,6 +5421,16 @@
         }
       }
     },
+    "Top": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üst"
+          }
+        }
+      }
+    },
     "Top left": {
       "localizations": {
         "tr": {
@@ -4237,6 +5447,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sağ üst"
+          }
+        }
+      }
+    },
+    "Transcribes your voice on this Mac; nothing is uploaded": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesinizi bu Mac'te yazıya döker; hiçbir şey yüklenmez"
+          }
+        }
+      }
+    },
+    "Transcribing on this Mac…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac'te yazıya dökülüyor…"
           }
         }
       }
@@ -4361,6 +5591,16 @@
         }
       }
     },
+    "Use for New Recordings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Kayıtlarda Kullan"
+          }
+        }
+      }
+    },
     "Video Effects…": {
       "localizations": {
         "tr": {
@@ -4387,6 +5627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "WebP — web için küçük dosyalar"
+          }
+        }
+      }
+    },
+    "WebVTT (.vtt)…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebVTT (.vtt)…"
           }
         }
       }
@@ -4431,12 +5681,32 @@
         }
       }
     },
+    "Window recordings keep the window's own rounded corners.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pencere kayıtları pencerenin kendi yuvarlak köşelerini korur."
+          }
+        }
+      }
+    },
     "Window, fullscreen and scrolling captures": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pencere, tam ekran ve kaydırmalı yakalamalar"
+          }
+        }
+      }
+    },
+    "Word by word": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelime kelime"
           }
         }
       }
@@ -4481,16 +5751,6 @@
         }
       }
     },
-    "Zoom %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yakınlaştırma %@"
-          }
-        }
-      }
-    },
     "Zoom In (⌘+)": {
       "localizations": {
         "tr": {
@@ -4501,12 +5761,12 @@
         }
       }
     },
-    "Zoom in at the playhead": {
+    "Zoom into the timeline (⌘+)": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oynatma noktasında yakınlaştır"
+            "value": "Zaman çizelgesini yakınlaştır (⌘+)"
           }
         }
       }
@@ -4521,12 +5781,32 @@
         }
       }
     },
+    "Zoom out of the timeline (⌘−)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaman çizelgesini uzaklaştır (⌘−)"
+          }
+        }
+      }
+    },
     "Zoom to Fit": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sığdır"
+          }
+        }
+      }
+    },
+    "Zooms follow your clicks and typing. Select one on the timeline to change it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştırmalar tıklamalarınızı ve yazmanızı izler. Değiştirmek için zaman çizelgesinde birini seçin."
           }
         }
       }

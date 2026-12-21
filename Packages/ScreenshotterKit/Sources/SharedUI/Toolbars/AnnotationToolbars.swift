@@ -11,7 +11,7 @@ struct ToolPaletteView: View {
     var body: some View {
         let settings = model.settings
         let size = settings.toolbarSize
-        let tools = settings.values.visibleTools
+        let tools = settings.values.visibleTools.filter { model.allowedTools?.contains($0) ?? true }
         let layout = axis == .vertical ? AnyLayout(VStackLayout(spacing: 2)) : AnyLayout(HStackLayout(spacing: 2))
         layout {
             ForEach(tools) { tool in

@@ -7,6 +7,8 @@ public enum BeautifyBackground: Codable, Equatable, Sendable {
     /// Linear gradient from `start` to `end`; `angle` in degrees (0 = left → right, 90 = top → bottom).
     case gradient(start: RGBAColor, end: RGBAColor, angle: Double)
     case transparent
+    /// A built-in mesh-gradient wallpaper (`Wallpaper.id`).
+    case wallpaper(String)
 }
 
 /// Output aspect ratio for beautified images.
@@ -102,18 +104,19 @@ public struct BeautifyPreset: Identifiable, Sendable {
     public var id: String
     public var background: BeautifyBackground
 
-    public static let all: [BeautifyPreset] = [
-        BeautifyPreset(id: "sunset", background: .gradient(start: RGBAColor(hex: "#FF7E5F")!, end: RGBAColor(hex: "#FEB47B")!, angle: 45)),
-        BeautifyPreset(id: "ocean", background: .gradient(start: RGBAColor(hex: "#2193B0")!, end: RGBAColor(hex: "#6DD5ED")!, angle: 45)),
-        BeautifyPreset(id: "grape", background: .gradient(start: RGBAColor(hex: "#8E2DE2")!, end: RGBAColor(hex: "#4A00E0")!, angle: 45)),
-        BeautifyPreset(id: "mint", background: .gradient(start: RGBAColor(hex: "#11998E")!, end: RGBAColor(hex: "#38EF7D")!, angle: 45)),
-        BeautifyPreset(id: "peach", background: .gradient(start: RGBAColor(hex: "#ED4264")!, end: RGBAColor(hex: "#FFEDBC")!, angle: 45)),
-        BeautifyPreset(id: "midnight", background: .gradient(start: RGBAColor(hex: "#232526")!, end: RGBAColor(hex: "#414345")!, angle: 90)),
-        BeautifyPreset(id: "sky", background: .gradient(start: RGBAColor(hex: "#A1C4FD")!, end: RGBAColor(hex: "#C2E9FB")!, angle: 90)),
-        BeautifyPreset(id: "candy", background: .gradient(start: RGBAColor(hex: "#F857A6")!, end: RGBAColor(hex: "#FF5858")!, angle: 45)),
-        BeautifyPreset(id: "aurora", background: .gradient(start: RGBAColor(hex: "#00C9FF")!, end: RGBAColor(hex: "#92FE9D")!, angle: 135)),
-        BeautifyPreset(id: "graphite", background: .solid(RGBAColor(hex: "#1C1C1E")!)),
-        BeautifyPreset(id: "paper", background: .solid(RGBAColor(hex: "#F2F2F7")!)),
-        BeautifyPreset(id: "clear", background: .transparent),
-    ]
+    public static let all: [BeautifyPreset] =
+        [
+            BeautifyPreset(id: "sunset", background: .gradient(start: RGBAColor(hex: "#FF7E5F")!, end: RGBAColor(hex: "#FEB47B")!, angle: 45)),
+            BeautifyPreset(id: "ocean", background: .gradient(start: RGBAColor(hex: "#2193B0")!, end: RGBAColor(hex: "#6DD5ED")!, angle: 45)),
+            BeautifyPreset(id: "grape", background: .gradient(start: RGBAColor(hex: "#8E2DE2")!, end: RGBAColor(hex: "#4A00E0")!, angle: 45)),
+            BeautifyPreset(id: "mint", background: .gradient(start: RGBAColor(hex: "#11998E")!, end: RGBAColor(hex: "#38EF7D")!, angle: 45)),
+            BeautifyPreset(id: "peach", background: .gradient(start: RGBAColor(hex: "#ED4264")!, end: RGBAColor(hex: "#FFEDBC")!, angle: 45)),
+            BeautifyPreset(id: "midnight", background: .gradient(start: RGBAColor(hex: "#232526")!, end: RGBAColor(hex: "#414345")!, angle: 90)),
+            BeautifyPreset(id: "sky", background: .gradient(start: RGBAColor(hex: "#A1C4FD")!, end: RGBAColor(hex: "#C2E9FB")!, angle: 90)),
+            BeautifyPreset(id: "candy", background: .gradient(start: RGBAColor(hex: "#F857A6")!, end: RGBAColor(hex: "#FF5858")!, angle: 45)),
+            BeautifyPreset(id: "aurora", background: .gradient(start: RGBAColor(hex: "#00C9FF")!, end: RGBAColor(hex: "#92FE9D")!, angle: 135)),
+            BeautifyPreset(id: "graphite", background: .solid(RGBAColor(hex: "#1C1C1E")!)),
+            BeautifyPreset(id: "paper", background: .solid(RGBAColor(hex: "#F2F2F7")!)),
+            BeautifyPreset(id: "clear", background: .transparent),
+        ] + Wallpaper.all.map { BeautifyPreset(id: "wallpaper-\($0.id)", background: .wallpaper($0.id)) }
 }

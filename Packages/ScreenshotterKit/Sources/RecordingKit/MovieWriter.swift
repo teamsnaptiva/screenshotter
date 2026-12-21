@@ -27,16 +27,36 @@ public struct VideoEncoding: Equatable, Sendable {
     public var codec: VideoCodec
     public var frameRate: Int
     public var bitrate: Int
+    /// Keeps transparency: HEVC with alpha on Macs with an HEVC encoder, ProRes 4444 otherwise. Needs BGRA frames.
+    public var keepsAlpha: Bool
 
-    public init(pixelSize: CGSize, codec: VideoCodec, frameRate: Int, bitrate: Int) {
+    public init(pixelSize: CGSize, codec: VideoCodec, frameRate: Int, bitrate: Int, keepsAlpha: Bool = false) {
         self.pixelSize = pixelSize
         self.codec = codec
         self.frameRate = frameRate
         self.bitrate = bitrate
+        self.keepsAlpha = keepsAlpha
     }
 
     /// `AVAssetWriterInput` output settings for these parameters.
     var outputSettings: [String: Any] {
+        if keepsAlpha {
+            guard EncoderSupport.hasHardwareEncoder(for: .hevc) else {
+                return [AVVideoCodecKey: AVVideoCodecType.proRes4444, AVVideoWidthKey: Int(pixelSize.width), AVVideoHeightKey: Int(pixelSize.height)]
+            }
+            return [
+                AVVideoCodecKey: AVVideoCodecType.hevcWithAlpha,
+                AVVideoWidthKey: Int(pixelSize.width),
+                AVVideoHeightKey: Int(pixelSize.height),
+                AVVideoCompressionPropertiesKey: [
+                    AVVideoAverageBitRateKey: bitrate,
+                    AVVideoExpectedSourceFrameRateKey: frameRate,
+                    AVVideoMaxKeyFrameIntervalKey: frameRate * 2,
+                    AVVideoAllowFrameReorderingKey: false,
+                    kVTCompressionPropertyKey_TargetQualityForAlpha as String: 0.9,
+                ] as [String: Any],
+            ]
+        }
         var compression: [String: Any] = [
             AVVideoAverageBitRateKey: bitrate,
             AVVideoExpectedSourceFrameRateKey: frameRate,

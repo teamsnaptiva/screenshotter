@@ -40,6 +40,10 @@ public struct ExportOptions: Equatable, Sendable {
     public var gifDithering: Bool
     /// Part of an instant recording to export, in seconds; nil exports all of it.
     public var timeRange: ClosedRange<Double>?
+    /// Writes .srt and .vtt subtitle files next to a studio export that has captions.
+    public var writesSubtitleFiles = true
+    /// Adds captions as a subtitle track (players can turn them on) and chapters as a chapter list.
+    public var embedsTextTracks = true
 
     public init(
         format: ExportFormat, sizePreset: VideoSizePreset = .native, quality: RecordingQuality = .high, gifFrameRate: Int = 15,
@@ -80,6 +84,7 @@ public enum MovieExporter {
         }
         let isMP4: Bool
         if case .mp4 = options.format { isMP4 = true } else { isMP4 = false }
+        if options.format != .gif { try await AudioEnhancer.prepare(project) }
         let playable = try await StudioPlayable.make(
             project: project, preset: options.format == .gif ? .native : options.sizePreset, yuvOutput: isMP4)
         let reader = try AVAssetReader(asset: playable.composition)
@@ -94,12 +99,45 @@ public enum MovieExporter {
         if !audioTracks.isEmpty, options.format != .gif {
             let output = AVAssetReaderAudioMixOutput(audioTracks: audioTracks, audioSettings: pcmSettings)
             output.audioMix = playable.audioMix
+            output.audioTimePitchAlgorithm = .spectral
             audioOutput = output
         }
         let duration = try await playable.composition.load(.duration).seconds
+        let timeline = playable.renderer.timeline
+        let captions = CaptionBuilder.movieCaptions(project.edit.captions, timeline: timeline)
+        var textTracks: [TextTrack] = []
+        if options.format != .gif, options.embedsTextTracks {
+            if !captions.isEmpty {
+                textTracks.append(TextTrack(cues: captions, isChapterList: false, language: project.edit.captionLanguage))
+            }
+            let chapterTimes = project.edit.chapters.compactMap { chapter in timeline.movieTime(forSourceTime: chapter.time).map { ($0, chapter.title) } }
+                .sorted { $0.0 < $1.0 }
+            if !chapterTimes.isEmpty {
+                var cues: [(start: Double, end: Double, text: String)] = []
+                for (index, chapter) in chapterTimes.enumerated() {
+                    let end = index + 1 < chapterTimes.count ? chapterTimes[index + 1].0 : duration
+                    cues.append((index == 0 ? 0 : chapter.0, end, chapter.1))
+                }
+                textTracks.append(TextTrack(cues: cues, isChapterList: true, language: project.edit.captionLanguage))
+            }
+        }
         try await run(
             reader: reader, videoOutput: videoOutput, audioOutput: audioOutput, frameSize: playable.renderer.layout.canvasSize,
-            duration: duration, frameRate: project.manifest.frameRate, options: options, destination: destination, progress: progress)
+            duration: duration, frameRate: project.manifest.frameRate, options: options, destination: destination, progress: progress,
+            textTracks: textTracks)
+        if options.format != .gif, options.writesSubtitleFiles, !captions.isEmpty {
+            let base = destination.deletingPathExtension()
+            try CaptionBuilder.srt(captions).write(to: base.appendingPathExtension("srt"), atomically: true, encoding: .utf8)
+            try CaptionBuilder.webVTT(captions).write(to: base.appendingPathExtension("vtt"), atomically: true, encoding: .utf8)
+        }
+    }
+
+    /// Text samples to embed: subtitles, or a chapter list linked to the video.
+    struct TextTrack: @unchecked Sendable {
+        var cues: [(start: Double, end: Double, text: String)]
+        var isChapterList: Bool
+        /// BCP 47 language tag, when known.
+        var language: String?
     }
 
     /// Re-encodes an instant recording (or part of it), for GIF exports and trims.
@@ -146,7 +184,8 @@ public enum MovieExporter {
 
     private static func run(
         reader: AVAssetReader, videoOutput: AVAssetReaderOutput, audioOutput: AVAssetReaderAudioMixOutput?, frameSize: CGSize, duration: Double,
-        frameRate: Int, options: ExportOptions, destination: URL, progress: (@Sendable (Double) -> Void)?, timeOffset: Double = 0
+        frameRate: Int, options: ExportOptions, destination: URL, progress: (@Sendable (Double) -> Void)?, timeOffset: Double = 0,
+        textTracks: [TextTrack] = []
     ) async throws {
         guard reader.canAdd(videoOutput) else { throw RecordingError.exportFailed("video") }
         reader.add(videoOutput)
@@ -166,7 +205,7 @@ public enum MovieExporter {
                         bitrate: videoBitrate(pixelSize: frameSize, frameRate: frameRate, codec: codec, quality: options.quality))
                     try await writeMovie(
                         reader: reader, videoOutput: videoOutput, audioOutput: audioOutput, videoSettings: encoding.outputSettings, fileType: .mp4,
-                        duration: duration, destination: destination, progress: progress, timeOffset: timeOffset)
+                        duration: duration, destination: destination, progress: progress, timeOffset: timeOffset, textTracks: textTracks)
                 case .proRes4444:
                     let settings: [String: Any] = [
                         AVVideoCodecKey: AVVideoCodecType.proRes4444,
@@ -175,7 +214,7 @@ public enum MovieExporter {
                     ]
                     try await writeMovie(
                         reader: reader, videoOutput: videoOutput, audioOutput: audioOutput, videoSettings: settings, fileType: .mov, duration: duration,
-                        destination: destination, progress: progress, timeOffset: timeOffset)
+                        destination: destination, progress: progress, timeOffset: timeOffset, textTracks: textTracks)
                 }
             } onCancel: {
                 job.cancel()
@@ -204,7 +243,8 @@ public enum MovieExporter {
 
     private static func writeMovie(
         reader: AVAssetReader, videoOutput: AVAssetReaderOutput, audioOutput: AVAssetReaderAudioMixOutput?, videoSettings: [String: Any],
-        fileType: AVFileType, duration: Double, destination: URL, progress: (@Sendable (Double) -> Void)?, timeOffset: Double
+        fileType: AVFileType, duration: Double, destination: URL, progress: (@Sendable (Double) -> Void)?, timeOffset: Double,
+        textTracks: [TextTrack] = []
     ) async throws {
         let writer = try AVAssetWriter(outputURL: destination, fileType: fileType)
         writer.shouldOptimizeForNetworkUse = fileType == .mp4
@@ -223,11 +263,38 @@ public enum MovieExporter {
                 audioInput = input
             }
         }
+        var textInputs: [(input: AVAssetWriterInput, samples: [CMSampleBuffer])] = []
+        if let format = TimedText.formatDescription() {
+            for track in textTracks {
+                let input = AVAssetWriterInput(mediaType: .text, outputSettings: nil, sourceFormatHint: format)
+                input.expectsMediaDataInRealTime = false
+                // Subtitles start off (players offer them); a chapter list is never shown as text.
+                input.marksOutputTrackAsEnabled = false
+                if let language = track.language {
+                    let locale = Locale(identifier: language)
+                    input.languageCode = locale.language.languageCode?.identifier(.alpha3)
+                    input.extendedLanguageTag = locale.identifier(.bcp47)
+                }
+                guard writer.canAdd(input) else { continue }
+                writer.add(input)
+                if track.isChapterList, videoInput.canAddTrackAssociation(withTrackOf: input, type: AVAssetTrack.AssociationType.chapterList.rawValue) {
+                    videoInput.addTrackAssociation(withTrackOf: input, type: AVAssetTrack.AssociationType.chapterList.rawValue)
+                }
+                textInputs.append((input, TimedText.samples(for: track.cues, duration: duration, format: format)))
+            }
+        }
         guard reader.startReading() else { throw RecordingError.exportFailed(reader.error?.localizedDescription ?? "read") }
         guard writer.startWriting() else { throw RecordingError.exportFailed(writer.error?.localizedDescription ?? "write") }
         let start = CMTime(seconds: timeOffset, preferredTimescale: 600)
         writer.startSession(atSourceTime: start)
         let state = PipeState(reader: reader, writer: writer)
+        // Text samples are ready up front; feed them alongside the video so the writer can interleave.
+        let textBoxes = textInputs.map { (UncheckedInput(input: $0.input), SampleList(samples: $0.samples)) }
+        async let text: Void = withTaskGroup(of: Void.self) { group in
+            for (input, list) in textBoxes {
+                group.addTask { await pipe(samples: list, input: input) }
+            }
+        }
         let videoOutputBox = UncheckedOutput(output: videoOutput)
         let videoInputBox = UncheckedInput(input: videoInput)
         async let video: Void = pipe(output: videoOutputBox, input: videoInputBox, state: state) { time in
@@ -237,6 +304,7 @@ public enum MovieExporter {
             await pipe(output: UncheckedOutput(output: audioOutput), input: UncheckedInput(input: audioInput), state: state, onTime: nil)
         }
         await video
+        await text
         if reader.status == .failed || reader.status == .cancelled {
             writer.cancelWriting()
             throw reader.status == .cancelled
@@ -245,6 +313,8 @@ public enum MovieExporter {
         if writer.status == .failed {
             throw RecordingError.exportFailed("writing: \(writer.error.map(String.init(describing:)) ?? "unknown")")
         }
+        // Every track ends with the video: AAC packets and time-pitch processing can run a little past it.
+        writer.endSession(atSourceTime: start + CMTime(seconds: duration, preferredTimescale: 600))
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             writer.finishWriting { continuation.resume() }
         }
@@ -291,6 +361,32 @@ public enum MovieExporter {
     }
 
     private struct UncheckedOutput: @unchecked Sendable { let output: AVAssetReaderOutput }
+
+    private struct SampleList: @unchecked Sendable { let samples: [CMSampleBuffer] }
+
+    private final class SampleCursor: @unchecked Sendable {
+        var index = 0
+    }
+
+    /// Appends prepared samples whenever the input is ready.
+    private static func pipe(samples: SampleList, input: UncheckedInput) async {
+        let queue = DispatchQueue(label: "dev.screenshotter.export.text", qos: .userInitiated)
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let cursor = SampleCursor()
+            input.input.requestMediaDataWhenReady(on: queue) {
+                guard cursor.index <= samples.samples.count else { return }
+                while input.input.isReadyForMoreMediaData {
+                    guard cursor.index < samples.samples.count, input.input.append(samples.samples[cursor.index]) else {
+                        cursor.index = samples.samples.count + 1
+                        input.input.markAsFinished()
+                        continuation.resume()
+                        return
+                    }
+                    cursor.index += 1
+                }
+            }
+        }
+    }
     private struct UncheckedInput: @unchecked Sendable { let input: AVAssetWriterInput }
 
     private static func writeGIF(

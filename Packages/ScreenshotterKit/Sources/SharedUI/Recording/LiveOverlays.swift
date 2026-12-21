@@ -13,13 +13,29 @@ final class CameraBubblePanel: NSPanel {
     private let previewLayer: AVCaptureVideoPreviewLayer
     private let container = NSView()
     private var style: CameraStyle
+    /// The area the bubble stays in: the recorded area, or the screen when the camera is recorded separately.
+    private var area: CGRect
+    /// The camera is recorded separately and placed in a corner of the movie, so the bubble snaps to corners to
+    /// show where it will be. Otherwise the bubble is part of the recording and can go anywhere inside it.
+    var snapsToCorners: Bool {
+        didSet { if snapsToCorners, !oldValue { apply(style) } }
+    }
+    private(set) var corner: CameraCorner
+    private var dragOffset: CGPoint?
     var onStyleChange: ((CameraStyle) -> Void)?
+    /// The bubble was dropped nearest this corner.
+    var onCornerChange: ((CameraCorner) -> Void)?
 
-    init(session: AVCaptureSession, style: CameraStyle, near anchor: CGRect) {
+    static let inset: CGFloat = 24
+
+    init(session: AVCaptureSession, style: CameraStyle, corner: CameraCorner, in area: CGRect, snapsToCorners: Bool) {
         self.style = style
+        self.area = area
+        self.corner = corner
+        self.snapsToCorners = snapsToCorners
         previewLayer = AVCaptureVideoPreviewLayer(session: session)
         let side = style.size.bubbleSide
-        let origin = CGPoint(x: anchor.maxX - side - 24, y: anchor.minY + 24)
+        let origin = Self.origin(of: corner, side: side, in: area)
         super.init(
             contentRect: CGRect(origin: origin, size: CGSize(width: side, height: side)), styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered, defer: false)
@@ -27,7 +43,8 @@ final class CameraBubblePanel: NSPanel {
         isOpaque = false
         backgroundColor = .clear
         hasShadow = false
-        isMovableByWindowBackground = true
+        // Dragging is handled here so a dropped bubble can stay inside the area and settle into a corner.
+        isMovableByWindowBackground = false
         isReleasedWhenClosed = false
         hidesOnDeactivate = false
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
@@ -39,7 +56,6 @@ final class CameraBubblePanel: NSPanel {
         container.layer?.addSublayer(previewLayer)
         contentView = container
         apply(style)
-        keepOnScreen(within: anchor)
     }
 
     override var canBecomeKey: Bool { false }
@@ -48,10 +64,15 @@ final class CameraBubblePanel: NSPanel {
         self.style = style
         let side = style.size.bubbleSide
         var frame = self.frame
-        // Keep the bubble's bottom-right corner in place while it changes size.
-        frame.origin = CGPoint(x: frame.maxX - side, y: frame.minY)
+        if snapsToCorners {
+            frame.origin = Self.origin(of: corner, side: side, in: area)
+        } else {
+            // Keep the bubble's corner nearest the area's edge in place while it changes size.
+            frame.origin.x = corner.isLeft ? frame.minX : frame.maxX - side
+            frame.origin.y = corner.isTop ? frame.maxY - side : frame.minY
+        }
         frame.size = CGSize(width: side, height: side)
-        setFrame(frame, display: true)
+        setFrame(clamped(frame), display: true)
         let bounds = CGRect(origin: .zero, size: frame.size)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
@@ -72,12 +93,78 @@ final class CameraBubblePanel: NSPanel {
         CATransaction.commit()
     }
 
-    /// Keeps the bubble inside `area` (the recorded area) so it is actually recorded.
-    func keepOnScreen(within area: CGRect) {
-        var frame = self.frame
-        frame.origin.x = min(max(frame.origin.x, area.minX + 8), area.maxX - frame.width - 8)
-        frame.origin.y = min(max(frame.origin.y, area.minY + 8), area.maxY - frame.height - 8)
-        setFrameOrigin(frame.origin)
+    /// Moves the bubble into a new area (the recorded area changed), keeping its corner.
+    func move(into area: CGRect) {
+        self.area = area
+        let side = frame.width
+        setFrame(clamped(CGRect(origin: Self.origin(of: corner, side: side, in: area), size: frame.size)), display: true)
+    }
+
+    // MARK: Dragging
+
+    override func mouseDown(with event: NSEvent) { beginDrag(at: NSEvent.mouseLocation) }
+
+    override func mouseDragged(with event: NSEvent) { continueDrag(to: NSEvent.mouseLocation) }
+
+    override func mouseUp(with event: NSEvent) { endDrag() }
+
+    /// Starts moving the bubble with the pointer at `location` (screen coordinates).
+    func beginDrag(at location: CGPoint) {
+        dragOffset = CGPoint(x: location.x - frame.minX, y: location.y - frame.minY)
+    }
+
+    /// Follows the pointer but never leaves the area, so an instant recording always shows the camera.
+    func continueDrag(to location: CGPoint) {
+        guard let dragOffset else { return }
+        let origin = CGPoint(x: location.x - dragOffset.x, y: location.y - dragOffset.y)
+        setFrameOrigin(clamped(CGRect(origin: origin, size: frame.size)).origin)
+    }
+
+    /// Drops the bubble: in studio recordings it settles into the nearest corner, where the camera will be.
+    func endDrag() {
+        guard dragOffset != nil else { return }
+        dragOffset = nil
+        let nearest = Self.nearestCorner(to: CGPoint(x: frame.midX, y: frame.midY), in: area)
+        corner = nearest
+        if snapsToCorners {
+            let target = CGRect(origin: Self.origin(of: nearest, side: frame.width, in: area), size: frame.size)
+            if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+                setFrame(target, display: true)
+            } else {
+                NSAnimationContext.runAnimationGroup { context in
+                    context.duration = 0.22
+                    context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+                    animator().setFrame(target, display: true)
+                }
+            }
+        }
+        onCornerChange?(nearest)
+    }
+
+    /// `frame` moved inside the area, a little away from its edges.
+    private func clamped(_ frame: CGRect) -> CGRect {
+        var frame = frame
+        let margin: CGFloat = 8
+        frame.origin.x = min(max(frame.origin.x, area.minX + margin), max(area.minX + margin, area.maxX - frame.width - margin))
+        frame.origin.y = min(max(frame.origin.y, area.minY + margin), max(area.minY + margin, area.maxY - frame.height - margin))
+        return frame
+    }
+
+    /// Bottom-left origin of a bubble of `side` in `corner` of `area` (screen coordinates, y up).
+    static func origin(of corner: CameraCorner, side: CGFloat, in area: CGRect) -> CGPoint {
+        CGPoint(
+            x: corner.isLeft ? area.minX + inset : area.maxX - side - inset,
+            y: corner.isTop ? area.maxY - side - inset : area.minY + inset)
+    }
+
+    /// The corner of `area` whose quarter contains `point`.
+    static func nearestCorner(to point: CGPoint, in area: CGRect) -> CameraCorner {
+        switch (point.x < area.midX, point.y >= area.midY) {
+        case (true, true): .topLeft
+        case (false, true): .topRight
+        case (true, false): .bottomLeft
+        case (false, false): .bottomRight
+        }
     }
 
     override func rightMouseDown(with event: NSEvent) {
@@ -345,4 +432,9 @@ final class RecordingAreaFrame: NSWindow {
         shape.shadowRadius = 1
         shape.shadowOffset = .zero
     }
+}
+
+extension CameraCorner {
+    var isLeft: Bool { self == .topLeft || self == .bottomLeft }
+    var isTop: Bool { self == .topLeft || self == .topRight }
 }

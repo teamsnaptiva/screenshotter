@@ -20,11 +20,11 @@ recording uses little CPU and never uploads anything.
 | | Instant | Studio |
 |---|---|---|
 | Result | An MP4, ready when you stop | A `.screenshotterrec` project that opens in the recording editor |
-| Camera | A bubble on screen, recorded as you see it | Recorded separately; shape, size and corner are set in the editor |
+| Camera | A bubble on screen, recorded as you see it | Recorded separately; drop the bubble in a corner to place it there, and change shape, size and corner in the editor |
 | Clicks, pointer highlight, keystrokes | Drawn on screen while recording | Recorded as events and drawn when exporting |
 | Pointer | The real pointer | Smoothed, resizable, hidden when idle |
 | Zoom | — | Suggested from your clicks and typing; add, move, resize or pin each zoom |
-| Editing | Trim, export as GIF | Trim, cut, background, frame, aspect ratio, audio levels |
+| Editing | Trim, export as GIF | Trim, cut, speed, camera layouts, captions, overlays, title cards, chapters, background, frame, audio |
 
 When you record a **window** in Instant mode with the camera or effects turned on, Screenshotter records the window,
 camera and events separately and combines them into the MP4 when you stop, because a window stream contains only
@@ -72,9 +72,57 @@ Measured live on the same Mac (built-in 3456 × 2234 Retina display):
 | Full screen at native 3456 × 2234, 60 fps, system audio, 30 s | 12.5 % CPU on average, about 74 MB of memory, 0 dropped frames, ready 330 ms after stopping |
 | Studio, 5 s, exported to 1080p60 | Export took 1.9 s |
 
+## The Studio editor
+
+The editor has a preview, a multi-track timeline and an inspector of collapsible sections. The block selected on the
+timeline shows its own settings at the top of the inspector. Every change can be undone and is saved into the project
+as you work.
+
+**Timeline.** Tracks for the recording (trim handles, cuts, waveform), zoom, camera layout, speed, overlays,
+captions and chapters. Drag blocks to move them and drag their edges to resize them; edges snap to the playhead and to
+other blocks. Drag across the recording to select a part, then cut it or use **Add** to put a block exactly over it.
+Magnify the timeline with ⌘+ / ⌘−, the slider or a pinch; playback scrolls along with it.
+
+**Look**
+- Backgrounds: colors, gradients, eight built-in wallpapers, your blurred desktop picture (saved when the recording
+  starts) or any image.
+- Window recordings keep the window's real rounded corners (captured with transparency in HEVC, or ProRes on Macs
+  without an HEVC encoder). Optional browser or laptop frames are drawn around the recording.
+- Motion blur on fast zooms, pans and pointer moves, with an amount slider.
+- Clicks: the pointer presses down on each click; the click effect is a ring, a pulse or nothing, in any color.
+
+**Camera layouts.** Switch between a bubble, camera only, side by side and screen only at any point; changes animate
+over 0.4 s.
+
+**Speed.** Play any part from 0.5× to 8× with voices at their normal pitch. **Speed Up Pauses** finds stretches longer
+than 2 seconds without pointer movement, clicks, keys or voice and plays them at 4×.
+
+**Captions.** **Generate Captions** transcribes the microphone on this Mac with on-device speech recognition (nothing is
+uploaded; the first time, macOS asks for Speech Recognition access). Captions are split into readable lines of up to
+42 characters and two lines, at natural pauses. Fix the text in the inspector, drag captions on the timeline, and pick a
+bar, pill or word-by-word look, position and size. Exports can show captions in the video, add a subtitle track that
+players can turn on, and save `.srt` and `.vtt` files next to the movie.
+
+**Overlays.** **Add Overlay…** opens the frame under the playhead in the annotation tools: arrows, shapes, text,
+highlighter, step counters, spotlight and stamps. Overlays stay on the content when the view zooms and fade in and out.
+Double-click an overlay on the timeline to edit it.
+
+**Title cards and chapters.** An optional intro and outro with a title, subtitle and logo on the recording's
+background, 1–5 seconds each. Chapters are added at the playhead, appear as flags on the timeline, are written into MP4
+exports, and **Copy Chapter List** copies `0:00 Title` lines for a video description.
+
+**Audio.** **Enhance voice** removes rumble and room noise, evens out the level and adds clarity, then levels the
+microphone to a loudness target: −14 LUFS for social media, −16 LUFS (default) or −19 LUFS for podcasts. System audio
+can be levelled to the same target. Processing runs once on this Mac and is kept in the project.
+
+**Styles.** **Style ▸ Save Style…** keeps the background, frame, camera, pointer, captions look, audio and title cards
+under a name. Apply a style to any recording, or choose one under **Use for New Recordings** so every new Studio
+recording starts with it.
+
 ## Privacy and permissions
 
-Microphone, camera and Input Monitoring are only requested when a recording needs them. Keystroke badges never show
+Microphone, camera and Input Monitoring are only requested when a recording needs them; Speech Recognition only when
+you generate captions, and recognition always runs on this Mac. Keystroke badges never show
 typing in password fields. See [PRIVACY.md](../PRIVACY.md).
 
 ## Automation

@@ -6,7 +6,21 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Studio editor timeline with tracks for zoom, camera layout, speed, overlays, captions and chapters. Blocks snap to the playhead and to each other, and the timeline can be magnified for long recordings.
+- Backgrounds: eight built-in wallpapers, your blurred desktop picture or any image. Window recordings keep the window's rounded corners. Optional browser and laptop frames.
+- Motion blur on zooms, pans and pointer moves. Clicks press the pointer down, and the click effect can be a ring, a pulse or nothing, in any color.
+- Camera layouts that change over time: bubble, camera only, side by side or screen only.
+- Speed changes from 0.5× to 8× with natural-sounding voices, and **Speed Up Pauses** to play quiet stretches at 4×.
+- On-device captions from your voice, with editable text and a bar, pill or word-by-word look. Exports can burn them in, add a subtitle track and save SRT and WebVTT files.
+- Overlays drawn with the annotation tools, which stay on the content when the view zooms.
+- Intro and outro title cards with an optional logo, and chapters written into MP4 exports or copied as a list for video descriptions.
+- Voice enhancement (rumble and noise reduction, compression, clarity) and loudness levelling to −14, −16 or −19 LUFS.
+- Saved Studio styles that can be applied to any recording or used for every new one.
 - Step counters can use uppercase letters, lowercase letters or Roman numerals. Choose a numbering style in the style bar or editor inspector. Existing projects keep their decimal numbers.
+
+### Changed
+- The recording editor's inspector is organized in collapsible sections, and the selected timeline block shows its settings at the top.
+- The camera bubble stays inside the recorded area while you drag it. In Studio recordings it settles into the nearest corner, and the camera appears in that corner of the movie. The bubble returns to the same corner next time.
 
 ### Fixed
 - The optional recording benchmark can now generate a five-minute movie when the encoder needs more audio before accepting another video frame.
