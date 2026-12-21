@@ -552,7 +552,8 @@ private struct BackgroundSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Picker(L("Source"), selection: Binding(get: { source }, set: select)) {
+            // A closure rather than `set: select`: Swift 6.2's IR generation crashes on that method reference.
+            Picker(L("Source"), selection: Binding(get: { source }, set: { select($0) })) {
                 Text(L("Color")).tag(Source.style)
                 if model.hasDesktopBackground { Text(L("Desktop")).tag(Source.desktop) }
                 Text(L("Image")).tag(Source.image)
