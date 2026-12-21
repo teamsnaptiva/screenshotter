@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Step counters can use uppercase letters, lowercase letters or Roman numerals. Choose a numbering style in the style bar or editor inspector. Existing projects keep their decimal numbers.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

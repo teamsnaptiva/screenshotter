@@ -2151,6 +2151,16 @@
         }
       }
     },
+    "Lowercase (a, b, c)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük harfler (a, b, c)"
+          }
+        }
+      }
+    },
     "macOS applies the permission after the app restarts.": {
       "localizations": {
         "tr": {
@@ -2407,6 +2417,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca Numara"
+          }
+        }
+      }
+    },
+    "Numbering": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numaralandırma"
+          }
+        }
+      }
+    },
+    "Numbers (1, 2, 3)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayılar (1, 2, 3)"
           }
         }
       }
@@ -3177,6 +3207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yakalama ekranında Return tuşu"
+          }
+        }
+      }
+    },
+    "Roman (I, II, III)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Romen rakamları (I, II, III)"
           }
         }
       }
@@ -4307,6 +4347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Güncellemeler"
+          }
+        }
+      }
+    },
+    "Uppercase (A, B, C)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük harfler (A, B, C)"
           }
         }
       }

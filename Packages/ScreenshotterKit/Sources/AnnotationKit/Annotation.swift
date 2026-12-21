@@ -40,6 +40,48 @@ public enum CounterFill: String, Codable, CaseIterable, Sendable {
     case numberOnly
 }
 
+/// The label is derived from the step number, so changing this style never changes the sequence.
+public enum CounterNumbering: String, Codable, CaseIterable, Sendable {
+    case decimal
+    case uppercase
+    case lowercase
+    case roman
+
+    public func label(for number: Int) -> String {
+        guard number > 0 else { return String(number) }
+        var value = number
+        switch self {
+        case .decimal:
+            return String(number)
+        case .uppercase, .lowercase:
+            let first = UInt8(ascii: self == .uppercase ? "A" : "a")
+            var letters: [UInt8] = []
+            while value > 0 {
+                value -= 1  // Spreadsheet columns are one-based at every position.
+                letters.append(first + UInt8(value % 26))
+                value /= 26
+            }
+            return String(decoding: letters.reversed(), as: UTF8.self)
+        case .roman:
+            // Larger values need extended notation. Keep the original number readable instead.
+            guard number <= 3999 else { return String(number) }
+            var result = ""
+            for (amount, symbol) in Self.romanDigits {
+                while value >= amount {
+                    result += symbol
+                    value -= amount
+                }
+            }
+            return result
+        }
+    }
+
+    private static let romanDigits = [
+        (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"),
+        (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
+    ]
+}
+
 /// Visual attributes shared by all annotation kinds. Each kind reads only the fields relevant to it.
 public struct AnnotationStyle: Codable, Equatable, Sendable {
     public var color: RGBAColor
@@ -55,6 +97,7 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
     public var intensity: CGFloat
     public var counterShape: CounterShape
     public var counterFill: CounterFill
+    public var counterNumbering: CounterNumbering
 
     public init(
         color: RGBAColor = .red,
@@ -68,7 +111,8 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
         shadow: Bool = true,
         intensity: CGFloat = 12,
         counterShape: CounterShape = .circle,
-        counterFill: CounterFill = .filled
+        counterFill: CounterFill = .filled,
+        counterNumbering: CounterNumbering = .decimal
     ) {
         self.color = color
         self.lineWidth = lineWidth
@@ -82,6 +126,7 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
         self.intensity = intensity
         self.counterShape = counterShape
         self.counterFill = counterFill
+        self.counterNumbering = counterNumbering
     }
 
     /// Decodes styles saved before newer fields existed, filling those fields with their defaults.
@@ -99,6 +144,7 @@ public struct AnnotationStyle: Codable, Equatable, Sendable {
         intensity = try container.decode(CGFloat.self, forKey: .intensity)
         counterShape = try container.decodeIfPresent(CounterShape.self, forKey: .counterShape) ?? .circle
         counterFill = try container.decodeIfPresent(CounterFill.self, forKey: .counterFill) ?? .filled
+        counterNumbering = try container.decodeIfPresent(CounterNumbering.self, forKey: .counterNumbering) ?? .decimal
     }
 
     public static let `default` = AnnotationStyle()

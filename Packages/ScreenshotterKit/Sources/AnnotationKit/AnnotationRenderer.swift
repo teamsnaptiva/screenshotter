@@ -376,13 +376,23 @@ public final class AnnotationRenderer {
             numberColor = style.color
         }
 
-        let label = "\(number)"
+        let label = style.counterNumbering.label(for: number)
         let fontSize = radius * (label.count > 2 ? 0.8 : 1.05) * (style.counterFill == .numberOnly ? 1.35 : 1)
         let font = NSFont.monospacedDigitSystemFont(ofSize: fontSize, weight: .bold)
         let attributed = NSAttributedString(string: label, attributes: [.font: font, .foregroundColor: numberColor.nsColor])
         let size = attributed.size()
         let origin = CGPoint(x: center.x - size.width / 2, y: center.y - size.height / 2)
 
+        // Fit wide labels such as WW and XXXVIII without changing the badge or its hit area.
+        ctx.saveGState()
+        defer { ctx.restoreGState() }
+        let maxWidth = radius * (style.counterFill == .numberOnly ? 2 : 1.55)
+        if style.counterNumbering != .decimal && size.width > maxWidth {
+            let scale = maxWidth / size.width
+            ctx.translateBy(x: center.x, y: center.y)
+            ctx.scaleBy(x: scale, y: scale)
+            ctx.translateBy(x: -center.x, y: -center.y)
+        }
         if style.counterFill == .numberOnly {
             // A contrasting edge keeps the bare number readable on busy backgrounds.
             ctx.saveGState()

@@ -141,6 +141,10 @@ private struct StyleInspector: View {
                     .labelsHidden()
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                section(L("Numbering")) {
+                    CounterNumberingPicker(model: model)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             if capabilities.contains(.stampSymbol) {
                 section(L("Emoji")) {
@@ -423,7 +427,7 @@ private struct LayersInspector: View {
     private func layerTitle(_ annotation: Annotation) -> String {
         switch annotation.shape {
         case .text(_, let string): string.isEmpty ? annotation.kind.title : string.replacingOccurrences(of: "\n", with: " ")
-        case .counter(_, let number): "\(annotation.kind.title) \(number)"
+        case .counter(_, let number): "\(annotation.kind.title) \(annotation.style.counterNumbering.label(for: number))"
         case .stamp(_, let symbol): "\(annotation.kind.title) \(symbol)"
         default: annotation.kind.title
         }
