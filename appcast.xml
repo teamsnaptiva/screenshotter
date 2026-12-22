@@ -4,22 +4,32 @@
     <title>Screenshotter</title>
     <link>https://github.com/teamsnaptiva/screenshotter</link>
     <item>
-      <title>Version 1.1.0</title>
-      <pubDate>Sat, 19 Dec 2026 12:35:54 +0000</pubDate>
-      <sparkle:version>25</sparkle:version>
-      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <title>Version 1.2.0</title>
+      <pubDate>Tue, 22 Dec 2026 10:40:52 +0000</pubDate>
+      <sparkle:version>29</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.1.0</sparkle:releaseNotesLink>
+      <sparkle:releaseNotesLink>https://github.com/teamsnaptiva/screenshotter/releases/tag/v1.2.0</sparkle:releaseNotesLink>
       <description><![CDATA[<pre>### Added
-- Screen recording: record an area, a window or the whole screen at 30 or 60 fps with system audio and the microphone. Pause, resume, restart or discard from the floating controls or the menu bar timer. Recordings are hardware encoded and survive a crash.
-- Instant recordings are ready as an MP4 the moment you stop, with an optional camera bubble, click ripples, pointer highlight and keystroke badges. Trim them or turn them into a GIF from the thumbnail.
-- Studio recordings open in a new editor: zooms that follow your clicks, a smoothed and resizable pointer, backgrounds, camera shape and position, trimming and cuts. Export MP4 (H.264 or HEVC, 720p to 4K), GIF or ProRes 4444 with transparency.
-- Recording shortcuts, a Record tile in the all-in-one HUD, Settings ▸ Recording and `screenshotter://record` URL commands.
-- Recordings appear in the capture history.
-- Press ⇧C while the loupe is visible to copy the color as CSS RGB. C still copies HEX.
-- Four directional arrows, a magnifying glass and a bullseye in the stamp menu and editor inspector.
-- Step counter badges can be a circle, rounded square or square, and filled, outlined or just the number. Pick them in the style bar or the editor inspector; older projects keep their round filled badges.</pre>]]></description>
-      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.1.0/Screenshotter-1.1.0.dmg" length="6494363" type="application/octet-stream" sparkle:edSignature="X2HO0OMa5r3yHmn1NEaZkBurVH3dXLmkGE80rxk19qfhnwk1T7zLyzn97bEytt64EJGsBwCd4vGtw1QU0WrCDw=="/>
+- Studio editor timeline with tracks for zoom, camera layout, speed, overlays, captions and chapters. Blocks snap to the playhead and to each other, and the timeline can be magnified for long recordings.
+- Backgrounds: eight built-in wallpapers, your blurred desktop picture or any image. Window recordings keep the window's rounded corners. Optional browser and laptop frames.
+- Motion blur on zooms, pans and pointer moves. Clicks press the pointer down, and the click effect can be a ring, a pulse or nothing, in any color.
+- Camera layouts that change over time: bubble, camera only, side by side or screen only.
+- Speed changes from 0.5× to 8× with natural-sounding voices, and **Speed Up Pauses** to play quiet stretches at 4×.
+- On-device captions from your voice, with editable text and a bar, pill or word-by-word look. Exports can burn them in, add a subtitle track and save SRT and WebVTT files.
+- Overlays drawn with the annotation tools, which stay on the content when the view zooms.
+- Intro and outro title cards with an optional logo, and chapters written into MP4 exports or copied as a list for video descriptions.
+- Voice enhancement (rumble and noise reduction, compression, clarity) and loudness levelling to −14, −16 or −19 LUFS.
+- Saved Studio styles that can be applied to any recording or used for every new one.
+- Step counters can use uppercase letters, lowercase letters or Roman numerals. Choose a numbering style in the style bar or editor inspector. Existing projects keep their decimal numbers.
+
+### Changed
+- The recording editor's inspector is organized in collapsible sections, and the selected timeline block shows its settings at the top.
+- The camera bubble stays inside the recorded area while you drag it. In Studio recordings it settles into the nearest corner, and the camera appears in that corner of the movie. The bubble returns to the same corner next time.
+
+### Fixed
+- The optional recording benchmark can now generate a five-minute movie when the encoder needs more audio before accepting another video frame.</pre>]]></description>
+      <enclosure url="https://github.com/teamsnaptiva/screenshotter/releases/download/v1.2.0/Screenshotter-1.2.0.dmg" length="7326387" type="application/octet-stream" sparkle:edSignature="DlDDlj1XLpQ1j0vdQKORGqlPt2e6dl/ErPxpE1SxAOnB/tVxDr0762X5SecNjBFDVeV6QVP0XbsLeAeOoZ1rCA=="/>
     </item>
   </channel>
 </rss>
