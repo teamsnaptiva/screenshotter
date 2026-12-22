@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Added
 - Studio editor timeline with tracks for zoom, camera layout, speed, overlays, captions and chapters. Blocks snap to the playhead and to each other, and the timeline can be magnified for long recordings.
 - Backgrounds: eight built-in wallpapers, your blurred desktop picture or any image. Window recordings keep the window's rounded corners. Optional browser and laptop frames.
@@ -86,7 +88,8 @@ All notable changes to this project are documented here. The format follows
 - English and Turkish localization, VoiceOver labels and keyboard control.
 - Sparkle updates, notarized DMG and Homebrew cask.
 
-[Unreleased]: https://github.com/teamsnaptiva/screenshotter/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/teamsnaptiva/screenshotter/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/teamsnaptiva/screenshotter/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/teamsnaptiva/screenshotter/compare/v1.0.1...v1.0.2
