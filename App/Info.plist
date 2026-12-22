@@ -36,6 +36,8 @@
 	<string>Screenshotter shows your camera in screen recordings when you turn on the camera bubble. Video stays on this Mac.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Screenshotter records your voice with screen recordings when you turn on the microphone. Audio stays on this Mac.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Screenshotter turns your voice into captions for studio recordings when you ask it to. Recognition happens on this Mac.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSSupportsAutomaticTermination</key>

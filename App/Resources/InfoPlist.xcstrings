@@ -72,6 +72,24 @@
           }
         }
       }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "comment": "Shown when the app asks for speech recognition access (captions).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshotter turns your voice into captions for studio recordings when you ask it to. Recognition happens on this Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstediğinizde Screenshotter, stüdyo kayıtlarındaki sesinizi altyazıya dönüştürür. Tanıma bu Mac'te yapılır."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

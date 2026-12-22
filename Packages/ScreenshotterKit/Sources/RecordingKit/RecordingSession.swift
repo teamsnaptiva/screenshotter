@@ -2,7 +2,9 @@ import AVFoundation
 import AppKit
 import CaptureKit
 import CoreMedia
+import ImageIO
 import OSLog
+import UniformTypeIdentifiers
 
 /// Something the user should know while recording.
 public enum RecordingWarning: Equatable, Sendable {
@@ -48,6 +50,9 @@ public final class RecordingSession {
     public var onAutoStop: ((RecordingAutoStopReason) -> Void)?
     /// Microphone input level (0…1), a few times per second.
     public var onMicrophoneLevel: ((Float) -> Void)?
+    /// Where the presenter put the camera bubble; a studio recording places the camera in this corner. The bubble can
+    /// be moved while recording, so the corner it ends up in wins.
+    public var cameraCorner: CameraCorner
 
     /// Pixel size of the recorded video.
     public private(set) var outputSize: CGSize = .zero
@@ -93,6 +98,7 @@ public final class RecordingSession {
         self.workingDirectory = workingDirectory
         self.includedWindowNumbers = includedWindowNumbers
         self.camera = request.mode == .studio ? camera : nil
+        cameraCorner = request.cameraCorner ?? .bottomRight
         let codec = EncoderSupport.effectiveCodec(for: request.codec)
         effectiveCodec = codec
         effectiveFrameRate = EncoderSupport.effectiveFrameRate(request.frameRate, codec: codec)
@@ -104,6 +110,12 @@ public final class RecordingSession {
     }
 
     private var isStudio: Bool { request.mode == .studio }
+
+    /// Studio window recordings keep the window's rounded corners transparent.
+    private var keepsAlpha: Bool {
+        guard isStudio, case .window = request.target else { return false }
+        return true
+    }
 
     public var isMicrophoneMuted = false {
         didSet {
@@ -158,7 +170,7 @@ public final class RecordingSession {
         let quality: RecordingQuality = isStudio ? .maximum : request.quality
         let encoding = VideoEncoding(
             pixelSize: outputSize, codec: effectiveCodec, frameRate: effectiveFrameRate,
-            bitrate: videoBitrate(pixelSize: outputSize, frameRate: effectiveFrameRate, codec: effectiveCodec, quality: quality))
+            bitrate: videoBitrate(pixelSize: outputSize, frameRate: effectiveFrameRate, codec: effectiveCodec, quality: quality), keepsAlpha: keepsAlpha)
         let writer = try MovieWriter(url: rawMovieURL, encoding: encoding, audio: audio, queue: queue, timeline: timeline)
         self.writer = writer
 
@@ -176,7 +188,7 @@ public final class RecordingSession {
 
         let screen = ScreenSource(
             target: target, outputSize: outputSize, frameRate: effectiveFrameRate, showsCursor: request.showsCursor && !isStudio,
-            capturesAudio: request.recordsSystemAudio, queue: queue)
+            capturesAudio: request.recordsSystemAudio, queue: queue, keepsAlpha: keepsAlpha)
         screen.onVideo = { [writer] sample in writer.appendVideo(sample) }
         screen.onAudio = { [writer] sample in writer.appendAudio(sample, track: .system) }
         screen.onStop = { [weak self] _ in self?.autoStop(.captureEnded) }
@@ -194,6 +206,7 @@ public final class RecordingSession {
         }
         if isStudio {
             try startEventRecorder(target: target)
+            saveDesktopPicture(for: target)
         }
         try RecordingSessionInfo(
             request: request, audioTrackKinds: writer.audioTrackKinds, pixelWidth: Int(outputSize.width), pixelHeight: Int(outputSize.height),
@@ -201,6 +214,20 @@ public final class RecordingSession {
             isWindow: target.windowID != nil, createdAt: createdAt, sourceApplication: sourceApplication
         ).write(to: workingDirectory)
         try await screen.start()
+    }
+
+    /// Keeps a copy of the desktop picture for the editor's blurred-desktop background.
+    private func saveDesktopPicture(for target: StreamTarget) {
+        let screen = NSScreen.screens.first { $0.frame.intersects(target.screenFrame) } ?? NSScreen.main
+        guard let screen, let url = NSWorkspace.shared.desktopImageURL(for: screen),
+            let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+            let image = CGImageSourceCreateThumbnailAtIndex(
+                source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 2560] as CFDictionary),
+            let destination = CGImageDestinationCreateWithURL(
+                workingDirectory.appendingPathComponent("desktop.jpg") as CFURL, UTType.jpeg.identifier as CFString, 1, nil)
+        else { return }
+        CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
+        CGImageDestinationFinalize(destination)
     }
 
     private func startEventRecorder(target: StreamTarget) throws {
@@ -316,9 +343,13 @@ public final class RecordingSession {
             cameraWidth: cameraSize.map { Int($0.width) }, cameraHeight: cameraSize.map { Int($0.height) }, audioTracks: writer.audioTrackKinds,
             cursors: Array(events?.sprites.values ?? [:].values).sorted { $0.id < $1.id }, isWindow: target?.windowID != nil,
             sourceApplication: sourceApplication)
-        try StudioProject.writeManifest(manifest, to: workingDirectory)
+        var finalManifest = manifest
+        finalManifest.hasAlpha = keepsAlpha
+        finalManifest.hasDesktopBackground = FileManager.default.fileExists(atPath: workingDirectory.appendingPathComponent("desktop.jpg").path)
+        try StudioProject.writeManifest(finalManifest, to: workingDirectory)
         var edit = StudioEdit()
         edit.camera.style = request.cameraStyle
+        edit.camera.corner = cameraCorner
         // Studio shows click ripples by default (they can be turned off in the editor); instant uses the live setting.
         edit.cursor.clickRipples = true
         edit.cursor.highlight = request.effects.highlightPointer
@@ -330,7 +361,16 @@ public final class RecordingSession {
             // A window looks best floating on the background with a little more room around it.
             edit.frame.padding = 72
         }
-        let project = StudioProject(url: workingDirectory, manifest: manifest, edit: edit, events: events)
+        var project = StudioProject(url: workingDirectory, manifest: finalManifest, edit: edit, events: events)
+        if let style = StudioStyleLibrary.shared.defaultStyle {
+            // The default style sets the look; what was chosen in the recording controls right before recording
+            // (camera shape, pointer, keystrokes) still wins.
+            try? StudioStyleLibrary.shared.apply(style, to: &project)
+            project.edit.camera.style = request.cameraStyle
+            project.edit.camera.corner = cameraCorner
+            project.edit.cursor.isVisible = request.showsCursor
+            project.edit.showsKeystrokes = request.effects.showKeystrokes
+        }
         try project.saveEdit()
         return makeResult(url: workingDirectory, duration: duration, writer: writer)
     }

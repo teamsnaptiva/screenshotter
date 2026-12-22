@@ -77,13 +77,17 @@ public enum RecordingRecovery {
             pointsPerPixel: info.pointsPerPixel, frameRate: info.frameRate, hasCamera: cameraSize != nil,
             cameraWidth: cameraSize.map { Int($0.width) }, cameraHeight: cameraSize.map { Int($0.height) }, audioTracks: info.audioTrackKinds,
             cursors: cursors, isWindow: info.isWindow, sourceApplication: info.sourceApplication)
-        try StudioProject.writeManifest(manifest, to: directory)
+        var recovered = manifest
+        recovered.hasAlpha = info.isWindow
+        recovered.hasDesktopBackground = FileManager.default.fileExists(atPath: directory.appendingPathComponent("desktop.jpg").path)
+        try StudioProject.writeManifest(recovered, to: directory)
         var edit = StudioEdit()
         edit.camera.style = info.request.cameraStyle
+        edit.camera.corner = info.request.cameraCorner ?? .bottomRight
         edit.cursor.isVisible = info.request.showsCursor
         edit.showsKeystrokes = info.request.effects.showKeystrokes
         edit.zoomSegments = ZoomPlanner.plan(events: events, duration: duration)
-        try StudioProject(url: directory, manifest: manifest, edit: edit, events: events).saveEdit()
+        try StudioProject(url: directory, manifest: recovered, edit: edit, events: events).saveEdit()
         try? FileManager.default.removeItem(at: directory.appendingPathComponent(RecordingSessionInfo.fileName))
         return result(url: directory, info: info, duration: duration, mode: .studio)
     }

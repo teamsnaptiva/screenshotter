@@ -53,6 +53,10 @@ screenshot app — then relaunch.
   your microphone (with Voice Isolation)
 - **Instant** mode: the MP4 is ready the moment you stop. **Studio** mode: an editor with zooms that follow your clicks,
   a smoothed pointer, backgrounds, trimming and cuts
+- Studio extras: wallpapers and your blurred desktop, window shadows and rounded corners, browser and laptop frames,
+  motion blur, animated clicks, camera layouts over time, speed changes and automatic pause speed-up, on-device captions
+  (burned in, subtitle track, SRT/VTT), annotation overlays, intro/outro cards, chapters, voice enhancement with
+  loudness levelling, and reusable styles
 - Camera bubble you can move, resize and shape (circle, rounded square, square), click ripples, pointer highlight
   and keystroke badges
 - Export MP4 (H.264 or HEVC, from 720p to 4K), GIF, or ProRes 4444 with a transparent background

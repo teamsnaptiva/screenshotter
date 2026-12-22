@@ -22,12 +22,12 @@ public final class RecordingEditorWindowController: NSWindowController, NSWindow
         self.settings = settings
         model = RecordingEditorModel(project: try StudioProject.open(projectURL))
         let window = NSWindow(
-            contentRect: CGRect(x: 0, y: 0, width: 1240, height: 820),
+            contentRect: CGRect(x: 0, y: 0, width: 1280, height: 860),
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         window.title = model.title
         window.subtitle = L("Recording")
         window.representedURL = projectURL
-        window.minSize = CGSize(width: 900, height: 620)
+        window.minSize = CGSize(width: 960, height: 680)
         window.isReleasedWhenClosed = false
         window.toolbarStyle = .unified
         window.tabbingMode = .disallowed
@@ -37,11 +37,26 @@ public final class RecordingEditorWindowController: NSWindowController, NSWindow
         hosting.sceneBridgingOptions = [.toolbars, .title]
         hosting.sizingOptions = []
         window.contentViewController = hosting
-        window.setContentSize(CGSize(width: 1240, height: 820))
+        window.setContentSize(CGSize(width: 1280, height: 860))
         window.center()
         window.setFrameAutosaveName("RecordingEditorWindow")
         window.delegate = self
         model.undoManager = window.undoManager
+        model.onEditOverlay = { [weak self] overlay, frame in self?.presentOverlayEditor(overlay, frame: frame) }
+    }
+
+    private var overlaySheet: OverlayEditorSheet?
+
+    private func presentOverlayEditor(_ overlay: VideoOverlay, frame: CGImage) {
+        guard let window, overlaySheet == nil else { return }
+        let sheet = OverlayEditorSheet(
+            overlay: overlay, frame: frame, pointsPerPixel: model.project.manifest.pointsPerPixel, settings: settings
+        ) { [weak self] edited in
+            if let edited { self?.model.saveOverlay(edited) }
+            self?.overlaySheet = nil
+        }
+        overlaySheet = sheet
+        sheet.begin(on: window)
     }
 
     @available(*, unavailable)
@@ -100,6 +115,11 @@ private struct RecordingEditorView: View {
     var onExport: () -> Void
     @State private var showsExportOptions = false
 
+    /// Whether a text field of the key window is being edited (its field editor is the first responder).
+    @MainActor static var isEditingText: Bool {
+        NSApp.keyWindow?.firstResponder is NSText
+    }
+
     var body: some View {
         HStack(spacing: 0) {
             VStack(spacing: 0) {
@@ -111,30 +131,42 @@ private struct RecordingEditorView: View {
                             .foregroundStyle(.white)
                     }
                 }
-                .frame(minHeight: 300)
+                .frame(minHeight: 260)
+                .overlay(alignment: .top) {
+                    if let notice = model.notice {
+                        Text(notice)
+                            .font(.callout)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(.regularMaterial, in: Capsule())
+                            .padding(.top, 12)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                }
+                .animation(.easeOut(duration: 0.2), value: model.notice)
                 Divider()
                 TransportBar(model: model)
                 Divider()
-                TimelineView(model: model)
-                    .frame(height: 150)
+                StudioTimeline(model: model)
+                    .frame(height: StudioTimeline.height(for: model))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 10)
             }
             .background(Color(nsColor: .windowBackgroundColor))
             Divider()
             RecordingInspector(model: model)
-                .frame(width: 300)
+                .frame(width: 320)
         }
         .overlay(alignment: .bottom) {
             if let progress = model.exportProgress {
                 ExportProgressBanner(progress: progress) { model.cancelExport() }
-                    .padding(.bottom, 180)
+                    .padding(.bottom, StudioTimeline.height(for: model) + 70)
             } else if let message = model.exportMessage {
                 Text(message)
                     .font(.callout)
                     .padding(10)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
-                    .padding(.bottom, 180)
+                    .padding(.bottom, StudioTimeline.height(for: model) + 70)
             }
         }
         .toolbar {
@@ -144,7 +176,7 @@ private struct RecordingEditorView: View {
                 } label: {
                     Label(L("Undo"), systemImage: "arrow.uturn.backward")
                 }
-                .disabled(model.undoManager?.canUndo != true)
+                .disabled(!model.canUndo)
                 Button {
                     showsExportOptions = true
                 } label: {
@@ -163,19 +195,30 @@ private struct RecordingEditorView: View {
         .focusable()
         .focusEffectDisabled()
         .onKeyPress(.space) {
+            // Keys typed into a title, caption or address field belong to that field.
+            guard !Self.isEditingText else { return .ignored }
             model.togglePlayback()
             return .handled
         }
         .onKeyPress(.leftArrow) {
+            guard !Self.isEditingText else { return .ignored }
             model.step(frames: -1)
             return .handled
         }
         .onKeyPress(.rightArrow) {
+            guard !Self.isEditingText else { return .ignored }
             model.step(frames: 1)
             return .handled
         }
+        .alert(
+            L("Something went wrong"), isPresented: Binding(get: { model.alertMessage != nil }, set: { if !$0 { model.alertMessage = nil } })
+        ) {
+            Button(L("OK")) { model.alertMessage = nil }
+        } message: {
+            Text(model.alertMessage ?? "")
+        }
         .onDeleteCommand {
-            if model.selection != nil { model.cutSelection() } else { model.deleteSelectedZoom() }
+            if model.selection != nil { model.cutSelection() } else { model.deleteSelectedItem() }
         }
     }
 }
@@ -227,16 +270,37 @@ private struct TransportBar: View {
             }
             .buttonStyle(.borderless)
             .help(model.isPlaying ? L("Pause (Space)") : L("Play (Space)"))
-            Text(verbatim: "\(Self.format(editedTime)) / \(Self.format(model.editedDuration))")
+            Text(verbatim: "\(timecode(model.movieTime)) / \(timecode(model.movieDuration))")
                 .font(.system(size: 12).monospacedDigit())
                 .foregroundStyle(.secondary)
-            Spacer()
-            Button {
-                model.addZoom()
-            } label: {
-                Label(L("Add Zoom"), systemImage: "plus.magnifyingglass")
+            if model.isProcessingAudio {
+                ProgressView().controlSize(.mini)
+                Text(L("Enhancing audio…")).font(.caption).foregroundStyle(.secondary)
             }
-            .help(L("Zoom in at the playhead"))
+            Spacer()
+            Menu {
+                Button(L("Zoom"), systemImage: "plus.magnifyingglass") { model.addZoom() }
+                if model.hasCamera {
+                    Menu(L("Camera Layout")) {
+                        ForEach(CameraArrangement.allCases, id: \.self) { arrangement in
+                            Button(arrangement.title, systemImage: arrangement.symbolName) { model.addCameraSegment(arrangement) }
+                        }
+                    }
+                }
+                Menu(L("Speed")) {
+                    ForEach(SpeedSegment.allowedRates, id: \.self) { rate in
+                        Button(StudioTimeline.rateLabel(rate)) { model.addSpeedSegment(rate: rate) }
+                    }
+                }
+                Button(L("Overlay…"), systemImage: "pencil.tip.crop.circle") { model.addOverlay() }
+                Button(L("Caption"), systemImage: "captions.bubble") { model.addCaption() }
+                Button(L("Chapter"), systemImage: "bookmark") { model.addChapter() }
+            } label: {
+                Label(L("Add"), systemImage: "plus")
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .help(L("Add at the playhead, or over the selected part"))
             Button {
                 model.cutSelection()
             } label: {
@@ -244,277 +308,30 @@ private struct TransportBar: View {
             }
             .disabled(model.selection == nil)
             .help(L("Remove the part selected on the timeline (Delete)"))
+            Divider().frame(height: 16)
+            Button {
+                model.timelineScale = max(1, model.timelineScale / 1.5)
+            } label: {
+                Image(systemName: "minus.magnifyingglass")
+            }
+            .buttonStyle(.borderless)
+            .keyboardShortcut("-", modifiers: .command)
+            .help(L("Zoom out of the timeline (⌘−)"))
+            Slider(value: $model.timelineScale, in: 1...40)
+                .frame(width: 90)
+                .accessibilityLabel(L("Timeline zoom"))
+            Button {
+                model.timelineScale = min(40, model.timelineScale * 1.5)
+            } label: {
+                Image(systemName: "plus.magnifyingglass")
+            }
+            .buttonStyle(.borderless)
+            .keyboardShortcut("=", modifiers: .command)
+            .help(L("Zoom into the timeline (⌘+)"))
         }
         .controlSize(.small)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-    }
-
-    private var editedTime: Double {
-        var total = 0.0
-        for range in model.keptRanges {
-            if model.playhead >= range.upperBound {
-                total += range.upperBound - range.lowerBound
-            } else if model.playhead >= range.lowerBound {
-                total += model.playhead - range.lowerBound
-            }
-        }
-        return total
-    }
-
-    static func format(_ seconds: Double) -> String {
-        let total = max(0, seconds)
-        let minutes = Int(total) / 60
-        return String(format: "%d:%04.1f", minutes, total - Double(minutes * 60))
-    }
-}
-
-// MARK: - Timeline
-
-private struct TimelineView: View {
-    @Bindable var model: RecordingEditorModel
-    @State private var dragStart: Double?
-
-    var body: some View {
-        GeometryReader { geometry in
-            let width = geometry.size.width
-            let duration = max(0.01, model.duration)
-            let x = { (time: Double) -> CGFloat in CGFloat(time / duration) * width }
-            let time = { (position: CGFloat) -> Double in min(duration, max(0, Double(position / max(1, width)) * duration)) }
-            VStack(alignment: .leading, spacing: 6) {
-                ruler(width: width, duration: duration)
-                    .frame(height: 16)
-                    .contentShape(Rectangle())
-                    .gesture(DragGesture(minimumDistance: 0).onChanged { value in model.seek(toSource: time(value.location.x)) })
-                clipTrack(width: width, x: x, time: time)
-                    .frame(height: 64)
-                zoomTrack(width: width, x: x, time: time)
-                    .frame(height: 30)
-            }
-            .overlay(alignment: .topLeading) {
-                Rectangle()
-                    .fill(Color.red)
-                    .frame(width: 2, height: geometry.size.height)
-                    .offset(x: x(model.playhead) - 1)
-                    .allowsHitTesting(false)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(L("Timeline"))
-    }
-
-    private func ruler(width: CGFloat, duration: Double) -> some View {
-        let step = Self.tickStep(duration: duration, width: width)
-        return Canvas { context, size in
-            var t = 0.0
-            while t <= duration {
-                let position = CGFloat(t / duration) * size.width
-                context.fill(Path(CGRect(x: position, y: size.height - 5, width: 1, height: 5)), with: .color(.secondary))
-                context.draw(
-                    Text(TransportBar.format(t).replacingOccurrences(of: ".0", with: "")).font(.system(size: 9)).foregroundStyle(.secondary),
-                    at: CGPoint(x: position + 3, y: 5), anchor: .leading)
-                t += step
-            }
-        }
-    }
-
-    private static func tickStep(duration: Double, width: CGFloat) -> Double {
-        let target = duration / Double(max(1, width / 90))
-        return [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300].first { $0 >= target } ?? 600
-    }
-
-    private func clipTrack(width: CGFloat, x: @escaping (Double) -> CGFloat, time: @escaping (CGFloat) -> Double) -> some View {
-        ZStack(alignment: .topLeading) {
-            HStack(spacing: 0) {
-                ForEach(Array(model.thumbnails.enumerated()), id: \.offset) { _, image in
-                    Image(decorative: image, scale: 1)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: width / CGFloat(max(1, model.thumbnails.count)), height: 64)
-                        .clipped()
-                }
-            }
-            .frame(width: width, height: 64, alignment: .leading)
-            .background(Color.primary.opacity(0.08))
-            if !model.waveform.isEmpty {
-                Canvas { context, size in
-                    let barWidth = size.width / CGFloat(model.waveform.count)
-                    for (index, peak) in model.waveform.enumerated() {
-                        let height = CGFloat(peak) * 20
-                        context.fill(
-                            Path(CGRect(x: CGFloat(index) * barWidth, y: size.height - height, width: max(1, barWidth - 0.5), height: height)),
-                            with: .color(.white.opacity(0.75)))
-                    }
-                }
-                .frame(width: width, height: 64)
-                .allowsHitTesting(false)
-            }
-            // Dim what is trimmed or cut.
-            let trimEnd = model.edit.trimEnd ?? model.duration
-            dimmed(from: 0, to: model.edit.trimStart, x: x)
-            dimmed(from: trimEnd, to: model.duration, x: x)
-            ForEach(model.edit.cuts, id: \.lowerBound) { cut in
-                ZStack {
-                    dimmed(from: cut.lowerBound, to: cut.upperBound, x: x, offset: false)
-                    Button {
-                        model.restoreCut(cut)
-                    } label: {
-                        Image(systemName: "arrow.uturn.backward.circle.fill")
-                            .font(.system(size: 14))
-                            .foregroundStyle(.white)
-                    }
-                    .buttonStyle(.plain)
-                    .help(L("Restore this part"))
-                }
-                .frame(width: max(2, x(cut.upperBound) - x(cut.lowerBound)), height: 64)
-                .offset(x: x(cut.lowerBound))
-            }
-            if let selection = model.selection {
-                RoundedRectangle(cornerRadius: 3)
-                    .fill(Color.accentColor.opacity(0.3))
-                    .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.accentColor, lineWidth: 1.5))
-                    .frame(width: max(2, x(selection.upperBound) - x(selection.lowerBound)), height: 64)
-                    .offset(x: x(selection.lowerBound))
-                    .allowsHitTesting(false)
-            }
-            trimHandle(at: model.edit.trimStart, x: x, time: time, isStart: true)
-            trimHandle(at: trimEnd, x: x, time: time, isStart: false)
-        }
-        .coordinateSpace(name: "clip")
-        .frame(width: width, height: 64)
-        .clipShape(RoundedRectangle(cornerRadius: 6))
-        .contentShape(Rectangle())
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { value in
-                    let start = dragStart ?? time(value.startLocation.x)
-                    dragStart = start
-                    let current = time(value.location.x)
-                    if abs(value.translation.width) > 3 {
-                        model.selection = min(start, current)...max(start, current)
-                    }
-                }
-                .onEnded { value in
-                    if abs(value.translation.width) <= 3 {
-                        model.selection = nil
-                        model.seek(toSource: time(value.location.x))
-                    }
-                    dragStart = nil
-                }
-        )
-    }
-
-    private func dimmed(from start: Double, to end: Double, x: (Double) -> CGFloat, offset: Bool = true) -> some View {
-        Rectangle()
-            .fill(Color.black.opacity(0.6))
-            .frame(width: max(0, x(end) - x(start)), height: 64)
-            .offset(x: offset ? x(start) : 0)
-            .allowsHitTesting(false)
-    }
-
-    private func trimHandle(at value: Double, x: @escaping (Double) -> CGFloat, time: @escaping (CGFloat) -> Double, isStart: Bool) -> some View {
-        RoundedRectangle(cornerRadius: 2)
-            .fill(Color.yellow)
-            .frame(width: 8, height: 64)
-            .overlay(
-                Capsule()
-                    .fill(Color.black.opacity(0.5))
-                    .frame(width: 2, height: 18)
-            )
-            .offset(x: isStart ? x(value) : x(value) - 8)
-            .gesture(
-                DragGesture(coordinateSpace: .named("clip"))
-                    .onChanged { drag in
-                        let t = time(drag.location.x)
-                        if isStart { model.setTrim(start: t) } else { model.setTrim(end: t) }
-                    }
-            )
-            .help(isStart ? L("Drag to trim the start") : L("Drag to trim the end"))
-            .accessibilityLabel(isStart ? L("Trim start") : L("Trim end"))
-    }
-
-    private func zoomTrack(width: CGFloat, x: @escaping (Double) -> CGFloat, time: @escaping (CGFloat) -> Double) -> some View {
-        ZStack(alignment: .topLeading) {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(Color.primary.opacity(0.06))
-                .frame(width: width, height: 30)
-                .onTapGesture { model.selectedZoomID = nil }
-            if model.edit.zoomSegments.isEmpty {
-                Text(L("No zooms — click Add Zoom or Suggest Zooms in the inspector"))
-                    .font(.system(size: 10))
-                    .foregroundStyle(.secondary)
-                    .padding(.leading, 8)
-                    .frame(height: 30)
-                    .allowsHitTesting(false)
-            }
-            ForEach(model.edit.zoomSegments) { segment in
-                ZoomBlock(model: model, segment: segment, x: x, time: time)
-            }
-        }
-        .coordinateSpace(name: "timeline")
-        .frame(width: width, height: 30, alignment: .leading)
-    }
-}
-
-private struct ZoomBlock: View {
-    @Bindable var model: RecordingEditorModel
-    var segment: ZoomSegment
-    var x: (Double) -> CGFloat
-    var time: (CGFloat) -> Double
-    @State private var original: ZoomSegment?
-
-    var body: some View {
-        let isSelected = model.selectedZoomID == segment.id
-        let blockWidth = max(14, x(segment.end) - x(segment.start))
-        ZStack {
-            RoundedRectangle(cornerRadius: 5)
-                .fill(Color.accentColor.opacity(isSelected ? 0.9 : 0.55))
-            Text(String(format: "%.1f×", segment.scale))
-                .font(.system(size: 10, weight: .semibold).monospacedDigit())
-                .foregroundStyle(.white)
-                .lineLimit(1)
-            HStack {
-                edgeHandle(isStart: true)
-                Spacer(minLength: 0)
-                edgeHandle(isStart: false)
-            }
-        }
-        .frame(width: blockWidth, height: 26)
-        .offset(x: x(segment.start), y: 2)
-        .gesture(
-            DragGesture(minimumDistance: 2, coordinateSpace: .named("timeline"))
-                .onChanged { drag in
-                    let base = original ?? segment
-                    original = base
-                    let delta = time(drag.translation.width + x(0)) - time(x(0))
-                    model.updateZoom(segment.id) { zoom in
-                        zoom.start = base.start + delta
-                        zoom.end = base.end + delta
-                    }
-                }
-                .onEnded { _ in original = nil }
-        )
-        .onTapGesture { model.selectedZoomID = segment.id }
-        .help(L("Drag to move; drag the edges to change the length"))
-        .accessibilityLabel(LF("Zoom %@", String(format: "%.1f×", segment.scale)))
-    }
-
-    private func edgeHandle(isStart: Bool) -> some View {
-        Rectangle()
-            .fill(Color.white.opacity(0.001))
-            .frame(width: 7)
-            .onHover { inside in
-                if inside { NSCursor.resizeLeftRight.push() } else { NSCursor.pop() }
-            }
-            .gesture(
-                DragGesture(coordinateSpace: .named("timeline"))
-                    .onChanged { drag in
-                        let t = time(drag.location.x)
-                        model.updateZoom(segment.id) { zoom in
-                            if isStart { zoom.start = min(t, zoom.end - 0.5) } else { zoom.end = max(t, zoom.start + 0.5) }
-                        }
-                    }
-            )
     }
 }
 
@@ -573,6 +390,13 @@ private struct ExportOptionsView: View {
                     Picker(L("Quality"), selection: $model.exportOptions.quality) {
                         ForEach(RecordingQuality.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
+                }
+                if !model.edit.captions.isEmpty {
+                    Toggle(L("Show captions in the video"), isOn: $model.edit.captionStyle.isVisible)
+                    Toggle(L("Add a subtitle track viewers can turn on"), isOn: $model.exportOptions.embedsTextTracks)
+                    Toggle(L("Save subtitle files (.srt and .vtt)"), isOn: $model.exportOptions.writesSubtitleFiles)
+                } else if !model.edit.chapters.isEmpty {
+                    Toggle(L("Add chapters"), isOn: $model.exportOptions.embedsTextTracks)
                 }
                 if model.exportOptions.format == .proRes4444, model.edit.frame.background != .transparent {
                     Text(L("Choose the transparent background in the inspector to export with transparency."))

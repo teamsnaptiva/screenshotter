@@ -225,6 +225,8 @@ public struct RecordingRequest: Codable, Equatable, Sendable {
     /// Unique ID of the camera (`AVCaptureDevice.uniqueID`); nil uses the default camera.
     public var cameraID: String?
     public var cameraStyle: CameraStyle
+    /// Corner of the camera bubble in studio recordings; nil uses the bottom right.
+    public var cameraCorner: CameraCorner?
     public var effects: PointerEffects
     /// Hides Finder's desktop icons from the recording.
     public var hidesDesktopIcons: Bool
@@ -245,6 +247,7 @@ public struct RecordingRequest: Codable, Equatable, Sendable {
         recordsCamera: Bool = false,
         cameraID: String? = nil,
         cameraStyle: CameraStyle = CameraStyle(),
+        cameraCorner: CameraCorner? = nil,
         effects: PointerEffects = PointerEffects(),
         hidesDesktopIcons: Bool = false,
         maximumDuration: TimeInterval? = nil
@@ -262,6 +265,7 @@ public struct RecordingRequest: Codable, Equatable, Sendable {
         self.recordsCamera = recordsCamera
         self.cameraID = cameraID
         self.cameraStyle = cameraStyle
+        self.cameraCorner = cameraCorner
         self.effects = effects
         self.hidesDesktopIcons = hidesDesktopIcons
         self.maximumDuration = maximumDuration
@@ -319,6 +323,8 @@ public struct RecordingPreferences: Codable, Equatable, Sendable {
     public var recordsCamera = false
     public var cameraID: String?
     public var cameraStyle = CameraStyle()
+    /// Where the camera bubble was last placed.
+    public var cameraCorner: CameraCorner = .bottomRight
     public var effects = PointerEffects()
     public var hidesDesktopIcons = false
     /// Seconds of countdown before recording starts (0 starts at once).
@@ -334,7 +340,7 @@ public struct RecordingPreferences: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case mode, frameRate, quality, codec, sizePreset, showsCursor, recordsSystemAudio, recordsMicrophone, microphoneID
-        case recordsCamera, cameraID, cameraStyle, effects, hidesDesktopIcons, countdownSeconds, copyToClipboard, filenameTemplate
+        case recordsCamera, cameraID, cameraStyle, cameraCorner, effects, hidesDesktopIcons, countdownSeconds, copyToClipboard, filenameTemplate
     }
 
     public init(from decoder: Decoder) throws {
@@ -355,6 +361,7 @@ public struct RecordingPreferences: Codable, Equatable, Sendable {
         recordsCamera = value(.recordsCamera, d.recordsCamera)
         cameraID = (try? c.decodeIfPresent(String.self, forKey: .cameraID)) ?? nil
         cameraStyle = value(.cameraStyle, d.cameraStyle)
+        cameraCorner = value(.cameraCorner, d.cameraCorner)
         effects = value(.effects, d.effects)
         hidesDesktopIcons = value(.hidesDesktopIcons, d.hidesDesktopIcons)
         countdownSeconds = value(.countdownSeconds, d.countdownSeconds)
@@ -367,6 +374,6 @@ public struct RecordingPreferences: Codable, Equatable, Sendable {
         RecordingRequest(
             target: target, mode: mode, frameRate: frameRate, quality: quality, codec: codec, sizePreset: sizePreset, showsCursor: showsCursor,
             recordsSystemAudio: recordsSystemAudio, recordsMicrophone: recordsMicrophone, microphoneID: microphoneID, recordsCamera: recordsCamera,
-            cameraID: cameraID, cameraStyle: cameraStyle, effects: effects, hidesDesktopIcons: hidesDesktopIcons)
+            cameraID: cameraID, cameraStyle: cameraStyle, cameraCorner: cameraCorner, effects: effects, hidesDesktopIcons: hidesDesktopIcons)
     }
 }

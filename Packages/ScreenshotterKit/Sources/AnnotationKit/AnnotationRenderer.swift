@@ -565,6 +565,10 @@ public final class AnnotationRenderer {
         switch background {
         case .transparent:
             break
+        case .wallpaper(let id):
+            if let image = Wallpaper.named(id)?.image(size: CGSize(width: size.width * ctx.ctm.a, height: size.height * abs(ctx.ctm.d))) {
+                ctx.draw(image, in: rect)
+            }
         case .solid(let color):
             ctx.setFillColor(color.cgColor)
             ctx.fill(rect)
