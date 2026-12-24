@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- French interface (686 strings), using Apple's French macOS wording.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added

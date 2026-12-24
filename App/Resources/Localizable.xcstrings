@@ -3,6 +3,12 @@
   "strings": {
     "%lld editor windows restored": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fenêtres d’éditeur restaurées"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -13,6 +19,12 @@
     },
     "%lld Seconds": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld secondes"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -23,6 +35,12 @@
     },
     "About %@": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos de %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -33,6 +51,12 @@
     },
     "About Screenshotter": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos de Screenshotter"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -43,6 +67,12 @@
     },
     "Actual Size": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille réelle"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -53,6 +83,12 @@
     },
     "All-in-One…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout-en-un…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -63,6 +99,12 @@
     },
     "Allow the camera in System Settings ▸ Privacy & Security ▸ Camera.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez la caméra dans Réglages Système ▸ Confidentialité et sécurité ▸ Caméra."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -73,6 +115,12 @@
     },
     "Allow the microphone in System Settings ▸ Privacy & Security ▸ Microphone.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez le microphone dans Réglages Système ▸ Confidentialité et sécurité ▸ Microphone."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -83,6 +131,12 @@
     },
     "Area · %lld × %lld": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zone · %lld × %lld"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -93,6 +147,12 @@
     },
     "Bring All to Front": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ramener au premier plan"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +163,12 @@
     },
     "Bring to Front": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer au premier plan"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -113,6 +179,12 @@
     },
     "Capture Area": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturer une zone"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -123,6 +195,12 @@
     },
     "Capture Fullscreen": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturer tout l’écran"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -133,6 +211,12 @@
     },
     "Capture History": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique des captures"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -143,6 +227,12 @@
     },
     "Capture History…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique des captures…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -153,6 +243,12 @@
     },
     "Capture Text": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturer du texte"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -163,6 +259,12 @@
     },
     "Capture Window": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturer une fenêtre"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -173,6 +275,12 @@
     },
     "Capture with Timer": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturer avec minuteur"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -183,6 +291,12 @@
     },
     "Check for Updates…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les mises à jour…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -193,6 +307,12 @@
     },
     "Clear Menu": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer le menu"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -203,6 +323,12 @@
     },
     "Close": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -213,6 +339,12 @@
     },
     "Close All": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout fermer"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -223,6 +355,12 @@
     },
     "Copied and saved": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copié et enregistré"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -233,6 +371,12 @@
     },
     "Copied to clipboard": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copié dans le presse-papiers"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -243,6 +387,12 @@
     },
     "Copy": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -253,6 +403,12 @@
     },
     "Copy Image": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier l’image"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -263,6 +419,12 @@
     },
     "Copy Text": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le texte"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -273,6 +435,12 @@
     },
     "Could not save the screenshot": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’enregistrer la capture"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -283,6 +451,12 @@
     },
     "Crop": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rogner"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -293,6 +467,12 @@
     },
     "Cut": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couper"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -303,6 +483,12 @@
     },
     "Delete": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -313,6 +499,12 @@
     },
     "Discard Recording": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner l’enregistrement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -323,6 +515,12 @@
     },
     "Duplicate": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dupliquer"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -333,6 +531,12 @@
     },
     "Edit": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Édition"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -343,6 +547,12 @@
     },
     "Enter Full Screen": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer le mode plein écran"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -353,6 +563,12 @@
     },
     "Export cancelled": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export annulé"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -363,6 +579,12 @@
     },
     "Exported": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporté"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -373,6 +595,12 @@
     },
     "Exporting GIF…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export du GIF…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -383,6 +611,12 @@
     },
     "Fast, private screenshots and annotations.\nOpen source under the MIT License.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des captures d’écran et des annotations rapides et privées.\nLogiciel libre sous licence MIT."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -393,6 +627,12 @@
     },
     "File": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -403,6 +643,12 @@
     },
     "Fullscreen": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plein écran"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -413,6 +659,12 @@
     },
     "GIF": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -423,6 +675,12 @@
     },
     "GIF saved": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF enregistré"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -433,6 +691,12 @@
     },
     "Help": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -443,6 +707,12 @@
     },
     "Hide %@": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -453,6 +723,12 @@
     },
     "Hide Others": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les autres"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -463,6 +739,12 @@
     },
     "It was saved up to the moment it stopped.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il a été enregistré jusqu’au moment où il s’est arrêté."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -473,6 +755,12 @@
     },
     "Minimize": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réduire"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -483,6 +771,12 @@
     },
     "No text found": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun texte trouvé"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -493,6 +787,12 @@
     },
     "Open Image…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une image…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -503,6 +803,12 @@
     },
     "Open Recent": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir l’élément récent"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -513,6 +819,12 @@
     },
     "Open…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -523,6 +835,12 @@
     },
     "Paste": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coller"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -533,6 +851,12 @@
     },
     "Pause Recording": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre l’enregistrement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -543,6 +867,12 @@
     },
     "Pin to Screen": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Épingler à l’écran"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -553,6 +883,12 @@
     },
     "Pinned Screenshots (%lld)": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captures épinglées (%lld)"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -563,6 +899,12 @@
     },
     "QR code copied": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code QR copié"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -573,6 +915,12 @@
     },
     "Quit %@": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -583,6 +931,12 @@
     },
     "Quit Screenshotter": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Screenshotter"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -593,6 +947,12 @@
     },
     "Recognizing text…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnaissance du texte…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -603,6 +963,12 @@
     },
     "Record Fullscreen": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer tout l’écran"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -613,6 +979,12 @@
     },
     "Record Screen…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer l’écran…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -623,6 +995,12 @@
     },
     "Recording": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -633,6 +1011,12 @@
     },
     "Recording copied": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement copié"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -643,6 +1027,12 @@
     },
     "Recording needs permission": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’enregistrement a besoin d’une autorisation"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -653,6 +1043,12 @@
     },
     "Recording preview": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperçu de l’enregistrement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -663,6 +1059,12 @@
     },
     "Recording saved": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement enregistré"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -673,6 +1075,12 @@
     },
     "Recording — click to stop": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement — cliquez pour arrêter"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -683,6 +1091,12 @@
     },
     "Recovered an interrupted recording": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement interrompu récupéré"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -693,6 +1107,12 @@
     },
     "Recovered unsaved screenshots": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captures non enregistrées récupérées"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -703,6 +1123,12 @@
     },
     "Redo": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -713,6 +1139,12 @@
     },
     "Repeat Last Capture": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répéter la dernière capture"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -723,6 +1155,12 @@
     },
     "Resume Recording": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre l’enregistrement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -733,6 +1171,12 @@
     },
     "Save": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -743,6 +1187,12 @@
     },
     "Save As…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer sous…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -753,6 +1203,12 @@
     },
     "Save Project…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer le projet…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -763,6 +1219,12 @@
     },
     "Saved": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -773,6 +1235,12 @@
     },
     "Screen Recording permission is required.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’autorisation d’enregistrement de l’écran est nécessaire."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -783,6 +1251,12 @@
     },
     "Scrolling Capture": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture avec défilement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -793,6 +1267,12 @@
     },
     "Select All": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout sélectionner"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -803,6 +1283,12 @@
     },
     "Send to Back": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer à l’arrière-plan"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -813,6 +1299,12 @@
     },
     "Services": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -823,6 +1315,12 @@
     },
     "Settings…": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages…"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -833,6 +1331,12 @@
     },
     "Show": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -843,6 +1347,12 @@
     },
     "Show All": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout afficher"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -853,6 +1363,12 @@
     },
     "Show Inspector": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher l’inspecteur"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -863,6 +1379,12 @@
     },
     "Something went wrong": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une erreur est survenue"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -873,6 +1395,12 @@
     },
     "Stop Recording": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter l’enregistrement"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -883,6 +1411,12 @@
     },
     "Text copied": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte copié"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -893,6 +1427,12 @@
     },
     "The display is no longer available.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet écran n’est plus disponible."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -903,6 +1443,12 @@
     },
     "The recording file is missing": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier d’enregistrement est introuvable"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -913,6 +1459,12 @@
     },
     "The requested area is not on any display.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La zone demandée ne se trouve sur aucun écran."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -923,6 +1475,12 @@
     },
     "The screen could not be captured: %@": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de capturer l’écran : %@"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -933,6 +1491,12 @@
     },
     "The selected area is empty.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La zone sélectionnée est vide."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -943,6 +1507,12 @@
     },
     "The window is no longer available.": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette fenêtre n’est plus disponible."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -953,6 +1523,12 @@
     },
     "Trim": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcir"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -963,6 +1539,12 @@
     },
     "Undo": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -973,6 +1555,12 @@
     },
     "Unlock All": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout déverrouiller"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -983,6 +1571,12 @@
     },
     "View": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Présentation"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -993,6 +1587,12 @@
     },
     "Window": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtre"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1003,6 +1603,12 @@
     },
     "Zoom": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1013,6 +1619,12 @@
     },
     "Zoom In": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom avant"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1023,6 +1635,12 @@
     },
     "Zoom Out": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom arrière"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -1033,6 +1651,12 @@
     },
     "Zoom to Fit": {
       "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuster à la fenêtre"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
