@@ -70,7 +70,7 @@ screenshot app — then relaunch.
 **Make it yours**
 - Rebind every shortcut, reorder and hide tools, edit the color palette, choose what happens after each capture
 - Light/dark/system appearance, compact or regular toolbars, menu bar icon styles
-- English and Turkish, VoiceOver labels, full keyboard control
+- English, French and Turkish, VoiceOver labels, full keyboard control
 
 ## Keyboard shortcuts
 

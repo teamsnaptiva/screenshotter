@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGES = ["tr"]
+LANGUAGES = ["fr", "tr"]
 TARGETS = [
     (ROOT / "Packages/ScreenshotterKit/Sources/SharedUI", ROOT / "Packages/ScreenshotterKit/Sources/SharedUI/Resources/Localizable.xcstrings",
      re.compile(r'\bL[F]?\(\s*"((?:[^"\\]|\\.)*)"')),

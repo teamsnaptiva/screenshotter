@@ -11,6 +11,12 @@
             "value": "Screenshotter"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshotter"
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -27,6 +33,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screenshotter shows your camera in screen recordings when you turn on the camera bubble. Video stays on this Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshotter affiche votre caméra dans les enregistrements d’écran quand vous activez la bulle caméra. La vidéo reste sur ce Mac."
           }
         },
         "tr": {
@@ -47,6 +59,12 @@
             "value": "Screenshotter records your voice with screen recordings when you turn on the microphone. Audio stays on this Mac."
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshotter enregistre votre voix avec les enregistrements d’écran quand vous activez le microphone. L’audio reste sur ce Mac."
+          }
+        },
         "tr": {
           "stringUnit": {
             "state": "translated",
@@ -60,6 +78,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshotter"
+          }
+        },
+        "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Screenshotter"
@@ -81,6 +105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screenshotter turns your voice into captions for studio recordings when you ask it to. Recognition happens on this Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshotter transforme votre voix en sous-titres pour les enregistrements studio, à votre demande. La reconnaissance se fait sur ce Mac."
           }
         },
         "tr": {
