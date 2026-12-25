@@ -646,7 +646,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autoriser la surveillance de la saisie pour afficher les touches"
+            "value": "Autoriser la surveillance de l’entrée pour afficher les touches"
           }
         },
         "tr": {
@@ -934,7 +934,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Format :"
+            "value": "Format :"
           }
         },
         "tr": {
@@ -1014,7 +1014,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour"
+            "value": "Arrière"
           }
         },
         "tr": {
@@ -1510,7 +1510,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capturer"
+            "value": "Capture"
           }
         },
         "tr": {
@@ -2054,7 +2054,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Effacer tout l’historique des captures ?"
+            "value": "Effacer tout l’historique des captures ?"
           }
         },
         "tr": {
@@ -2070,7 +2070,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez sur une fenêtre pour la capturer · Espace : sélectionner une zone · Échap : annuler"
+            "value": "Cliquez sur une fenêtre pour la capturer · Espace : sélectionner une zone · Échap : annuler"
           }
         },
         "tr": {
@@ -2118,7 +2118,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquez pour déplacer la tête de lecture ; faites glisser pour sélectionner une partie à couper, accélérer ou sous-titrer"
+            "value": "Cliquez pour déplacer la tête de lecture ; faites glisser pour sélectionner une partie à couper, accélérer ou sous-titrer"
           }
         },
         "tr": {
@@ -2310,7 +2310,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie des lignes « 0:00 Titre » pour une description de vidéo"
+            "value": "Copie des lignes « 0:00 Titre » pour une description de vidéo"
           }
         },
         "tr": {
@@ -2502,7 +2502,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible d’importer les réglages : %@"
+            "value": "Impossible d’importer les réglages : %@"
           }
         },
         "tr": {
@@ -2854,7 +2854,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites glisser pour déplacer le chapitre ; double-cliquez pour le renommer"
+            "value": "Faites glisser pour déplacer le chapitre ; double-cliquez pour le renommer"
           }
         },
         "tr": {
@@ -2870,7 +2870,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites glisser pour déplacer ; faites glisser les bords pour changer la durée"
+            "value": "Faites glisser pour déplacer ; faites glisser les bords pour changer la durée"
           }
         },
         "tr": {
@@ -2886,7 +2886,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites glisser pour enregistrer une zone · Cliquez sur une fenêtre pour l’enregistrer · Espace : tout l’écran · Échap : annuler"
+            "value": "Faites glisser pour enregistrer une zone · Cliquez sur une fenêtre pour l’enregistrer · Espace : tout l’écran · Échap : annuler"
           }
         },
         "tr": {
@@ -2902,7 +2902,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites glisser pour enregistrer une zone · Cliquez pour enregistrer tout l’écran · Espace : fenêtres · Échap : annuler"
+            "value": "Faites glisser pour enregistrer une zone · Cliquez pour enregistrer tout l’écran · Espace : fenêtres · Échap : annuler"
           }
         },
         "tr": {
@@ -2934,7 +2934,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites glisser pour sélectionner une zone · Espace : capturer une fenêtre · Échap : annuler"
+            "value": "Faites glisser pour sélectionner une zone · Espace : capturer une fenêtre · Échap : annuler"
           }
         },
         "tr": {
@@ -3062,7 +3062,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Édition"
+            "value": "Modifier"
           }
         },
         "tr": {
@@ -3222,7 +3222,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exemple : %@"
+            "value": "Exemple : %@"
           }
         },
         "tr": {
@@ -3494,7 +3494,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mise au point"
+            "value": "Cadrage"
           }
         },
         "tr": {
@@ -3542,7 +3542,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Format :"
+            "value": "Format :"
           }
         },
         "tr": {
@@ -3606,7 +3606,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Premier plan"
+            "value": "Avant"
           }
         },
         "tr": {
@@ -4038,7 +4038,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surveillance de la saisie (touches)"
+            "value": "Surveillance de l’entrée (touches)"
           }
         },
         "tr": {
@@ -4086,7 +4086,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Immédiat : la vidéo est prête dès que vous arrêtez. Studio : vous réglez ensuite le zoom, la caméra et le pointeur."
+            "value": "Immédiat : la vidéo est prête dès que vous arrêtez. Studio : vous réglez ensuite le zoom, la caméra et le pointeur."
           }
         },
         "tr": {
@@ -4198,7 +4198,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garder vos modifications ?"
+            "value": "Garder vos modifications ?"
           }
         },
         "tr": {
@@ -5174,7 +5174,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir à la session"
+            "value": "Ouvrir avec la session"
           }
         },
         "tr": {
@@ -5318,7 +5318,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvre l’éditeur d’enregistrement quand vous arrêtez : des zooms qui suivent vos clics, un pointeur fluide, un arrière-plan et la caméra, tous réglables avant l’export."
+            "value": "Ouvre l’éditeur d’enregistrement quand vous arrêtez : des zooms qui suivent vos clics, un pointeur fluide, un arrière-plan et la caméra, tous réglables avant l’export."
           }
         },
         "tr": {
@@ -5910,7 +5910,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appuyez dessus n’importe où pour capturer une zone."
+            "value": "Utilisez-le n’importe où pour capturer une zone."
           }
         },
         "tr": {
@@ -6230,7 +6230,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrement arrêté : le disque est presque plein"
+            "value": "Enregistrement arrêté : le disque est presque plein"
           }
         },
         "tr": {
@@ -6486,7 +6486,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réinitialiser tous les réglages ?"
+            "value": "Réinitialiser tous les réglages ?"
           }
         },
         "tr": {
@@ -6902,7 +6902,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Style « %@ » enregistré"
+            "value": "Style « %@ » enregistré"
           }
         },
         "tr": {
@@ -7222,7 +7222,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionnez la zone qui défile · Échap : annuler"
+            "value": "Sélectionnez la zone qui défile · Échap : annuler"
           }
         },
         "tr": {
@@ -7238,7 +7238,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionnez le texte à reconnaître · Échap : annuler"
+            "value": "Sélectionnez le texte à reconnaître · Échap : annuler"
           }
         },
         "tr": {
@@ -8086,7 +8086,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrêter l’export ?"
+            "value": "Arrêter l’export ?"
           }
         },
         "tr": {
@@ -8150,7 +8150,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les enregistrements studio gardent tout le détail pour le zoom ; la taille d’export se choisit dans l’éditeur."
+            "value": "Les enregistrements studio gardent tout le détail pour le zoom ; la taille d’export se choisit dans l’éditeur."
           }
         },
         "tr": {
@@ -8326,7 +8326,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages Système ▸ Confidentialité et sécurité ▸ Surveillance de la saisie. L’enregistrement continue sans les touches."
+            "value": "Réglages Système ▸ Confidentialité et sécurité ▸ Surveillance de l’entrée. L’enregistrement continue sans les touches."
           }
         },
         "tr": {
@@ -8726,7 +8726,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transcrit votre voix sur ce Mac ; rien n’est envoyé en ligne"
+            "value": "Transcrit votre voix sur ce Mac ; rien n’est envoyé en ligne"
           }
         },
         "tr": {
